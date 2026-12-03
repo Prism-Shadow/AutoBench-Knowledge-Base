@@ -31,7 +31,7 @@ jobs:
           python3 scripts/build_index.py
           if [ -n "$(git -c core.quotePath=false status --porcelain)" ]; then
             git -c core.quotePath=false status --short
-            echo "::error::Generated README/RANKING files are out of sync. Run 'python3 scripts/build_index.py' from the repo root and commit the updated files."
+            echo "::error::Generated index/ranking README files are out of sync. Run 'python3 scripts/build_index.py' from the repo root and commit the updated files."
             exit 1
           fi
 

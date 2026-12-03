@@ -1,8 +1,8 @@
 # Builder KB · 文献引用排行
 
-[English](./RANKING.md) | **中文**
+[English](./README.md) | **中文**
 
-按 `experiences/` 底部引用文献列表自动统计，同一篇经验记录对同一篇文献计 1 次（初期文献调研综述 `kb-bootstrap_*` 不计入）。返回总索引见 [README.zh.md](./README.zh.md)。
+按 `experiences/` 底部引用文献列表自动统计，同一篇经验记录对同一篇文献计 1 次（初期文献调研综述 `kb-bootstrap_*` 不计入）。返回 [Builder KB](../README.zh.md)。
 
 暂无引用记录。
 

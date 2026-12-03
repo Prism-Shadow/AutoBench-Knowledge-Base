@@ -6,9 +6,10 @@ Literature notes and experience logs for benchmark evaluation, verification, ant
 
 ## Contents
 
-- **[`notes/`](./notes/README.md)** — 41 literature notes, indexed by tag and by domain.
+- **[`index/`](./index/README.md)** — Indexes for all 41 literature notes (by tag and by domain).
+- **[`ranking/`](./ranking/README.md)** — Note citation ranking aggregated from `experiences/`.
 - **[`experiences/`](./experiences/README.md)** — 1 experience log(s) ([TEMPLATE.md](./experiences/TEMPLATE.md)).
-- **[`RANKING.md`](./RANKING.md)** — Note citation ranking aggregated from `experiences/`.
+- **[`notes/`](./notes/README.md)** — Directory storing all 41 deep reading notes.
 
 ## Recent Experiences
 
@@ -16,4 +17,4 @@ Literature notes and experience logs for benchmark evaluation, verification, ant
 
 ## Note Tags
 
-[Anti-Cheating & Isolation](./notes/README.md#anti-cheating--isolation) (19) · [Solvability & Grader Self-Checks](./notes/README.md#solvability--grader-self-checks) (18) · [Deterministic Verification](./notes/README.md#deterministic-verification) (17) · [Judge Calibration & Alignment](./notes/README.md#judge-calibration--alignment) (17) · [Task Authenticity & Anti-Leakage](./notes/README.md#task-authenticity--anti-leakage) (12) · [Rubric Design](./notes/README.md#rubric-design) (11) · [Statistical Robustness & Anti-Drift](./notes/README.md#statistical-robustness--anti-drift) (8) · [Open-Ended & Deliverable Grading](./notes/README.md#open-ended--deliverable-grading) (7) · [Performance & Anti-Saturation Metrics](./notes/README.md#performance--anti-saturation-metrics) (7)
+[Anti-Cheating & Isolation](./index/README.md#anti-cheating--isolation) (19) · [Solvability & Grader Self-Checks](./index/README.md#solvability--grader-self-checks) (18) · [Deterministic Verification](./index/README.md#deterministic-verification) (17) · [Judge Calibration & Alignment](./index/README.md#judge-calibration--alignment) (17) · [Task Authenticity & Anti-Leakage](./index/README.md#task-authenticity--anti-leakage) (12) · [Rubric Design](./index/README.md#rubric-design) (11) · [Statistical Robustness & Anti-Drift](./index/README.md#statistical-robustness--anti-drift) (8) · [Open-Ended & Deliverable Grading](./index/README.md#open-ended--deliverable-grading) (7) · [Performance & Anti-Saturation Metrics](./index/README.md#performance--anti-saturation-metrics) (7)

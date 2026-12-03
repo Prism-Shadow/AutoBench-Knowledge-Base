@@ -6,9 +6,10 @@
 
 ## 目录内容
 
-- **[`notes/`](./notes/README.zh.md)** — 共 41 篇文献笔记，按标签与原始调研方向索引。
+- **[`index/`](./index/README.zh.md)** — 全部 41 篇文献笔记的索引页（按标签与按调研方向）。
+- **[`ranking/`](./ranking/README.zh.md)** — 按 `experiences/` 引用次数统计的文献排行。
 - **[`experiences/`](./experiences/README.zh.md)** — 共 1 篇实验经验记录（模板见 [TEMPLATE.zh.md](./experiences/TEMPLATE.zh.md)）。
-- **[`RANKING.zh.md`](./RANKING.zh.md)** — 按 `experiences/` 引用次数统计的文献排行。
+- **[`notes/`](./notes/README.zh.md)** — 存放全部 41 篇深度文献笔记的目录。
 
 ## 近期实验经验
 
@@ -16,4 +17,4 @@
 
 ## 笔记标签概览
 
-[难度与抗饱和](./notes/README.zh.md#难度与抗饱和) (24) · [沙箱与 Runtime](./notes/README.zh.md#沙箱与-runtime) (21) · [任务设计](./notes/README.zh.md#任务设计) (20) · [真值与参考解](./notes/README.zh.md#真值与参考解) (17) · [行为探针与筛选](./notes/README.zh.md#行为探针与筛选) (11) · [自动造题闭环](./notes/README.zh.md#自动造题闭环) (10) · [真实轨迹挖矿](./notes/README.zh.md#真实轨迹挖矿) (6) · [检索语料构建](./notes/README.zh.md#检索语料构建) (5) · [多智能体与实验编排](./notes/README.zh.md#多智能体与实验编排) (3)
+[难度与抗饱和](./index/README.zh.md#难度与抗饱和) (24) · [沙箱与 Runtime](./index/README.zh.md#沙箱与-runtime) (21) · [任务设计](./index/README.zh.md#任务设计) (20) · [真值与参考解](./index/README.zh.md#真值与参考解) (17) · [行为探针与筛选](./index/README.zh.md#行为探针与筛选) (11) · [自动造题闭环](./index/README.zh.md#自动造题闭环) (10) · [真实轨迹挖矿](./index/README.zh.md#真实轨迹挖矿) (6) · [检索语料构建](./index/README.zh.md#检索语料构建) (5) · [多智能体与实验编排](./index/README.zh.md#多智能体与实验编排) (3)

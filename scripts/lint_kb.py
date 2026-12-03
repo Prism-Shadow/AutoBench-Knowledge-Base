@@ -229,8 +229,10 @@ def main() -> int:
         for req_rel in (
             "README.md",
             "README.zh.md",
-            "RANKING.md",
-            "RANKING.zh.md",
+            "index/README.md",
+            "index/README.zh.md",
+            "ranking/README.md",
+            "ranking/README.zh.md",
             "notes/README.md",
             "notes/README.zh.md",
             "experiences/README.md",

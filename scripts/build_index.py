@@ -237,8 +237,8 @@ def render_kb_readme(kb_type: str, kb_data: dict[str, Any], lang: str) -> str:
             by_tag[tag].append(n)
 
     ordered_tags = sorted(by_tag.keys(), key=lambda t: (-len(by_tag[t]), t))
-    notes_readme = "./notes/README.md" if lang == "en" else "./notes/README.zh.md"
-    tag_pills = [f"[{t}]({notes_readme}#{github_anchor(t)}) ({len(by_tag[t])})" for t in ordered_tags]
+    index_readme = "./index/README.md" if lang == "en" else "./index/README.zh.md"
+    tag_pills = [f"[{t}]({index_readme}#{github_anchor(t)}) ({len(by_tag[t])})" for t in ordered_tags]
 
     if lang == "en":
         lang_bar = "**English** | [中文](./README.zh.md)"
@@ -256,9 +256,10 @@ def render_kb_readme(kb_type: str, kb_data: dict[str, Any], lang: str) -> str:
             "",
             "## Contents",
             "",
-            f"- **[`notes/`](./notes/README.md)** — {len(notes)} literature notes, indexed by tag and by domain.",
+            f"- **[`index/`](./index/README.md)** — Indexes for all {len(notes)} literature notes (by tag and by domain).",
+            "- **[`ranking/`](./ranking/README.md)** — Note citation ranking aggregated from `experiences/`.",
             f"- **[`experiences/`](./experiences/README.md)** — {len(exp_notes)} experience log(s) ([TEMPLATE.md](./experiences/TEMPLATE.md)).",
-            "- **[`RANKING.md`](./RANKING.md)** — Note citation ranking aggregated from `experiences/`.",
+            f"- **[`notes/`](./notes/README.md)** — Directory storing all {len(notes)} deep reading notes.",
             "",
             "## Recent Experiences",
             "",
@@ -289,9 +290,10 @@ def render_kb_readme(kb_type: str, kb_data: dict[str, Any], lang: str) -> str:
             "",
             "## 目录内容",
             "",
-            f"- **[`notes/`](./notes/README.zh.md)** — 共 {len(notes)} 篇文献笔记，按标签与原始调研方向索引。",
+            f"- **[`index/`](./index/README.zh.md)** — 全部 {len(notes)} 篇文献笔记的索引页（按标签与按调研方向）。",
+            "- **[`ranking/`](./ranking/README.zh.md)** — 按 `experiences/` 引用次数统计的文献排行。",
             f"- **[`experiences/`](./experiences/README.zh.md)** — 共 {len(exp_notes)} 篇实验经验记录（模板见 [TEMPLATE.zh.md](./experiences/TEMPLATE.zh.md)）。",
-            "- **[`RANKING.zh.md`](./RANKING.zh.md)** — 按 `experiences/` 引用次数统计的文献排行。",
+            f"- **[`notes/`](./notes/README.zh.md)** — 存放全部 {len(notes)} 篇深度文献笔记的目录。",
             "",
             "## 近期实验经验",
             "",
@@ -327,9 +329,9 @@ def render_ranking_md(kb_type: str, kb_data: dict[str, Any], lang: str) -> str:
         lines = [
             f"# {label} · Citation Ranking",
             "",
-            "**English** | [中文](./RANKING.zh.md)",
+            "**English** | [中文](./README.zh.md)",
             "",
-            "Automatically ranked by unique citations in the bottom `## Cited Notes` section of experience logs under `experiences/` (each log counts at most once per note; initial literature surveys `kb-bootstrap_*` are excluded). Back to [README.md](./README.md).",
+            f"Automatically ranked by unique citations in the bottom `## Cited Notes` section of experience logs under `experiences/` (each log counts at most once per note; initial literature surveys `kb-bootstrap_*` are excluded). Back to [{label}](../README.md).",
             "",
         ]
         if not ranked:
@@ -353,17 +355,17 @@ def render_ranking_md(kb_type: str, kb_data: dict[str, Any], lang: str) -> str:
             short_name = escape_cell(note.get("short_name") or note.get("title") or slug)
             tag_str = escape_cell(", ".join(note.get("tags") or []))
             exp_links = ", ".join(
-                f"[{escape_cell(exps_by_slug[es].get('title') or es)} (`{exps_by_slug[es].get('date', '')}`)](./experiences/{exps_by_slug[es]['filename']})"
+                f"[{escape_cell(exps_by_slug[es].get('title') or es)} (`{exps_by_slug[es].get('date', '')}`)](../experiences/{exps_by_slug[es]['filename']})"
                 for es in exp_slugs
             )
-            lines.append(f"| {idx} | **[{short_name}](./notes/{note['filename']})** | {tag_str} | {len(exp_slugs)} | {exp_links} |")
+            lines.append(f"| {idx} | **[{short_name}](../notes/{note['filename']})** | {tag_str} | {len(exp_slugs)} | {exp_links} |")
     else:
         lines = [
             f"# {label} · 文献引用排行",
             "",
-            "[English](./RANKING.md) | **中文**",
+            "[English](./README.md) | **中文**",
             "",
-            "按 `experiences/` 底部引用文献列表自动统计，同一篇经验记录对同一篇文献计 1 次（初期文献调研综述 `kb-bootstrap_*` 不计入）。返回总索引见 [README.zh.md](./README.zh.md)。",
+            f"按 `experiences/` 底部引用文献列表自动统计，同一篇经验记录对同一篇文献计 1 次（初期文献调研综述 `kb-bootstrap_*` 不计入）。返回 [{label}](../README.zh.md)。",
             "",
         ]
         if not ranked:
@@ -388,11 +390,11 @@ def render_ranking_md(kb_type: str, kb_data: dict[str, Any], lang: str) -> str:
             badge = " `[EN]`" if note["is_fallback"] else ""
             tag_str = escape_cell("、".join(note.get("tags") or []))
             exp_links = "、".join(
-                f"[{escape_cell(exps_by_slug[es].get('title') or es)} (`{exps_by_slug[es].get('date', '')}`)](./experiences/{exps_by_slug[es]['filename']})"
+                f"[{escape_cell(exps_by_slug[es].get('title') or es)} (`{exps_by_slug[es].get('date', '')}`)](../experiences/{exps_by_slug[es]['filename']})"
                 + (" `[EN]`" if exps_by_slug[es]["is_fallback"] else "")
                 for es in exp_slugs
             )
-            lines.append(f"| {idx} | **[{short_name}](./notes/{note['filename']})**{badge} | {tag_str} | {len(exp_slugs)} | {exp_links} |")
+            lines.append(f"| {idx} | **[{short_name}](../notes/{note['filename']})**{badge} | {tag_str} | {len(exp_slugs)} | {exp_links} |")
 
     lines.append("")
     return "\n".join(lines)
@@ -417,7 +419,7 @@ def render_experiences_readme(kb_type: str, kb_data: dict[str, Any], lang: str) 
             intro,
             "",
             "- **Naming**: `<benchmark>_YYYY-MM-DD_<uid4>.md` (`<uid4>` is 4 random lowercase alphanumeric chars, e.g., `infra-bench_2026-12-10_a3f9.md`)",
-            "- **Template**: [TEMPLATE.md](./TEMPLATE.md) (entries under `## 5. Cited Notes` automatically feed [RANKING.md](../RANKING.md); initial survey `kb-bootstrap_*` is excluded)",
+            "- **Template**: [TEMPLATE.md](./TEMPLATE.md) (entries under `## 5. Cited Notes` automatically feed [ranking/](../ranking/README.md); initial survey `kb-bootstrap_*` is excluded)",
             "- **Rebuild index**: run `python3 scripts/build_index.py` from the repository root",
             "",
             "## Logs",
@@ -441,7 +443,7 @@ def render_experiences_readme(kb_type: str, kb_data: dict[str, Any], lang: str) 
             intro,
             "",
             "- **命名规范**：`<benchmark>_YYYY-MM-DD_<uid4>.md`（`<uid4>` 为 4 位随机小写字母或数字，如 `infra-bench_2026-12-10_a3f9.md`）",
-            "- **撰写模板**：[TEMPLATE.zh.md](./TEMPLATE.zh.md)（文末引用文献会自动计入 [RANKING.zh.md](../RANKING.zh.md)；初期调研综述 `kb-bootstrap_*` 不计入引用排行）",
+            "- **撰写模板**：[TEMPLATE.zh.md](./TEMPLATE.zh.md)（文末引用文献会自动计入 [ranking/](../ranking/README.zh.md)；初期调研综述 `kb-bootstrap_*` 不计入引用排行）",
             "- **更新索引**：新增后在仓库根目录运行 `python3 scripts/build_index.py`",
             "",
             "## 经验列表",
@@ -456,7 +458,7 @@ def render_experiences_readme(kb_type: str, kb_data: dict[str, Any], lang: str) 
     return "\n".join(lines)
 
 
-def render_kb_notes_readme(
+def render_kb_index_readme(
     kb_type: str, kb_data: dict[str, Any], lang: str, mc_titles: dict[str, str]
 ) -> str:
     notes, _, _, _ = resolve_views(kb_data, lang)
@@ -474,11 +476,11 @@ def render_kb_notes_readme(
 
     if lang == "en":
         lines = [
-            f"# {label} · Literature Notes",
+            f"# {label} · Note Index",
             "",
             "**English** | [中文](./README.zh.md)",
             "",
-            f"{len(notes)} notes in total. Jump to [By Tag](#by-tag) · [By Domain](#by-domain) | Back to [{label}](../README.md) · [Citation Ranking](../RANKING.md).",
+            f"{len(notes)} notes in total. Jump to [By Tag](#by-tag) · [By Domain](#by-domain) | Back to [{label}](../README.md) · [Citation Ranking](../ranking/README.md).",
             "",
             "## By Tag",
             "",
@@ -491,7 +493,7 @@ def render_kb_notes_readme(
             "",
             "[English](./README.md) | **中文**",
             "",
-            f"共 {len(notes)} 篇笔记。跳转至 [按标签索引](#按标签索引) · [按调研方向索引](#按调研方向索引) | 返回 [{label}](../README.zh.md) · [引用排行](../RANKING.zh.md)。",
+            f"共 {len(notes)} 篇笔记。跳转至 [按标签索引](#按标签索引) · [按调研方向索引](#按调研方向索引) | 返回 [{label}](../README.zh.md) · [引用排行](../ranking/README.zh.md)。",
             "",
             "## 按标签索引",
             "",
@@ -514,12 +516,12 @@ def render_kb_notes_readme(
             if lang == "en":
                 ext_part = f" ({ext})" if ext else ""
                 cite_part = f" `[cited {c}x]`" if c > 0 else ""
-                lines.append(f"- **[{short_name}](./{n['filename']})**{ext_part}{cite_part} — {one_liner}")
+                lines.append(f"- **[{short_name}](../notes/{n['filename']})**{ext_part}{cite_part} — {one_liner}")
             else:
                 ext_part = f"（{ext}）" if ext else ""
                 badge = " `[EN]`" if n["is_fallback"] else ""
                 cite_part = f" `[被引 {c} 次]`" if c > 0 else ""
-                lines.append(f"- **[{short_name}](./{n['filename']})**{badge}{ext_part}{cite_part} — {one_liner}")
+                lines.append(f"- **[{short_name}](../notes/{n['filename']})**{badge}{ext_part}{cite_part} — {one_liner}")
         lines.append("")
 
     if lang == "en":
@@ -541,25 +543,76 @@ def render_kb_notes_readme(
             ext = format_links(n.get("links"), lang)
             if lang == "en":
                 ext_part = f" ({ext})" if ext else ""
-                lines.append(f"- **[{short_name}](./{n['filename']})**{ext_part} — {one_liner}")
+                lines.append(f"- **[{short_name}](../notes/{n['filename']})**{ext_part} — {one_liner}")
             else:
                 ext_part = f"（{ext}）" if ext else ""
                 badge = " `[EN]`" if n["is_fallback"] else ""
-                lines.append(f"- **[{short_name}](./{n['filename']})**{badge}{ext_part} — {one_liner}")
+                lines.append(f"- **[{short_name}](../notes/{n['filename']})**{badge}{ext_part} — {one_liner}")
         lines.append("")
 
     return "\n".join(lines).rstrip() + "\n"
 
 
+def render_kb_notes_readme(kb_type: str, kb_data: dict[str, Any], lang: str) -> str:
+    notes, _, _, _ = resolve_views(kb_data, lang)
+    is_judge = kb_type == "judge"
+    label = "Judge KB" if is_judge else "Builder KB"
+
+    if lang == "en":
+        perspective = (
+            "evaluation, verification, rubric design, anti-cheating, and judge calibration"
+            if is_judge
+            else "benchmark construction, task design, environment synthesis, ground truth, and filtering"
+        )
+        lines = [
+            f"# {label} · Notes",
+            "",
+            "**English** | [中文](./README.zh.md)",
+            "",
+            f"This directory stores deep reading notes ({len(notes)} works) written from the {perspective} perspective.",
+            "",
+            f"- **Browse by tag or domain**: [`../index/`](../index/README.md)",
+            f"- **Citation ranking**: [`../ranking/`](../ranking/README.md)",
+            f"- **Back to KB overview**: [{label}](../README.md)",
+            "",
+        ]
+    else:
+        perspective = (
+            "评测、验证器、Rubric 设计、防作弊与裁判校准"
+            if is_judge
+            else "基准构建、任务设计、环境合成、真值构造与筛选"
+        )
+        lines = [
+            f"# {label} · 文献笔记目录",
+            "",
+            "[English](./README.md) | **中文**",
+            "",
+            f"本目录用于存放从{perspective}视角撰写的深度论文与项目笔记（当前共 {len(notes)} 篇）。",
+            "",
+            f"- **按标签或调研方向查阅索引**：[`../index/`](../index/README.zh.md)",
+            f"- **查看文献引用排行**：[`../ranking/`](../ranking/README.zh.md)",
+            f"- **返回知识库总览**：[{label}](../README.zh.md)",
+            "",
+        ]
+
+    return "\n".join(lines)
+
+
 def write_kb_views(kb_type: str, kb_dir: Path, kb_data: dict[str, Any], mc_en: dict[str, str], mc_zh: dict[str, str]) -> None:
     (kb_dir / "README.md").write_text(render_kb_readme(kb_type, kb_data, "en"), encoding="utf-8")
     (kb_dir / "README.zh.md").write_text(render_kb_readme(kb_type, kb_data, "zh"), encoding="utf-8")
-    (kb_dir / "RANKING.md").write_text(render_ranking_md(kb_type, kb_data, "en"), encoding="utf-8")
-    (kb_dir / "RANKING.zh.md").write_text(render_ranking_md(kb_type, kb_data, "zh"), encoding="utf-8")
+    index_dir = kb_dir / "index"
+    index_dir.mkdir(parents=True, exist_ok=True)
+    (index_dir / "README.md").write_text(render_kb_index_readme(kb_type, kb_data, "en", mc_en), encoding="utf-8")
+    (index_dir / "README.zh.md").write_text(render_kb_index_readme(kb_type, kb_data, "zh", mc_zh), encoding="utf-8")
+    ranking_dir = kb_dir / "ranking"
+    ranking_dir.mkdir(parents=True, exist_ok=True)
+    (ranking_dir / "README.md").write_text(render_ranking_md(kb_type, kb_data, "en"), encoding="utf-8")
+    (ranking_dir / "README.zh.md").write_text(render_ranking_md(kb_type, kb_data, "zh"), encoding="utf-8")
     (kb_dir / "experiences" / "README.md").write_text(render_experiences_readme(kb_type, kb_data, "en"), encoding="utf-8")
     (kb_dir / "experiences" / "README.zh.md").write_text(render_experiences_readme(kb_type, kb_data, "zh"), encoding="utf-8")
-    (kb_dir / "notes" / "README.md").write_text(render_kb_notes_readme(kb_type, kb_data, "en", mc_en), encoding="utf-8")
-    (kb_dir / "notes" / "README.zh.md").write_text(render_kb_notes_readme(kb_type, kb_data, "zh", mc_zh), encoding="utf-8")
+    (kb_dir / "notes" / "README.md").write_text(render_kb_notes_readme(kb_type, kb_data, "en"), encoding="utf-8")
+    (kb_dir / "notes" / "README.zh.md").write_text(render_kb_notes_readme(kb_type, kb_data, "zh"), encoding="utf-8")
 
 
 def main() -> None:

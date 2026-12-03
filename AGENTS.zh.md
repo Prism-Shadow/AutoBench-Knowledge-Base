@@ -5,15 +5,17 @@
 ## 仓库内容概览
 
 - **`builder-kb/`** — 造题、任务设计、环境合成与筛选相关的知识库：
-  - [`builder-kb/README.zh.md`](builder-kb/README.zh.md)：Builder KB 总览（汇总 `notes/`、`experiences/` 与 `RANKING.zh.md` 入口）。
-  - [`builder-kb/notes/`](builder-kb/notes/README.zh.md)：从基准构建视角撰写的深度论文笔记，`notes/README.zh.md` 提供按标签与按调研方向索引。
+  - [`builder-kb/README.zh.md`](builder-kb/README.zh.md)：Builder KB 总览（汇总 `index/`、`ranking/`、`experiences/` 与 `notes/` 入口）。
+  - [`builder-kb/index/`](builder-kb/index/README.zh.md)：按标签与按调研方向整理的 Builder 笔记索引。
+  - [`builder-kb/ranking/`](builder-kb/ranking/README.zh.md)：按 `experiences/` 引用次数统计的文献排行。
   - [`builder-kb/experiences/`](builder-kb/experiences/README.zh.md)：历次造题与环境构建的经验记录。
-  - [`builder-kb/RANKING.zh.md`](builder-kb/RANKING.zh.md)：按 `experiences/` 引用次数统计的文献排行。
+  - [`builder-kb/notes/`](builder-kb/notes/README.zh.md)：存放基准构建视角深度论文笔记的目录。
 - **`judge-kb/`** — 评测、验证器、防作弊、Rubric 设计与裁判校准相关的知识库：
-  - [`judge-kb/README.zh.md`](judge-kb/README.zh.md)：Judge KB 总览（汇总 `notes/`、`experiences/` 与 `RANKING.zh.md` 入口）。
-  - [`judge-kb/notes/`](judge-kb/notes/README.zh.md)：从评测与审计视角撰写的深度论文笔记，`notes/README.zh.md` 提供按标签与按调研方向索引。
+  - [`judge-kb/README.zh.md`](judge-kb/README.zh.md)：Judge KB 总览（汇总 `index/`、`ranking/`、`experiences/` 与 `notes/` 入口）。
+  - [`judge-kb/index/`](judge-kb/index/README.zh.md)：按标签与按调研方向整理的 Judge 笔记索引。
+  - [`judge-kb/ranking/`](judge-kb/ranking/README.zh.md)：按 `experiences/` 引用次数统计的文献排行。
   - [`judge-kb/experiences/`](judge-kb/experiences/README.zh.md)：历次评测、判分器排雷与裁判校准的经验记录。
-  - [`judge-kb/RANKING.zh.md`](judge-kb/RANKING.zh.md)：按 `experiences/` 引用次数统计的文献排行。
+  - [`judge-kb/notes/`](judge-kb/notes/README.zh.md)：存放评测与审计视角深度论文笔记的目录。
 - **`Material-Collection/`** — 按领域整理的原始资料清单（[`Material-Collection/README.zh.md`](Material-Collection/README.zh.md)），收录论文、代码仓库、数据集与博客链接。
 
 ## 维护流程
@@ -55,7 +57,7 @@
      ---
      ```
    - 字段说明：
-     - `tags`：每篇填 1–3 个最核心的场景标签。先看对应 KB `notes/README.zh.md` 顶部的标签导航，匹配就复用已有标签，没有合适的可自由新建本语种短词（英文 `.md` 用英文标签，中文 `.zh.md` 用中文标签）。
+     - `tags`：每篇填 1–3 个最核心的场景标签。先看对应 KB `index/README.zh.md` 顶部的标签导航，匹配就复用已有标签，没有合适的可自由新建本语种短词（英文 `.md` 用英文标签，中文 `.zh.md` 用中文标签）。
      - `category`：填对应的单个主方向文件名（不含 `.md`，需存在于 `Material-Collection/`，且 `.md` 与 `.zh.md` 必须一致）。
      - `links`：只写存在的链接，支持的键名为 `paper`、`code`、`blog`、`site`、`dataset`、`social`。
    - 正文和表格中的货币符号 `$` 请转义为 `\$`（行内反引号内无需转义），避免 GitHub MathJax 误解析。
@@ -67,7 +69,7 @@
 - 每次完成一次 Benchmark 构建流程后，在 `builder-kb/experiences/` 新增 `<benchmark>_YYYY-MM-DD_<uid4>.md`（模板见 [`builder-kb/experiences/TEMPLATE.zh.md`](builder-kb/experiences/TEMPLATE.zh.md)）。
 - 每次完成一次 Benchmark 评测或 Judge 校准流程后，在 `judge-kb/experiences/` 新增 `<benchmark>_YYYY-MM-DD_<uid4>.md`（模板见 [`judge-kb/experiences/TEMPLATE.zh.md`](judge-kb/experiences/TEMPLATE.zh.md)）。
 - `<uid4>` 为 4 位随机小写字母或数字（如 `a3f9`），避免同日或并行提交发生文件名冲突；头部只需填 `title` 和 `date`，正文如实记录有效做法与失败踩坑。
-- 在经验文档末尾保留 `## 5. Cited Notes`（或 `## 引用文献`），逐行以相对链接列出本次实际参考或采纳的笔记（如 `- [EnvOpt](../notes/envopt.md)`），运行 `build_index.py` 后会自动统计并更新 `RANKING`。
+- 在经验文档末尾保留 `## 5. Cited Notes`（或 `## 引用文献`），逐行以相对链接列出本次实际参考或采纳的笔记（如 `- [EnvOpt](../notes/envopt.md)`），运行 `build_index.py` 后会自动统计并更新 `ranking/` 下的排行页。
 
 ### 3. 索引同步与检查
 

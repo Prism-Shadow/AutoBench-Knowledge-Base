@@ -7,7 +7,7 @@ date: '2026-12-03'
 
 **English** | [中文](./kb-bootstrap_2026-12-03_9c4e.zh.md)
 
-Synthesized from the initial batch of Judge-related papers and open-source projects; browse all notes by tag in the [Judge Notes Index](../notes/README.md).
+Synthesized from the initial batch of Judge-related papers and open-source projects; browse all notes by tag in the [Judge Notes Index](../index/README.md).
 
 ## 1. Recurring Empirically Validated Mechanisms
 

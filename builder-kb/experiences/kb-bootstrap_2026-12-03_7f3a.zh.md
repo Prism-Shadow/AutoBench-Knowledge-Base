@@ -7,7 +7,7 @@ date: '2026-12-03'
 
 [English](./kb-bootstrap_2026-12-03_7f3a.md) | **中文**
 
-整理自初期首批 Builder 相关论文与开源项目，按标签查阅完整笔记见 [Builder 笔记索引](../notes/README.zh.md)。
+整理自初期首批 Builder 相关论文与开源项目，按标签查阅完整笔记见 [Builder 笔记索引](../index/README.zh.md)。
 
 ## 1. 实证中最反复出现的有效机制
 

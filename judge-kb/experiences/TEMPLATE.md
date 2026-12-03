@@ -21,5 +21,5 @@ date: "YYYY-MM-DD"
 - List 3–5 actionable takeaways or open hypotheses for the next evaluation run.
 
 ## 5. Cited Notes
-<!-- List knowledge-base notes consulted in this run, one per line; scripts/build_index.py automatically updates RANKING.md -->
+<!-- List knowledge-base notes consulted in this run, one per line; scripts/build_index.py automatically updates ranking/README.md -->
 - [EvalOpt](../notes/evalopt.md)

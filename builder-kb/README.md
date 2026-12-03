@@ -6,9 +6,10 @@ Literature notes and experience logs for benchmark task design, environment synt
 
 ## Contents
 
-- **[`notes/`](./notes/README.md)** — 41 literature notes, indexed by tag and by domain.
+- **[`index/`](./index/README.md)** — Indexes for all 41 literature notes (by tag and by domain).
+- **[`ranking/`](./ranking/README.md)** — Note citation ranking aggregated from `experiences/`.
 - **[`experiences/`](./experiences/README.md)** — 1 experience log(s) ([TEMPLATE.md](./experiences/TEMPLATE.md)).
-- **[`RANKING.md`](./RANKING.md)** — Note citation ranking aggregated from `experiences/`.
+- **[`notes/`](./notes/README.md)** — Directory storing all 41 deep reading notes.
 
 ## Recent Experiences
 
@@ -16,4 +17,4 @@ Literature notes and experience logs for benchmark task design, environment synt
 
 ## Note Tags
 
-[Difficulty & Anti-Saturation](./notes/README.md#difficulty--anti-saturation) (24) · [Sandbox & Runtime](./notes/README.md#sandbox--runtime) (21) · [Task Design](./notes/README.md#task-design) (20) · [Ground Truth & Reference Solutions](./notes/README.md#ground-truth--reference-solutions) (17) · [Behavioral Probing & Filtering](./notes/README.md#behavioral-probing--filtering) (11) · [Automated Synthesis Loops](./notes/README.md#automated-synthesis-loops) (10) · [Real-Trajectory Mining](./notes/README.md#real-trajectory-mining) (6) · [Retrieval Corpus Construction](./notes/README.md#retrieval-corpus-construction) (5) · [Multi-Agent & Experiment Orchestration](./notes/README.md#multi-agent--experiment-orchestration) (3)
+[Difficulty & Anti-Saturation](./index/README.md#difficulty--anti-saturation) (24) · [Sandbox & Runtime](./index/README.md#sandbox--runtime) (21) · [Task Design](./index/README.md#task-design) (20) · [Ground Truth & Reference Solutions](./index/README.md#ground-truth--reference-solutions) (17) · [Behavioral Probing & Filtering](./index/README.md#behavioral-probing--filtering) (11) · [Automated Synthesis Loops](./index/README.md#automated-synthesis-loops) (10) · [Real-Trajectory Mining](./index/README.md#real-trajectory-mining) (6) · [Retrieval Corpus Construction](./index/README.md#retrieval-corpus-construction) (5) · [Multi-Agent & Experiment Orchestration](./index/README.md#multi-agent--experiment-orchestration) (3)

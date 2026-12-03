@@ -10,14 +10,16 @@ AutoBench 的造题与评测知识库，由两个独立的知识库（**Builder 
 AutoBench-Knowledge-Base/
 ├── builder-kb/                    # 造题知识库
 │   ├── README.md                  # 造题知识库总览
-│   ├── RANKING.md                 # 文献引用排行（按 experience 引用次数统计）
+│   ├── index/                     # 文献笔记索引（按标签与调研方向）
+│   ├── ranking/                   # 文献引用排行（按 experience 引用次数统计）
 │   ├── experiences/               # 历次造题经验记录
-│   └── notes/                     # 文献阅读笔记（按标签与调研方向索引）
+│   └── notes/                     # 文献阅读笔记目录
 ├── judge-kb/                      # 评测知识库
 │   ├── README.md                  # 评测知识库总览
-│   ├── RANKING.md                 # 文献引用排行（按 experience 引用次数统计）
+│   ├── index/                     # 文献笔记索引（按标签与调研方向）
+│   ├── ranking/                   # 文献引用排行（按 experience 引用次数统计）
 │   ├── experiences/               # 历次评测经验记录
-│   └── notes/                     # 文献阅读笔记（按标签与调研方向索引）
+│   └── notes/                     # 文献阅读笔记目录
 ├── Material-Collection/           # 原始资料链接汇总（论文、仓库、博客等）
 ├── scripts/
 │   ├── build_index.py             # 自动更新各级 README 索引与引用排行
@@ -30,22 +32,24 @@ AutoBench-Knowledge-Base/
 
 ## 索引结构
 
-`builder-kb/` 和 `judge-kb/` 下的各级索引与 `RANKING` 均由 [`scripts/build_index.py`](./scripts/build_index.py) 自动生成（根目录与 `Material-Collection/README.md` 手动维护），点开目录就能顺着层级找到对应的经验和笔记：
+`builder-kb/` 和 `judge-kb/` 下的各级索引与排行页均由 [`scripts/build_index.py`](./scripts/build_index.py) 自动生成（根目录与 `Material-Collection/README.md` 手动维护），点开目录就能顺着层级找到对应的经验和笔记：
 
 ```text
 README.zh.md（仓库入口）
   │
   ├──► builder-kb/README.zh.md（造题知识库总览）
-  │      ├──► RANKING.zh.md（按 experience 引用次数统计的文献排行）
-  │      ├──► experiences/README.zh.md  ──►  <benchmark>_YYYY-MM-DD_<uid4>.zh.md
-  │      └──► notes/README.zh.md        ──►  <paper_name>.zh.md（按标签与调研方向索引）
+  │      ├──► index/README.zh.md        （按标签与调研方向索引）──► ../notes/<paper_name>.zh.md
+  │      ├──► ranking/README.zh.md      （按 experience 引用次数统计的文献排行）
+  │      ├──► experiences/README.zh.md  ──► <benchmark>_YYYY-MM-DD_<uid4>.zh.md
+  │      └──► notes/README.zh.md        （文献笔记目录说明）
   │
   ├──► judge-kb/README.zh.md（评测知识库总览）
-  │      ├──► RANKING.zh.md（按 experience 引用次数统计的文献排行）
-  │      ├──► experiences/README.zh.md  ──►  <benchmark>_YYYY-MM-DD_<uid4>.zh.md
-  │      └──► notes/README.zh.md        ──►  <paper_name>.zh.md（按标签与调研方向索引）
+  │      ├──► index/README.zh.md        （按标签与调研方向索引）──► ../notes/<paper_name>.zh.md
+  │      ├──► ranking/README.zh.md      （按 experience 引用次数统计的文献排行）
+  │      ├──► experiences/README.zh.md  ──► <benchmark>_YYYY-MM-DD_<uid4>.zh.md
+  │      └──► notes/README.zh.md        （文献笔记目录说明）
   │
-  └──► Material-Collection/README.zh.md ──►  01-*.md .. 23-*.md
+  └──► Material-Collection/README.zh.md ──► 01-*.md .. 23-*.md
 ```
 
 ## 更新与贡献

@@ -5,15 +5,17 @@
 ## Repository Map
 
 - **`builder-kb/`** — Knowledge base for benchmark construction, task design, environment synthesis, and filtering:
-  - [`builder-kb/README.md`](builder-kb/README.md): Builder KB overview (links to `notes/`, `experiences/`, and `RANKING.md`).
-  - [`builder-kb/notes/`](builder-kb/notes/README.md): deep reading notes from the benchmark-construction perspective, indexed by tag and by domain in `notes/README.md`.
+  - [`builder-kb/README.md`](builder-kb/README.md): Builder KB overview (links to `index/`, `ranking/`, `experiences/`, and `notes/`).
+  - [`builder-kb/index/`](builder-kb/index/README.md): indexes of all Builder notes grouped by tag and by domain.
+  - [`builder-kb/ranking/`](builder-kb/ranking/README.md): note citation counts aggregated from `experiences/`.
   - [`builder-kb/experiences/`](builder-kb/experiences/README.md): experience logs from benchmark construction runs.
-  - [`builder-kb/RANKING.md`](builder-kb/RANKING.md): note citation counts aggregated from `experiences/`.
+  - [`builder-kb/notes/`](builder-kb/notes/README.md): directory storing deep reading notes from the benchmark-construction perspective.
 - **`judge-kb/`** — Knowledge base for evaluation, verification, anti-cheating, rubric design, and judge calibration:
-  - [`judge-kb/README.md`](judge-kb/README.md): Judge KB overview (links to `notes/`, `experiences/`, and `RANKING.md`).
-  - [`judge-kb/notes/`](judge-kb/notes/README.md): deep reading notes from the evaluation and auditing perspective, indexed by tag and by domain in `notes/README.md`.
+  - [`judge-kb/README.md`](judge-kb/README.md): Judge KB overview (links to `index/`, `ranking/`, `experiences/`, and `notes/`).
+  - [`judge-kb/index/`](judge-kb/index/README.md): indexes of all Judge notes grouped by tag and by domain.
+  - [`judge-kb/ranking/`](judge-kb/ranking/README.md): note citation counts aggregated from `experiences/`.
   - [`judge-kb/experiences/`](judge-kb/experiences/README.md): experience logs from evaluation and judge calibration runs.
-  - [`judge-kb/RANKING.md`](judge-kb/RANKING.md): note citation counts aggregated from `experiences/`.
+  - [`judge-kb/notes/`](judge-kb/notes/README.md): directory storing deep reading notes from the evaluation and auditing perspective.
 - **`Material-Collection/`** — Domain tables ([`Material-Collection/README.md`](Material-Collection/README.md)) listing raw source links (papers, code repos, datasets, blogs).
 
 ## Maintenance Workflow
@@ -55,7 +57,7 @@ When adding a paper, benchmark, repository, or write-up to `Material-Collection/
      ---
      ```
    - Field notes:
-     - `tags`: assign 1–3 core tags. Check the tag bar at the top of the target KB's `notes/README.md` first and reuse existing tags when they fit; create new concise tags in the note's language (English in `.md`, Chinese in `.zh.md`) when needed.
+     - `tags`: assign 1–3 core tags. Check the tag bar at the top of the target KB's `index/README.md` first and reuse existing tags when they fit; create new concise tags in the note's language (English in `.md`, Chinese in `.zh.md`) when needed.
      - `category`: the primary `Material-Collection/` table filename without `.md` (must match between `.md` and `.zh.md`).
      - `links`: include only URLs that exist. Supported keys: `paper`, `code`, `blog`, `site`, `dataset`, `social`.
    - Escape literal currency `$` in prose/tables as `\$` (never inside backticks) so GitHub MathJax does not misparse prices as inline math.
@@ -67,7 +69,7 @@ When adding a paper, benchmark, repository, or write-up to `Material-Collection/
 - After a benchmark construction run, add `<benchmark>_YYYY-MM-DD_<uid4>.md` to `builder-kb/experiences/` (template: [`builder-kb/experiences/TEMPLATE.md`](builder-kb/experiences/TEMPLATE.md)).
 - After an evaluation or judge calibration run, add `<benchmark>_YYYY-MM-DD_<uid4>.md` to `judge-kb/experiences/` (template: [`judge-kb/experiences/TEMPLATE.md`](judge-kb/experiences/TEMPLATE.md)).
 - `<uid4>` is 4 random lowercase alphanumeric characters (e.g., `a3f9`) to avoid filename collisions across parallel or same-day runs. Frontmatter only takes `title` and `date`.
-- Include a bottom `## 5. Cited Notes` (or `## Cited Notes` / `## References`) section listing each consulted note via relative link (e.g., `- [EnvOpt](../notes/envopt.md)`). Running `build_index.py` counts unique citations from English experience logs and updates both `RANKING.md` and `RANKING.zh.md`.
+- Include a bottom `## 5. Cited Notes` (or `## Cited Notes` / `## References`) section listing each consulted note via relative link (e.g., `- [EnvOpt](../notes/envopt.md)`). Running `build_index.py` counts unique citations from English experience logs and updates `ranking/README.md` and `ranking/README.zh.md`.
 
 ### 3. Index Sync & Validation
 
