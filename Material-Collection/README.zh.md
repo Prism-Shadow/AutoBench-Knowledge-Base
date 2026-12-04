@@ -47,6 +47,7 @@
 | 18 | [Safety Benchmark](./18-safety-benchmark.md) |
 | 22 | [多模态与影视媒体 Benchmark](./22-multimodal-media-benchmark.md) |
 | 23 | [具身智能与机器人 Benchmark](./23-embodied-robotics-benchmark.md) |
+| 24 | [个人智能体 Benchmark](./24-personal-agent-benchmark.md) |
 
 ---
 
