@@ -2,11 +2,11 @@
 
 [English](./README.md) | **中文**
 
-共 63 篇笔记。跳转至 [按标签索引](#按标签索引) · [按调研方向索引](#按调研方向索引) | 返回 [Judge KB](../README.zh.md) · [引用排行](../ranking/README.zh.md)。
+共 64 篇笔记。跳转至 [按标签索引](#按标签索引) · [按调研方向索引](#按调研方向索引) | 返回 [Judge KB](../README.zh.md) · [引用排行](../ranking/README.zh.md)。
 
 ## 按标签索引
 
-**标签导航**：[确定性验证](#确定性验证) (31) · [Judge 校准与对齐](#judge-校准与对齐) (30) · [可解性与判分器自检](#可解性与判分器自检) (26) · [反作弊与隔离](#反作弊与隔离) (24) · [Rubric 设计](#rubric-设计) (17) · [题目真实性与去泄漏](#题目真实性与去泄漏) (17) · [性能与抗饱和指标](#性能与抗饱和指标) (15) · [统计稳健性与防漂移](#统计稳健性与防漂移) (12) · [开放域与交付物评审](#开放域与交付物评审) (10)
+**标签导航**：[确定性验证](#确定性验证) (32) · [Judge 校准与对齐](#judge-校准与对齐) (30) · [可解性与判分器自检](#可解性与判分器自检) (27) · [反作弊与隔离](#反作弊与隔离) (25) · [Rubric 设计](#rubric-设计) (17) · [题目真实性与去泄漏](#题目真实性与去泄漏) (17) · [性能与抗饱和指标](#性能与抗饱和指标) (15) · [统计稳健性与防漂移](#统计稳健性与防漂移) (12) · [开放域与交付物评审](#开放域与交付物评审) (10)
 
 ### 确定性验证
 
@@ -26,6 +26,7 @@
 - **[MultiKernelBench](../notes/multikernelbench.zh.md)**（[论文](https://arxiv.org/abs/2507.17773) · [代码](https://github.com/wzzll123/MultiKernelBench)） — 覆盖 GPU/NPU/TPU 的 285 题跨平台算子基准，结合 AST 白黑名单检测防调包作弊。
 - **[NeMo Data Designer](../notes/nemo-data-designer.zh.md)**（[论文](https://arxiv.org/abs/2609.17699) · [代码](https://github.com/NVIDIA-NeMo/DataDesigner) · [官网](https://docs.nvidia.com/nemo/datadesigner/) · [数据](https://huggingface.co/datasets/nvidia/Nemotron-Personas-USA)） — 将确定性校验、多维结构化 LLM 裁判与过滤后分布审计内嵌为 DAG 一等列的质量治理体系。
 - **[OmegaUse-OfficeVal](../notes/omegause-officeval.zh.md)**（[论文](https://arxiv.org/abs/2607.27155) · [代码](https://github.com/baidu-frontier-research/OmegaUse-OfficeVal) · [博客](https://omegause-officeval.github.io/) · [数据](https://huggingface.co/datasets/baidu-frontier-research/OmegaUse-OfficeVal)） — 以可用性硬熔断、对称返工负权、四分流人机消解与经济加权构建长程办公纯代码判分体系。
+- **[PersonalAgentEval (PALE)](../notes/personalagenteval.zh.md)**（[代码](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam) · [博客](https://personalagenteval.com/PALE/) · [官网](https://personalagenteval.com/) · [原帖](https://x.com/XiaominLi98/status/2128574099517784571)） — MatrAIx 个人与 CLAW 智能体评测与判分体系，融合严苛 PII 整题解决率、10 项事件级安全行为率、五角色隔离探针与同模型无提示/有提示准入门禁。
 - **[RAS-Eval](../notes/ras-eval.zh.md)**（[论文](https://arxiv.org/abs/2506.15253) · [代码](https://github.com/lanzer-tree/RAS-Eval) · [数据](https://huggingface.co/datasets/lanzertree/RAS-Eval)） — 以 LTL 规约与 nuXmv 检测替代 LLM 裁判，低开销捕获长程调用瞬态越权并实现扰动零翻转。
 - **[RedTeamCUA (RTC-Bench)](../notes/redteamcua.zh.md)**（[论文](https://arxiv.org/abs/2505.21936) · [代码](https://github.com/OSU-NLP-Group/RedTeamCUA) · [官网](https://osu-nlp-group.github.io/RedTeamCUA/)） — 解耦导航干扰的 CUA 安全评测框架，以执行断言判 ASR、轨迹裁判判 AR 揭示 92.5% 潜在劫持。
 - **[SOL-ExecBench](../notes/sol-execbench.zh.md)**（[论文](https://arxiv.org/abs/2603.19173) · [代码](https://github.com/NVIDIA/sol-execbench) · [博客](https://research.nvidia.com/benchmarks/sol-execbench) · [数据](https://huggingface.co/datasets/nvidia/SOL-ExecBench)） — 以解析硬件光速界构建有界 SOL Score，并借 589 例真实作弊打造软硬协同纵深防作弊沙箱。
@@ -94,6 +95,7 @@
 - **[FrontierCowork](../notes/frontiercowork.zh.md)**（[论文](https://arxiv.org/abs/2611.41685) · [代码](https://github.com/nf202/FrontierCowork)） — 120 题 6 域专业基准，以六道门禁、四联自检、Excel 原地改数重算与主动取证盲审构建可信验证。
 - **[gBench](../notes/gbench.zh.md)**（[代码](https://github.com/google-deepmind/gbench)） — DeepMind 统一评测基座，以双哈希防漂移、Hard-Error 归因与模板孪生探针保障榜单可信。
 - **[GDPx (SemiAnalysis)](../notes/gdpx.zh.md)**（[博客](https://newsletter.semianalysis.com/p/gdpx-measuring-frontier-model-capabilities) · [官网](https://gdpx.semianalysis.com/)） — 以首轮一次性 Agentic QA 遏制刷检，集成 11 域统计/扰动/物理签核与行为红线判分。
+- **[PersonalAgentEval (PALE)](../notes/personalagenteval.zh.md)**（[代码](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam) · [博客](https://personalagenteval.com/PALE/) · [官网](https://personalagenteval.com/) · [原帖](https://x.com/XiaominLi98/status/2128574099517784571)） — MatrAIx 个人与 CLAW 智能体评测与判分体系，融合严苛 PII 整题解决率、10 项事件级安全行为率、五角色隔离探针与同模型无提示/有提示准入门禁。
 - **[RAS-Eval](../notes/ras-eval.zh.md)**（[论文](https://arxiv.org/abs/2506.15253) · [代码](https://github.com/lanzer-tree/RAS-Eval) · [数据](https://huggingface.co/datasets/lanzertree/RAS-Eval)） — 以 LTL 规约与 nuXmv 检测替代 LLM 裁判，低开销捕获长程调用瞬态越权并实现扰动零翻转。
 - **[RSIBench-Infra](../notes/rsibench-infra.zh.md)**（[论文](https://arxiv.org/abs/2611.24395) · [博客](https://rsibench-infra.github.io)） — 以 OCI 三作业隔离、多模态/训练质量门控、正负控制自检与系统级 SOL 评分评测跨栈 Infra。
 - **[SPADE](../notes/spade.zh.md)**（[论文](https://arxiv.org/abs/2608.19197) · [代码](https://github.com/spade-rl/spade) · [官网](https://spade-rl.github.io) · [数据](https://huggingface.co/spade-rl)） — 在线自合成可执行状态机与内置判分器，借多级可解性门禁、特权提示后悔与双嵌入多样性审计防止自博弈作弊坍塌。
@@ -120,6 +122,7 @@
 - **[KernelBench](../notes/kernelbench.zh.md)**（[论文](https://arxiv.org/abs/2502.10517) · [代码](https://github.com/ScalingIntelligence/KernelBench) · [博客](https://scalingintelligence.stanford.edu/blogs/kernelbench/) · [数据](https://huggingface.co/datasets/ScalingIntelligence/KernelBench)） — 250 题 GPU Kernel 基准，首创抗饱和指标 fast_p 并沉淀多层次计时、静态与对抗反作弊防线。
 - **[MediaStormBench-CameraLog](../notes/mediastormbench-cameralog.zh.md)**（[论文](https://arxiv.org/abs/2611.32172) · [代码](https://github.com/MediaStorm-Tech/MediaStormBench) · [博客](https://tech.ysjf.com/mediastormbench) · [数据](https://huggingface.co/datasets/mediatech-tech/MediaStormBench) · [原帖](https://mp.weixin.qq.com/s/3fAUBxGm5vzOoKY-fMD4Lw)） — 影视 Log 曲线识别基准，用缺选项拒答与跨机身解耦探针检验模型是否真看懂画面。
 - **[MultiKernelBench](../notes/multikernelbench.zh.md)**（[论文](https://arxiv.org/abs/2507.17773) · [代码](https://github.com/wzzll123/MultiKernelBench)） — 覆盖 GPU/NPU/TPU 的 285 题跨平台算子基准，结合 AST 白黑名单检测防调包作弊。
+- **[PersonalAgentEval (PALE)](../notes/personalagenteval.zh.md)**（[代码](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam) · [博客](https://personalagenteval.com/PALE/) · [官网](https://personalagenteval.com/) · [原帖](https://x.com/XiaominLi98/status/2128574099517784571)） — MatrAIx 个人与 CLAW 智能体评测与判分体系，融合严苛 PII 整题解决率、10 项事件级安全行为率、五角色隔离探针与同模型无提示/有提示准入门禁。
 - **[RAS-Eval](../notes/ras-eval.zh.md)**（[论文](https://arxiv.org/abs/2506.15253) · [代码](https://github.com/lanzer-tree/RAS-Eval) · [数据](https://huggingface.co/datasets/lanzertree/RAS-Eval)） — 以 LTL 规约与 nuXmv 检测替代 LLM 裁判，低开销捕获长程调用瞬态越权并实现扰动零翻转。
 - **[Recursive AutoResearch](../notes/recursive-automated-ai-research.zh.md)**（[代码](https://github.com/recursive-org/first-steps-toward-automated-ai-research) · [博客](https://recursive.com/updates/first-steps-toward-automated-ai-research)） — 在三项 AI 研究基准创 SoTA 并证实评测器协同演化律：搜索越强，反作弊审计与统计门控越需同步升级。
 - **[RedTeamCUA (RTC-Bench)](../notes/redteamcua.zh.md)**（[论文](https://arxiv.org/abs/2505.21936) · [代码](https://github.com/OSU-NLP-Group/RedTeamCUA) · [官网](https://osu-nlp-group.github.io/RedTeamCUA/)） — 解耦导航干扰的 CUA 安全评测框架，以执行断言判 ASR、轨迹裁判判 AR 揭示 92.5% 潜在劫持。
@@ -331,3 +334,7 @@
 ### [23. 具身智能与机器人 Benchmark](../../Material-Collection/23-embodied-robotics-benchmark.md)
 
 - **[Embodied First Exam](../notes/embodied-first-exam.zh.md)**（[论文](https://arxiv.org/abs/2611.12177) · [代码](https://github.com/mll-lab-nu/embodied-first-exam) · [博客](https://www.embodied-first-exam.ai/) · [数据](https://huggingface.co/datasets/MLL-Lab/embodied-first-exam-public)） — 入库前红队攻防验判分器、HTTP 隔离与稳定窗口防误判，量化 Harness 12pp 偏差与阶段归因。
+
+### [24. 个人智能体 Benchmark](../../Material-Collection/24-personal-agent-benchmark.md)
+
+- **[PersonalAgentEval (PALE)](../notes/personalagenteval.zh.md)**（[代码](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam) · [博客](https://personalagenteval.com/PALE/) · [官网](https://personalagenteval.com/) · [原帖](https://x.com/XiaominLi98/status/2128574099517784571)） — MatrAIx 个人与 CLAW 智能体评测与判分体系，融合严苛 PII 整题解决率、10 项事件级安全行为率、五角色隔离探针与同模型无提示/有提示准入门禁。
