@@ -47,6 +47,7 @@ This directory aggregates raw source links for high-impact benchmarks, methodolo
 | 18 | [Safety Benchmarks](./18-safety-benchmark.md) |
 | 22 | [Multimodal & Video/Media Benchmarks](./22-multimodal-media-benchmark.md) |
 | 23 | [Embodied AI & Robotics Benchmarks](./23-embodied-robotics-benchmark.md) |
+| 24 | [Personal Agent Benchmarks](./24-personal-agent-benchmark.md) |
 
 ---
 

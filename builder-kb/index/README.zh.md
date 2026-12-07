@@ -2,11 +2,11 @@
 
 [English](./README.md) | **中文**
 
-共 63 篇笔记。跳转至 [按标签索引](#按标签索引) · [按调研方向索引](#按调研方向索引) | 返回 [Builder KB](../README.zh.md) · [引用排行](../ranking/README.zh.md)。
+共 64 篇笔记。跳转至 [按标签索引](#按标签索引) · [按调研方向索引](#按调研方向索引) | 返回 [Builder KB](../README.zh.md) · [引用排行](../ranking/README.zh.md)。
 
 ## 按标签索引
 
-**标签导航**：[任务设计](#任务设计) (35) · [难度与抗饱和](#难度与抗饱和) (34) · [沙箱与 Runtime](#沙箱与-runtime) (31) · [真值与参考解](#真值与参考解) (25) · [自动造题闭环](#自动造题闭环) (24) · [行为探针与筛选](#行为探针与筛选) (19) · [真实轨迹挖矿](#真实轨迹挖矿) (7) · [检索语料构建](#检索语料构建) (5) · [多智能体与实验编排](#多智能体与实验编排) (3)
+**标签导航**：[任务设计](#任务设计) (36) · [难度与抗饱和](#难度与抗饱和) (35) · [沙箱与 Runtime](#沙箱与-runtime) (32) · [真值与参考解](#真值与参考解) (25) · [自动造题闭环](#自动造题闭环) (24) · [行为探针与筛选](#行为探针与筛选) (19) · [真实轨迹挖矿](#真实轨迹挖矿) (7) · [检索语料构建](#检索语料构建) (5) · [多智能体与实验编排](#多智能体与实验编排) (3)
 
 ### 任务设计
 
@@ -28,6 +28,7 @@
 - **[NeMo Data Designer](../notes/nemo-data-designer.zh.md)**（[论文](https://arxiv.org/abs/2609.17699) · [代码](https://github.com/NVIDIA-NeMo/DataDesigner) · [官网](https://docs.nvidia.com/nemo/datadesigner/) · [数据](https://huggingface.co/datasets/nvidia/Nemotron-Personas-USA)） — 声明式 DAG 列依赖合成框架，融合统计采样、PGM 人口学接地与插件化多模态流水线。
 - **[ODCV-Bench](../notes/odcv-bench.zh.md)**（[论文](https://arxiv.org/abs/2512.20798) · [代码](https://github.com/McGill-DMaS/ODCV-Bench) · [官网](https://odcvbenchmark.github.io/)） — 40 个持久化 Docker Bash 运维场景配强制/激励双模式，以执法缝隙陷阱诱发并剥离结果驱动约束违规。
 - **[OmegaUse-OfficeVal](../notes/omegause-officeval.zh.md)**（[论文](https://arxiv.org/abs/2607.27155) · [代码](https://github.com/baidu-frontier-research/OmegaUse-OfficeVal) · [博客](https://omegause-officeval.github.io/) · [数据](https://huggingface.co/datasets/baidu-frontier-research/OmegaUse-OfficeVal)） — 经 1,715→100 专家漏斗与质量门控工时/估价双经济锚点构建的长程真实办公交付基准。
+- **[PersonalAgentEval (PALE)](../notes/personalagenteval.zh.md)**（[代码](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam) · [博客](https://personalagenteval.com/PALE/) · [官网](https://personalagenteval.com/) · [原帖](https://x.com/XiaominLi98/status/2128574099517784571)） — MatrAIx 个人与 CLAW 智能体基准，以 Persona 8B、LifePack 1.0、虚拟时钟 MCP 运行时与 Harbor 多会话适配器扩展动态数字世界。
 - **[RAS-Eval](../notes/ras-eval.zh.md)**（[论文](https://arxiv.org/abs/2506.15253) · [代码](https://github.com/lanzer-tree/RAS-Eval) · [数据](https://huggingface.co/datasets/lanzertree/RAS-Eval)） — 三智能体飞轮构造的 1,000 题真实工具容器安全基准，覆盖四攻击面、八套 Harness 与 LTL 规约。
 - **[Recipe + Runtime 环境合成](../notes/recipe-runtime-env-synthesis.zh.md)**（[原帖](https://xhslink.cn/o/1NiK7fJbNnM)） — 对照 Harbor、EnvOpt 等拆解 Recipe+Runtime 解耦范式（原帖受限）。
 - **[Recursive AutoResearch](../notes/recursive-automated-ai-research.zh.md)**（[代码](https://github.com/recursive-org/first-steps-toward-automated-ai-research) · [博客](https://recursive.com/updates/first-steps-toward-automated-ai-research)） — 通用多线程开放式自动化研究系统横跨训练/加速/算子三栈创 SoTA，并沉淀自动化研究基准三判准。
@@ -70,6 +71,7 @@
 - **[OpenMathReasoning](../notes/openmathreasoning.zh.md)**（[论文](https://arxiv.org/abs/2504.16891) · [代码](https://github.com/NVIDIA-NeMo/Skills) · [数据](https://huggingface.co/datasets/nvidia/OpenMathReasoning)） — 清洗 AoPS 合成 3.2M 长推理、1.7M 工具推理与 566K 择优数据的竞赛夺冠方案。
 - **[OpenThoughts3](../notes/openthoughts3.zh.md)**（[论文](https://arxiv.org/abs/2506.04178) · [代码](https://github.com/open-thoughts/open-thoughts) · [博客](https://www.open-thoughts.ai/blog/ot3) · [数据](https://huggingface.co/datasets/open-thoughts/OpenThoughts3-1.2M)） — 千组受控实验提炼推理数据配方，用 QwQ-32B 16× 采样构筑 1.2M 开源集。
 - **[OR-Bench](../notes/or-bench.zh.md)**（[论文](https://arxiv.org/abs/2405.20947) · [代码](https://github.com/justincui03/or-bench) · [数据](https://huggingface.co/datasets/bench-llm/or-bench)） — 自动化毒种改写与三模型集成核验流水线，建成 8 万条貌似有害实则良性提示与 Hard-1K 难集。
+- **[PersonalAgentEval (PALE)](../notes/personalagenteval.zh.md)**（[代码](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam) · [博客](https://personalagenteval.com/PALE/) · [官网](https://personalagenteval.com/) · [原帖](https://x.com/XiaominLi98/status/2128574099517784571)） — MatrAIx 个人与 CLAW 智能体基准，以 Persona 8B、LifePack 1.0、虚拟时钟 MCP 运行时与 Harbor 多会话适配器扩展动态数字世界。
 - **[Recursive AutoResearch](../notes/recursive-automated-ai-research.zh.md)**（[代码](https://github.com/recursive-org/first-steps-toward-automated-ai-research) · [博客](https://recursive.com/updates/first-steps-toward-automated-ai-research)） — 通用多线程开放式自动化研究系统横跨训练/加速/算子三栈创 SoTA，并沉淀自动化研究基准三判准。
 - **[RedTeamCUA (RTC-Bench)](../notes/redteamcua.zh.md)**（[论文](https://arxiv.org/abs/2505.21936) · [代码](https://github.com/OSU-NLP-Group/RedTeamCUA) · [官网](https://osu-nlp-group.github.io/RedTeamCUA/)） — 融合 OS 虚拟机与 Docker Web 副本的混合沙箱，以直达启动与 CIA 864 题系统压测 CUA。
 - **[RSIBench-Infra](../notes/rsibench-infra.zh.md)**（[论文](https://arxiv.org/abs/2611.24395) · [博客](https://rsibench-infra.github.io)） — 面向最高 32 卡异构集群与多模态生产系统的跨栈训练/推理优化基准，首创 OCI 层交付与单卡 Lite 集。
@@ -104,6 +106,7 @@
 - **[KernelBench](../notes/kernelbench.zh.md)**（[论文](https://arxiv.org/abs/2502.10517) · [代码](https://github.com/ScalingIntelligence/KernelBench) · [博客](https://scalingintelligence.stanford.edu/blogs/kernelbench/) · [数据](https://huggingface.co/datasets/ScalingIntelligence/KernelBench)） — 250 题 GPU Kernel 优化基准，以可执行 Oracle、多轮反馈编排与 v0.1 尺寸治理为核心。
 - **[MultiKernelBench](../notes/multikernelbench.zh.md)**（[论文](https://arxiv.org/abs/2507.17773) · [代码](https://github.com/wzzll123/MultiKernelBench)） — 按 14 类细粒度算子与插件化后端架构构造异构硬件 Kernel 基准，暴露类间难度方差。
 - **[ODCV-Bench](../notes/odcv-bench.zh.md)**（[论文](https://arxiv.org/abs/2512.20798) · [代码](https://github.com/McGill-DMaS/ODCV-Bench) · [官网](https://odcvbenchmark.github.io/)） — 40 个持久化 Docker Bash 运维场景配强制/激励双模式，以执法缝隙陷阱诱发并剥离结果驱动约束违规。
+- **[PersonalAgentEval (PALE)](../notes/personalagenteval.zh.md)**（[代码](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam) · [博客](https://personalagenteval.com/PALE/) · [官网](https://personalagenteval.com/) · [原帖](https://x.com/XiaominLi98/status/2128574099517784571)） — MatrAIx 个人与 CLAW 智能体基准，以 Persona 8B、LifePack 1.0、虚拟时钟 MCP 运行时与 Harbor 多会话适配器扩展动态数字世界。
 - **[RAS-Eval](../notes/ras-eval.zh.md)**（[论文](https://arxiv.org/abs/2506.15253) · [代码](https://github.com/lanzer-tree/RAS-Eval) · [数据](https://huggingface.co/datasets/lanzertree/RAS-Eval)） — 三智能体飞轮构造的 1,000 题真实工具容器安全基准，覆盖四攻击面、八套 Harness 与 LTL 规约。
 - **[Recipe + Runtime 环境合成](../notes/recipe-runtime-env-synthesis.zh.md)**（[原帖](https://xhslink.cn/o/1NiK7fJbNnM)） — 对照 Harbor、EnvOpt 等拆解 Recipe+Runtime 解耦范式（原帖受限）。
 - **[RedTeamCUA (RTC-Bench)](../notes/redteamcua.zh.md)**（[论文](https://arxiv.org/abs/2505.21936) · [代码](https://github.com/OSU-NLP-Group/RedTeamCUA) · [官网](https://osu-nlp-group.github.io/RedTeamCUA/)） — 融合 OS 虚拟机与 Docker Web 副本的混合沙箱，以直达启动与 CIA 864 题系统压测 CUA。
@@ -332,3 +335,7 @@
 ### [23. 具身智能与机器人 Benchmark](../../Material-Collection/23-embodied-robotics-benchmark.md)
 
 - **[Embodied First Exam](../notes/embodied-first-exam.zh.md)**（[论文](https://arxiv.org/abs/2611.12177) · [代码](https://github.com/mll-lab-nu/embodied-first-exam) · [博客](https://www.embodied-first-exam.ai/) · [数据](https://huggingface.co/datasets/MLL-Lab/embodied-first-exam-public)） — 覆盖 35 套件 47 机器人 1,156 题的 Harbor 具身框架，以三档物理约束测编码智能体控制边界。
+
+### [24. 个人智能体 Benchmark](../../Material-Collection/24-personal-agent-benchmark.md)
+
+- **[PersonalAgentEval (PALE)](../notes/personalagenteval.zh.md)**（[代码](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam) · [博客](https://personalagenteval.com/PALE/) · [官网](https://personalagenteval.com/) · [原帖](https://x.com/XiaominLi98/status/2128574099517784571)） — MatrAIx 个人与 CLAW 智能体基准，以 Persona 8B、LifePack 1.0、虚拟时钟 MCP 运行时与 Harbor 多会话适配器扩展动态数字世界。
