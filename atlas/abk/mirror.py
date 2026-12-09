@@ -48,6 +48,7 @@ REF_RE = {
     "hf": re.compile(r"[\w.-]+/[\w.-]+"),
     "url": re.compile(r"https?://\S+"),
 }
+HOST_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._@:-]*$")
 DEFAULT_MAX_GB = 20  # per data ref; bigger ones are recorded as deferred until someone approves them
 CODE_MAX_GB = 3
 RESERVE_GB = 1000  # the mirror disk is shared: never fill it below this much free space
@@ -79,10 +80,20 @@ def via_local(ref):
     return any(host == h or host.endswith("." + h) for h in LOCAL_URL_HOSTS)
 
 
+def valid_ref(scheme, rest):
+    if scheme not in REF_RE or not REF_RE[scheme].fullmatch(rest):
+        return False
+    if scheme in ("github", "hf"):
+        return all(seg not in (".", "..") and not seg.startswith("-") for seg in rest.split("/"))
+    return True
+
+
 def store_path(ref, field):
     """Store location of a ref, relative to the mirror root. A github ref maps to one checkout
     whether it is listed as code or data."""
     scheme, rest = split_ref(ref)
+    if scheme in ("github", "hf") and not valid_ref(scheme, rest):
+        raise ValueError(f"unsafe ref {ref!r}")
     if scheme == "arxiv":
         return f"store/paper/arxiv/{rest}.pdf"
     if scheme == "github":
@@ -159,10 +170,10 @@ def cmd_build(a):
                 continue
             for ref in refs:
                 scheme, rest = split_ref(str(ref))
-                if scheme not in SCHEMES[field] or not REF_RE[scheme].fullmatch(rest):
+                if scheme not in SCHEMES[field] or not valid_ref(scheme, rest):
                     errors.append(f"{where}.{field}: bad ref {ref!r} (allowed: "
                                   f"{', '.join(s + ':' for s in SCHEMES[field])})")
-            if len(set(refs)) != len(refs):
+            if len(set(str(r) for r in refs)) != len(refs):
                 errors.append(f"{where}.{field}: duplicate ref")
         unknown = set(e) - {"id", "access", "note", "home", "checked", *KINDS}
         if unknown:
@@ -251,7 +262,7 @@ def gb(n):
 def cmd_plan(a):
     reg = load_registry()
     rows = select(reg, a.ids, a.kinds)
-    done = remote_manifest(a) if a.check_remote else {}
+    done = remote_manifest(a, reg) if a.check_remote else {}
     ax = arxiv_meta([split_ref(r)[1] for r, _, _ in rows if r.startswith("arxiv:")])
     total = 0
     for ref, field, bids in rows:
@@ -313,11 +324,15 @@ def mirror_cfg(reg=None):
     if not host or not root:
         die("mirror host/root not configured; set ABK_MIRROR_HOST and ABK_MIRROR_ROOT "
             "(or meta.mirror.host / meta.mirror.root in assets.yaml)", 1)
+    if not HOST_RE.fullmatch(host):
+        die(f"invalid mirror host {host!r}", 1)
+    if any(c in root for c in "\r\n\0") or root.startswith("-"):
+        die(f"invalid mirror root {root!r}", 1)
     return host, root
 
 
 def ssh(host, script, stdin=None, check=True):
-    p = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ServerAliveInterval=30", host, script],
+    p = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ServerAliveInterval=30", "--", host, script],
                        input=stdin, capture_output=True, text=True)
     if check and p.returncode:
         die(f"ssh {host}: {p.stderr.strip()[-300:]}", 1)
@@ -347,7 +362,7 @@ def push(host, root, local, rel):
     tmp = f"{dest}.partial"
     ssh(host, f"mkdir -p {shlex.quote(os.path.dirname(dest))} && rm -rf {shlex.quote(tmp)}")
     src = str(local) + ("/" if Path(local).is_dir() else "")
-    p = subprocess.run(["rsync", "-a", "--partial", "-e", "ssh -o BatchMode=yes", src, f"{host}:{tmp}"],
+    p = subprocess.run(["rsync", "-a", "-s", "--partial", "-e", "ssh -o BatchMode=yes", "--", src, f"{host}:{tmp}"],
                        capture_output=True, text=True)
     if p.returncode:
         raise RuntimeError(f"rsync: {p.stderr.strip()[-300:]}")
@@ -369,11 +384,11 @@ def fetch_paper(ref, work, max_gb=0):
     """A single file: an arXiv PDF, a report PDF, or a url: data file routed through this machine."""
     scheme, rest = split_ref(ref)
     url = f"https://arxiv.org/pdf/{rest}" if scheme == "arxiv" else rest
-    out = Path(work) / (os.path.basename(urllib.parse.urlparse(url).path) or "file")
-    if scheme == "arxiv":
-        out = Path(work) / "paper.pdf"
+    out = Path(work) / ("paper.pdf" if scheme == "arxiv" else "download")
     cap = ["--max-filesize", str(int(max_gb * 1e9))] if max_gb else []
-    p = subprocess.run(["curl", "-sSL", "--fail", "--retry", "3", "-m", "3600", "-A", UA, *cap, "-o", str(out), url],
+    p = subprocess.run(["curl", "-sSL", "--fail", "--retry", "3", "-m", "3600",
+                        "--proto", "=http,https", "--proto-redir", "=http,https",
+                        "-A", UA, *cap, "-o", str(out), "--", url],
                        capture_output=True, text=True)
     if p.returncode:
         raise RuntimeError(f"curl: {p.stderr.strip()[-200:]}")
@@ -393,13 +408,13 @@ def fetch_code(ref, work, max_gb):
         return None, {"status": "deferred", "bytes": size, "error": f"repo is {gb(size)} > {max_gb} GB cap"}
     out = Path(work) / "repo"
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GIT_LFS_SKIP_SMUDGE="1")
-    p = subprocess.run(["git", "clone", "-q", "--depth", "1", "--single-branch", f"https://github.com/{repo}.git",
-                        str(out)], capture_output=True, text=True, env=env)
+    p = subprocess.run(["git", "clone", "-q", "-c", "core.symlinks=false", "--depth", "1", "--single-branch",
+                        f"https://github.com/{repo}.git", str(out)], capture_output=True, text=True, env=env)
     if p.returncode:
         raise RuntimeError(f"git clone: {p.stderr.strip()[-200:]}")
     rev = subprocess.run(["git", "-C", str(out), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     attrs = out / ".gitattributes"
-    lfs = attrs.exists() and "filter=lfs" in attrs.read_text(errors="ignore")
+    lfs = attrs.exists() and "filter=lfs" in attrs.read_text(encoding="utf-8", errors="ignore")
     n, files = dir_stats(out)
     info = {"bytes": n, "files": files, "rev": rev, "branch": meta.get("branch")}
     if lfs:
@@ -547,7 +562,8 @@ def clone_hf(repo, tmp, max_gb):
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.parent.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, GIT_LFS_SKIP_SMUDGE="1", GIT_TERMINAL_PROMPT="0")
-    p = subprocess.run(["git", "clone", "-q", "--depth", "1", f"{constants.ENDPOINT}/datasets/{repo}", str(tmp)],
+    p = subprocess.run(["git", "clone", "-q", "-c", "core.symlinks=false", "--depth", "1",
+                        f"{constants.ENDPOINT}/datasets/{repo}", str(tmp)],
                        capture_output=True, text=True, env=env)
     if p.returncode:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -579,7 +595,9 @@ def lfs_pointers(root):
 def fetch_url(url, dest):
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = str(dest) + ".partial"
-    p = subprocess.run(["curl", "-sSL", "--fail", "--retry", "3", "-C", "-", "-A", UA, "-o", tmp, url],
+    p = subprocess.run(["curl", "-sSL", "--fail", "--retry", "3", "-m", "3600",
+                        "--proto", "=http,https", "--proto-redir", "=http,https",
+                        "-C", "-", "-A", UA, "-o", tmp, "--", url],
                        capture_output=True, text=True)
     if p.returncode:
         raise RuntimeError(f"curl: {p.stderr.strip()[-200:]}")
@@ -600,19 +618,24 @@ def remote_views(a):
             latest[r["ref"]] = r
         except ValueError:
             pass
-    bench = root / "bench"
+    root_resolved = root.resolve()
+    store_root = (root_resolved / "store").resolve()
+    bench = (root_resolved / "bench").resolve()
     rows = []
     for e in reg["assets"]:
-        d = bench / e["id"]
+        d = (bench / e["id"]).resolve()
+        if not d.is_relative_to(bench) or d == bench:
+            continue
         shutil.rmtree(d, ignore_errors=True)  # views are derived; rebuilding avoids stale links
         refs = {}
         for field in KINDS:
             for ref in e.get(field, []):
                 rec = latest.get(ref, {"status": "pending"})
                 refs[ref] = {k: rec.get(k) for k in ("status", "path", "bytes", "rev", "at", "error", "note") if rec.get(k)}
-                target = root / rec.get("path", "-")
-                if rec.get("status") == "ok" and target.exists():
-                    link = d / field / os.path.basename(rec["path"])
+                raw_path = rec.get("path", "")
+                target = (root_resolved / raw_path).resolve() if raw_path and not os.path.isabs(raw_path) else None
+                if rec.get("status") == "ok" and target and target.is_relative_to(store_root) and target.exists():
+                    link = d / field / os.path.basename(raw_path)
                     if split_ref(ref)[0] in ("github", "hf"):
                         link = d / field / split_ref(ref)[1].replace("/", "__")
                     link.parent.mkdir(parents=True, exist_ok=True)
@@ -642,10 +665,10 @@ def sync_tool(host, root):
     """Copy this script and the registry to the mirror host, so remote steps see the same links."""
     ssh(host, f"mkdir -p {shlex.quote(root)}/logs")
     for f in (Path(__file__), REPO / "assets.json"):
-        p = subprocess.run(["scp", "-q", "-o", "BatchMode=yes", str(f), f"{host}:{root}/{f.name}"],
+        p = subprocess.run(["rsync", "-a", "-s", "-e", "ssh -o BatchMode=yes", "--", str(f), f"{host}:{root}/{f.name}"],
                            capture_output=True, text=True)
         if p.returncode:
-            die(f"scp {f.name}: {p.stderr.strip()}", 1)
+            die(f"rsync {f.name}: {p.stderr.strip()}", 1)
 
 
 def cmd_fetch(a):
@@ -724,9 +747,11 @@ def main(argv=None):
     r.add_argument("--retry-deferred", action="store_true")
     a = p.parse_args(argv)
     if getattr(a, "kind", None):
-        a.kinds = tuple(k for k in KINDS if k in a.kind.split(","))
-        if not a.kinds:
-            die(f"--kind must name some of {', '.join(KINDS)}")
+        req = [k.strip() for k in a.kind.split(",") if k.strip()]
+        bad = [k for k in req if k not in KINDS]
+        if bad or not req:
+            die(f"--kind must name some of {', '.join(KINDS)}" + (f" (unknown: {', '.join(bad)})" if bad else ""))
+        a.kinds = tuple(k for k in KINDS if k in req)
     if a.cmd == "remote":
         (remote_data if a.what == "data" else remote_views)(a)
     else:

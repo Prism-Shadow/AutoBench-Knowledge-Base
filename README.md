@@ -2,7 +2,7 @@
 
 **English** | [中文](./README.zh.md)
 
-The benchmark construction and evaluation knowledge base for AutoBench, organized into two independent knowledge bases (**Builder KB** and **Judge KB**) and a shared raw-source directory (**Material Collection**).
+The benchmark construction and evaluation knowledge base for AutoBench, organized into two independent deep-note knowledge bases (**Builder KB** and **Judge KB**), a machine-readable benchmark & pipeline **Atlas** (`atlas/`), and a shared raw-source directory (**Material Collection**).
 
 ## Directory Structure
 
@@ -50,7 +50,12 @@ README.md (Repository Entry)
   │      ├──► experiences/README.md  ──► <benchmark>_YYYY-MM-DD_<uid4>.md
   │      └──► notes/README.md        (Directory overview for reading notes)
   │
-  └──► Material-Collection/README.md ──► 01-*.md .. 23-*.md
+  ├──► Material-Collection/README.md ──► 01-*.md .. 23-*.md
+  │
+  └──► atlas/README.md (AutoBench Atlas & abk CLI)
+         ├──► TREE.md / PIPELINES.md / assets.yaml  (wide map & registry)
+         ├──► abk/SKILL.md                          (agent CLI reference)
+         └──► kb_align/ALIGNMENT.md                 (mapping to Builder/Judge KBs)
 ```
 
 ## Contributing

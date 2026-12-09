@@ -35,7 +35,7 @@ def build(yaml_text):
             code = e.code
         finally:
             mirror.REPO = old
-        result = json.loads((tmp / "assets.json").read_text()) if (tmp / "assets.json").exists() else None
+        result = json.loads((tmp / "assets.json").read_text(encoding="utf-8")) if (tmp / "assets.json").exists() else None
         return code, err.getvalue(), result
     finally:
         shutil.rmtree(tmp)
@@ -106,6 +106,9 @@ class Layout(unittest.TestCase):
             self.assertEqual(cm.exception.code, 1)
             self.assertIn("ABK_MIRROR_HOST", err.getvalue())
             self.assertEqual(mirror.mirror_cfg({"meta": {"mirror": {"host": "h", "root": "/r"}}}), ("h", "/r"))
+            with redirect_stderr(StringIO()), self.assertRaises(SystemExit) as cm:
+                mirror.mirror_cfg({"meta": {"mirror": {"host": "-oProxyCommand=id", "root": "/r"}}})
+            self.assertEqual(cm.exception.code, 1)
             os.environ["ABK_MIRROR_HOST"] = "env-host"
             os.environ["ABK_MIRROR_ROOT"] = "/env-root"
             self.assertEqual(mirror.mirror_cfg({}), ("env-host", "/env-root"))
@@ -116,6 +119,15 @@ class Layout(unittest.TestCase):
                 else:
                     os.environ[k] = v
 
+    def test_traversal_refs_and_unknown_kind_rejected(self):
+        for bad_ref in ("github:../escape", "github:a/..", "hf:a/-flag"):
+            self.assertFalse(mirror.valid_ref(*mirror.split_ref(bad_ref)))
+            with self.assertRaises(ValueError):
+                mirror.store_path(bad_ref, "code")
+        with redirect_stderr(StringIO()), self.assertRaises(SystemExit) as cm:
+            mirror.main(["plan", "--kind", "paper,typo"])
+        self.assertEqual(cm.exception.code, 2)
+
 
 class Lfs(unittest.TestCase):
     def test_pointer_stubs_and_their_sizes(self):
@@ -123,10 +135,10 @@ class Lfs(unittest.TestCase):
         try:
             ptr = "version https://git-lfs.github.com/spec/v1\noid sha256:%s\nsize 123456789\n" % ("0" * 64)
             (root / "d [1]").mkdir()
-            (root / "d [1]/big.bin").write_text(ptr)
-            (root / "small.txt").write_text("version 2\n")  # not a pointer
+            (root / "d [1]/big.bin").write_text(ptr, encoding="utf-8")
+            (root / "small.txt").write_text("version 2\n", encoding="utf-8")  # not a pointer
             (root / ".cache").mkdir()
-            (root / ".cache/x.lock").write_text(ptr)  # hf_hub bookkeeping is ignored
+            (root / ".cache/x.lock").write_text(ptr, encoding="utf-8")  # hf_hub bookkeeping is ignored
             self.assertEqual(mirror.lfs_pointers(root), {"d [1]/big.bin": 123456789})
         finally:
             shutil.rmtree(root)
@@ -137,8 +149,10 @@ class Views(unittest.TestCase):
         root = Path(tempfile.mkdtemp())
         try:
             reg = {"assets": [{"id": "osworld", "paper": ["arxiv:2404.07972"], "code": ["github:a/b"],
-                               "data": ["github:a/b", "hf:c/d"], "access": "open"}]}
-            (root / "assets.json").write_text(json.dumps(reg))
+                               "data": ["github:a/b", "hf:c/d", "url:https://x.org/escape"], "access": "open"}]}
+            (root / "assets.json").write_text(json.dumps(reg), encoding="utf-8")
+            outside = root / "outside.txt"
+            outside.write_text("secret", encoding="utf-8")
             pdf = root / "store/paper/arxiv/2404.07972.pdf"
             pdf.parent.mkdir(parents=True)
             pdf.write_bytes(b"%PDF-1.4")
@@ -146,18 +160,20 @@ class Views(unittest.TestCase):
             recs = [{"ref": "arxiv:2404.07972", "status": "failed", "path": str(pdf.relative_to(root))},
                     {"ref": "arxiv:2404.07972", "status": "ok", "path": str(pdf.relative_to(root)), "bytes": 8},
                     {"ref": "github:a/b", "status": "ok", "path": "store/code/github/a/b"},
-                    {"ref": "hf:c/d", "status": "deferred", "path": "store/data/hf/c/d", "error": "too big"}]
-            (root / "manifest.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs) + '{"cut')
+                    {"ref": "hf:c/d", "status": "deferred", "path": "store/data/hf/c/d", "error": "too big"},
+                    {"ref": "url:https://x.org/escape", "status": "ok", "path": "outside.txt"}]
+            (root / "manifest.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs) + '{"cut', encoding="utf-8")
             with redirect_stdout(StringIO()):
                 mirror.remote_views(SimpleNamespace(root=str(root)))
             v = root / "bench/osworld"
             self.assertEqual((v / "paper/2404.07972.pdf").read_bytes(), b"%PDF-1.4")  # last record wins
             self.assertTrue(os.path.islink(v / "code/a__b") and os.path.islink(v / "data/a__b"))
             self.assertFalse((v / "data/c__d").exists())
+            self.assertFalse((v / "data/outside.txt").exists())  # path outside store/ must never be linked
             self.assertFalse(os.path.isabs(os.readlink(v / "code/a__b")))  # tree can move
-            info = json.loads((v / "info.json").read_text())
+            info = json.loads((v / "info.json").read_text(encoding="utf-8"))
             self.assertEqual(info["refs"]["hf:c/d"]["status"], "deferred")
-            self.assertIn("| osworld | open | 2/3 |", (root / "README.md").read_text())
+            self.assertIn("| osworld | open | 3/4 |", (root / "README.md").read_text(encoding="utf-8"))
         finally:
             shutil.rmtree(root)
 

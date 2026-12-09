@@ -2,7 +2,7 @@
 
 [English](./README.md) | **中文**
 
-AutoBench 的造题与评测知识库，由两个独立的知识库（**Builder KB**、**Judge KB**）和原始调研目录（**Material Collection**）组成。
+AutoBench 的造题与评测知识库，由两个独立的深度知识库（**Builder KB**、**Judge KB**）、面向 Agent 的结构化图谱（**Atlas**，`atlas/`）和原始调研目录（**Material Collection**）组成。
 
 ## 目录结构
 
@@ -50,7 +50,12 @@ README.zh.md（仓库入口）
   │      ├──► experiences/README.zh.md  ──► <benchmark>_YYYY-MM-DD_<uid4>.zh.md
   │      └──► notes/README.zh.md        （文献笔记目录说明）
   │
-  └──► Material-Collection/README.zh.md ──► 01-*.md .. 23-*.md
+  ├──► Material-Collection/README.zh.md ──► 01-*.md .. 23-*.md
+  │
+  └──► atlas/README.zh.md（AutoBench Atlas 图谱与 abk CLI）
+         ├──► TREE.md / PIPELINES.md / assets.yaml  （广度图谱与资源登记表）
+         ├──► abk/SKILL.md                          （Agent 查询手册）
+         └──► kb_align/ALIGNMENT.md                 （与 Builder/Judge KB 对齐关系）
 ```
 
 ## 更新与贡献

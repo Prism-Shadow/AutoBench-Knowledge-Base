@@ -18,7 +18,7 @@
   - [`judge-kb/notes/`](judge-kb/notes/README.md): directory storing deep reading notes from the evaluation and auditing perspective.
 - **`Material-Collection/`** — Domain tables ([`Material-Collection/README.md`](Material-Collection/README.md)) listing raw source links (papers, code repos, datasets, blogs).
 - **`atlas/`** — Machine-readable atlas of 189 benchmarks and 547 data pipelines (status, launch-table citations, coverage gaps, paper/code/data links), queried with the read-only CLI `abk` ([`atlas/README.md`](atlas/README.md)):
-  - Before building data or tasks for a benchmark, run `python3 atlas/abk/abk.py show <id>` for its card and links, `abk pipes <id>` for pipelines that already produce data for it, and `abk gaps` for benchmarks that have none.
+  - Before building data or tasks for a benchmark, run `python3 atlas/abk/abk.py show <id>` for its card and links, `python3 atlas/abk/abk.py pipes <id>` for pipelines that already produce data for it, and `python3 atlas/abk/abk.py gaps` for benchmarks that have none (if `abk` is not on `PATH`).
   - [`atlas/abk/SKILL.md`](atlas/abk/SKILL.md): every command, filter and facet value; run `abk` with no command for the same overview.
 
 ## Maintenance Workflow
@@ -81,4 +81,13 @@ Run before every commit:
 ```bash
 python3 scripts/build_index.py
 python3 scripts/lint_kb.py
+```
+
+When editing `atlas/` YAML files, also rebuild and run `abk` tests from the repository root:
+
+```bash
+python3 atlas/build.py
+python3 atlas/abk/mirror.py build
+python3 atlas/kb_align/align.py
+python3 -m unittest discover -s atlas/abk/tests
 ```

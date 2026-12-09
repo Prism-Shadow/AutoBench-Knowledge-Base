@@ -33,16 +33,16 @@ Running `abk` with no command prints an overview with every command and facet va
 |---|---|
 | `taxonomy.yaml`, `pipelines.yaml` | Sources of truth for the two trees (hand-edited) |
 | `build.py` | Validates both YAML files and renders `taxonomy.json`, `pipelines.json`, [`TREE.md`](./TREE.md), [`PIPELINES.md`](./PIPELINES.md), `tree.html`, `pipelines.html`, `canvas.html` and `tree.svg` |
-| `assets.yaml` | Paper, code and data links per benchmark; `python3 abk/mirror.py build` validates it into `assets.json` |
+| `assets.yaml` | Paper, code and data links per benchmark; `python3 atlas/abk/mirror.py build` validates it into `assets.json` |
 | `abk/abk.py` | The read-only CLI |
 | `abk/mirror.py` | Downloads the registered papers, code and data to a lab server and keeps a manifest |
 | `abk/DESIGN.md` | Design, critique, evaluation plan and pilot results (Chinese) |
-| `abk/tests/`, `abk/eval/` | Golden-output tests (`python3 -m unittest discover -s abk/tests`) and the E1 agent evaluation |
+| `abk/tests/`, `abk/eval/` | Golden-output tests (`python3 -m unittest discover -s atlas/abk/tests`) and the E1 agent evaluation |
 | [`eval.md`](./eval.md) | Draft metrics for benchmark quality (Chinese) |
 | [`kb_align/ALIGNMENT.md`](./kb_align/ALIGNMENT.md) | How the works in `builder-kb/` and `judge-kb/` map onto this atlas |
 | `reports/`, `research_notes/` | Survey notes behind `pipelines.yaml` (Chinese) |
 
-Edit the YAML files, then run `python3 build.py` (needs PyYAML); the other files are generated.
+Edit the YAML files, then run `python3 atlas/build.py` (needs PyYAML) from the repository root; the other files are generated.
 
 ## Status and limits
 

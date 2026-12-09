@@ -205,6 +205,20 @@ class Contracts(unittest.TestCase):
                 self.assertEqual(out, "")
                 self.assertTrue(err.startswith("error: "))
 
+    def test_archived_retired_subdomain_hints(self):
+        """Archived entries from retired subdomains (e.g. language.basic) must not crash or emit dead hints."""
+        for argv in (["pipes", "drop"], ["show", "hellaswag-pro"]):
+            with self.subTest(argv=argv):
+                code, out, err = run(*argv, "--json")
+                self.assertEqual(code, 0, err)
+                env = json.loads(out)
+                for cmd in env["next"]:
+                    parts = shlex.split(cmd)
+                    self.assertEqual(parts[0], "abk")
+                    hcode, hout, herr = run(*parts[1:])
+                    self.assertEqual(hcode, 0, f"{cmd}\n{herr}")
+                    self.assertTrue(hout.strip())
+
     def test_unknown_id_suggestions(self):
         err = run("show", "osworld-v")[2]
         self.assertIn("did you mean: osworld", err)

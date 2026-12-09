@@ -33,16 +33,16 @@ python3 atlas/abk/abk.py find --access open --status frontier
 |---|---|
 | `taxonomy.yaml`、`pipelines.yaml` | 两棵树的源文件（手工编辑） |
 | `build.py` | 校验两个 YAML，生成 `taxonomy.json`、`pipelines.json`、[`TREE.md`](./TREE.md)、[`PIPELINES.md`](./PIPELINES.md)、`tree.html`、`pipelines.html`、`canvas.html` 和 `tree.svg` |
-| `assets.yaml` | 每个 benchmark 的论文、代码、数据链接；`python3 abk/mirror.py build` 校验后生成 `assets.json` |
+| `assets.yaml` | 每个 benchmark 的论文、代码、数据链接；`python3 atlas/abk/mirror.py build` 校验后生成 `assets.json` |
 | `abk/abk.py` | 只读 CLI |
 | `abk/mirror.py` | 把登记的论文、代码、数据下载到实验室服务器，并维护清单 |
 | `abk/DESIGN.md` | 设计、质疑、评测方案与试点结果 |
-| `abk/tests/`、`abk/eval/` | 输出比对测试（`python3 -m unittest discover -s abk/tests`）和 E1 agent 评测 |
+| `abk/tests/`、`abk/eval/` | 输出比对测试（`python3 -m unittest discover -s atlas/abk/tests`）和 E1 agent 评测 |
 | [`eval.md`](./eval.md) | benchmark 质量指标草案 |
 | [`kb_align/ALIGNMENT.md`](./kb_align/ALIGNMENT.md) | `builder-kb/`、`judge-kb/` 收录的工作与本图谱条目的对应关系 |
 | `reports/`、`research_notes/` | `pipelines.yaml` 背后的调研笔记 |
 
-修改 YAML 后运行 `python3 build.py`（需要 PyYAML），其余文件都由它生成。
+修改 YAML 后在仓库根目录运行 `python3 atlas/build.py`（需要 PyYAML），其余文件都由它生成。
 
 ## 现状与局限
 

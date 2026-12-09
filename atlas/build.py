@@ -388,7 +388,8 @@ def render_pipelines_md(ptree):
     if ptree["archive"]:
         lines += [f"## 已归档管线（{len(ptree['archive'])}）", "", "| 管线 | 原子类 | 后继 | 归档理由 |", "|---|---|---|---|"]
         for p in ptree["archive"]:
-            lines.append(f"| [{cell(p['name'])}]({p['url']}) | {p['from']} | {p.get('succ') or '—'} | {cell(p['why'])} |")
+            label = f"[{cell(p['name'])}]({p['url']})" if p.get("url") else cell(p["name"])
+            lines.append(f"| {label} | {p['from']} | {p.get('succ') or '—'} | {cell(p['why'])} |")
         lines.append("")
     return "\n".join(lines) + "\n"
 
@@ -549,7 +550,7 @@ def render_svg(tree):
         f'<rect width="{width}" height="{height}" fill="#fff"/>\n'
         f'<text x="40" y="58" fill="{ink}" font-size="30" font-weight="800">{escape(tree["name"])}</text>\n'
         f'<text x="40" y="86" fill="{muted}" font-size="14">{len(domains)} 个 domain · {n_sub} 个子类 · {n_bench} 个 benchmark'
-        f' · 分类依据 {len(srcs)} 家厂商 2026 下半年旗舰发布评测表 · 更新于 {meta["updated"]}</text>\n'
+        f' · 分类依据 {len(srcs)} 家厂商 2026 下半年旗舰发布评测表 · 更新于 {escape(str(meta["updated"]))}</text>\n'
         + "".join(legend)
         + f'\n<g fill="none" stroke="{rule}" stroke-width="1.5">' + "".join(links) + "</g>\n"
         + "\n".join(nodes)

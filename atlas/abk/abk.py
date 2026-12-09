@@ -637,9 +637,12 @@ def pipe_obj(kb, x, detail=False):
 
 def neighbour_pipes(kb, b):
     """Hint for a gap: pipelines placed in the same subdomain, or the domain when the subdomain has none."""
-    if kb.subs[b["sub"]]["pipes"]:
+    sub = kb.subs.get(b["sub"])
+    if sub and sub["pipes"]:
         return ("find", "--sub", b["sub"], "--kind", "pipe")
-    return ("find", "--domain", b["domain"], "--kind", "pipe")
+    if b["domain"] in kb.domains:
+        return ("find", "--domain", b["domain"], "--kind", "pipe")
+    return None
 
 
 def detail_lines(e, keys=("desc",)):
@@ -743,8 +746,11 @@ def bench_card(ctx, b, out):
         out.hint("pipes", b["id"], *(["--open", "full"] if full and len(users) > 3 else []))
     else:
         lines.append("  pipelines: 0 (gap: none found so far, not proven absent; no search ledger yet)")
-        out.hint(*neighbour_pipes(kb, b))
-        out.hint("gaps", b["domain"])
+        hint = neighbour_pipes(kb, b)
+        if hint:
+            out.hint(*hint)
+        if b["domain"] in kb.domains:
+            out.hint("gaps", b["domain"])
     for c in kb.checks.get(b["id"], []):
         lines.append(f"  ! open question (kb_align): {c}")
     out.hint("find", "--sub", b["sub"], "--status", "frontier")
@@ -790,7 +796,10 @@ def pipe_card(ctx, x, out):
     live = [e["id"] for e in x["edges"] if e["id"] in kb.bench]
     if live:
         out.hint("pipes", live[0], "--artifact", x["artifact"])
-    out.hint("find", "--sub", x["sub"], "--kind", "pipe")
+    if x["sub"] in kb.subs:
+        out.hint("find", "--sub", x["sub"], "--kind", "pipe")
+    elif x["domain"] in kb.domains:
+        out.hint("find", "--domain", x["domain"], "--kind", "pipe")
     return lines, pipe_obj(kb, x, detail=True)
 
 
@@ -936,8 +945,11 @@ def cmd_pipes(ctx):
         out.title = f"pipes {' '.join(ids)}  0 pipelines (gap)  {ctx.as_of()}"
         b = targets[0][0]
         out.post.append("  no pipeline mirrors this benchmark yet (none found so far; no search ledger yet)")
-        out.hint(*neighbour_pipes(kb, b))
-        out.hint("gaps", b["domain"])
+        hint = neighbour_pipes(kb, b)
+        if hint:
+            out.hint(*hint)
+        if b["domain"] in kb.domains:
+            out.hint("gaps", b["domain"])
         return out
     sort_label = {"open": "open, then newest", "date": "newest first", "name": "name"}[a.sort]
     out.title = (f"pipes {' '.join(ids)}  {len(matched)} of {len(users)} match"
@@ -1032,7 +1044,9 @@ def cmd_gaps(ctx):
         out.hint("show", *[b["id"] for b in gaps[:3]])
         if node is None and "domain" not in f.v and "sub" not in f.v:
             out.hint("gaps", gaps[0]["domain"], *f.flags())
-        out.hint(*neighbour_pipes(kb, gaps[0]))
+        hint = neighbour_pipes(kb, gaps[0])
+        if hint:
+            out.hint(*hint)
     return out
 
 
@@ -1278,6 +1292,9 @@ Exit codes: 0 ok (empty results too), 1 data not found, 2 bad flag or value, 3 u
 
 class Parser(argparse.ArgumentParser):
     def error(self, message):
+        # Python <=3.12 quotes choice names in argparse errors; 3.13+ omits quotes.
+        message = re.sub(r"\(choose from ([^)]+)\)",
+                         lambda m: "(choose from " + m.group(1).replace("'", "") + ")", message)
         self.exit(EXIT_USAGE, f"error: {message}\nusage: {self.format_usage().split(':', 1)[1].strip()}\n"
                               f"hint: {self.prog} --help\n")
 
@@ -1292,7 +1309,7 @@ def build_parser():
     g.add_argument("--offset", type=int, default=0, metavar="N", help="skip N rows (for paging)")
     g.add_argument("--budget", type=int, default=DEFAULT_BUDGET, metavar="TOKENS",
                    help="approximate token cap; rows beyond it are cut with a resume command; 0 = none (default 2000)")
-    g.add_argument("--data", metavar="DIR", help="folder with taxonomy.json and pipelines.json (default: repo root, "
+    g.add_argument("--data", metavar="DIR", help="folder with taxonomy.json and pipelines.json (default: atlas/, "
                                                  "or $ABK_DATA)")
 
     def bench_filters(p):

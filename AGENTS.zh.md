@@ -18,7 +18,7 @@
   - [`judge-kb/notes/`](judge-kb/notes/README.zh.md)：存放评测与审计视角深度论文笔记的目录。
 - **`Material-Collection/`** — 按领域整理的原始资料清单（[`Material-Collection/README.zh.md`](Material-Collection/README.zh.md)），收录论文、代码仓库、数据集与博客链接。
 - **`atlas/`** — 189 个 benchmark 与 547 条数据管线的机器可读图谱（状态、旗舰发布表引用、覆盖空白、论文/代码/数据链接），用只读 CLI `abk` 查询（[`atlas/README.zh.md`](atlas/README.zh.md)）：
-  - 为某个 benchmark 造数据或造题之前，先运行 `python3 atlas/abk/abk.py show <id>` 看它的卡片和链接，`abk pipes <id>` 看已有哪些管线在为它造数据，`abk gaps` 看还没有管线的 benchmark。
+  - 为某个 benchmark 造数据或造题之前，先运行 `python3 atlas/abk/abk.py show <id>` 看它的卡片和链接，`python3 atlas/abk/abk.py pipes <id>` 看已有哪些管线在为它造数据，`python3 atlas/abk/abk.py gaps` 看还没有管线的 benchmark（未把 `abk` 加入 `PATH` 时直接用 `python3 atlas/abk/abk.py` 调用）。
   - [`atlas/abk/SKILL.md`](atlas/abk/SKILL.md)：全部命令、过滤条件和分面取值；不带命令运行 `abk` 会给出同样的总览。
 
 ## 维护流程
@@ -81,4 +81,13 @@
 ```bash
 python3 scripts/build_index.py
 python3 scripts/lint_kb.py
+```
+
+若修改了 `atlas/` 下的 YAML 文件，请一并在仓库根目录重建产物并跑通 `abk` 单测：
+
+```bash
+python3 atlas/build.py
+python3 atlas/abk/mirror.py build
+python3 atlas/kb_align/align.py
+python3 -m unittest discover -s atlas/abk/tests
 ```

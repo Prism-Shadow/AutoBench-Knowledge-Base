@@ -2,7 +2,7 @@
 
 Inputs: kb_align/their_works.json (extracted from Prism-Shadow/AutoBench-Knowledge-Base),
 taxonomy.yaml, pipelines.yaml, kb_align/alignment.yaml. Run from the repo root:
-    python3 kb_align/align.py
+    python3 atlas/kb_align/align.py
 Exits non-zero, writing nothing, if any check fails.
 """
 import json
@@ -21,10 +21,10 @@ NEW_SUBDOMAINS = {"work.data"}
 
 
 def load():
-    tax = yaml.safe_load((ROOT / "taxonomy.yaml").read_text())
-    pip = yaml.safe_load((ROOT / "pipelines.yaml").read_text())
-    their = json.loads((HERE / "their_works.json").read_text())
-    ali = yaml.safe_load((HERE / "alignment.yaml").read_text())
+    tax = yaml.safe_load((ROOT / "taxonomy.yaml").read_text(encoding="utf-8"))
+    pip = yaml.safe_load((ROOT / "pipelines.yaml").read_text(encoding="utf-8"))
+    their = json.loads((HERE / "their_works.json").read_text(encoding="utf-8"))
+    ali = yaml.safe_load((HERE / "alignment.yaml").read_text(encoding="utf-8"))
     return tax, pip, their, ali
 
 
@@ -137,7 +137,7 @@ def render(tax, pip, their, ali, bench, pipe):
         "# 他们的知识库与我们两棵树的对齐",
         "",
         f"> 来源：[Prism-Shadow/AutoBench-Knowledge-Base]({their['source']})（main，2026-12-07 推送），"
-        f"抓取于 {their['fetched']}。由 `python3 kb_align/align.py` 从 `kb_align/alignment.yaml` 生成，勿手改。",
+        f"抓取于 {their['fetched']}。由 `python3 atlas/kb_align/align.py` 从 `atlas/kb_align/alignment.yaml` 生成，勿手改。",
         "",
         "## 结论",
         "",
@@ -196,7 +196,7 @@ def main():
     if errs:
         print("\n".join(errs), file=sys.stderr)
         return 1
-    (HERE / "ALIGNMENT.md").write_text(render(tax, pip, their, ali, bench, pipe) + "\n")
+    (HERE / "ALIGNMENT.md").write_text(render(tax, pip, their, ali, bench, pipe) + "\n", encoding="utf-8")
     print(f"ok: {len(ali['works'])} works aligned, {len(ali['ours_archive'])} of ours archived -> kb_align/ALIGNMENT.md")
     return 0
 

@@ -1,6 +1,6 @@
 # 他们的知识库与我们两棵树的对齐
 
-> 来源：[Prism-Shadow/AutoBench-Knowledge-Base](https://github.com/Prism-Shadow/AutoBench-Knowledge-Base)（main，2026-12-07 推送），抓取于 2026-12-08。由 `python3 kb_align/align.py` 从 `kb_align/alignment.yaml` 生成，勿手改。
+> 来源：[Prism-Shadow/AutoBench-Knowledge-Base](https://github.com/Prism-Shadow/AutoBench-Knowledge-Base)（main，2026-12-07 推送），抓取于 2026-12-08。由 `python3 atlas/kb_align/align.py` 从 `atlas/kb_align/alignment.yaml` 生成，勿手改。
 
 ## 结论
 

@@ -38,3 +38,16 @@ jobs:
       - name: Run KB lint
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: python3 scripts/lint_kb.py
+
+      - name: Check Atlas generated artifacts & run abk tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          python3 atlas/build.py
+          python3 atlas/abk/mirror.py build
+          python3 atlas/kb_align/align.py
+          if [ -n "$(git -c core.quotePath=false status --porcelain -- atlas/)" ]; then
+            git -c core.quotePath=false status --short -- atlas/
+            echo "::error::Generated atlas files are out of sync. Run atlas/build.py, atlas/abk/mirror.py build, and atlas/kb_align/align.py from the repo root."
+            exit 1
+          fi
+          python3 -m unittest discover -s atlas/abk/tests -v

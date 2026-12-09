@@ -44,7 +44,7 @@ Run it as `abk ...` if it is on PATH, otherwise as `python3 <folder of this file
 ## Habits that save calls
 
 - Put several ids in one `show`; ids also resolve from names (`"SWE-bench Pro"`, `OSWorld`).
-- Filter in the command instead of reading long lists. Comma means OR within a flag; flags combine with AND. Benchmark filters (`--status --cited-by --min-cited`) and pipeline filters (`--artifact --source --verifier --open --since`) imply the kind.
+- Filter in the command instead of reading long lists. Comma means OR within a flag; flags combine with AND. Benchmark filters (`--status --cited-by --min-cited --access`) and pipeline filters (`--artifact --source --verifier --open --since`) imply the kind.
 - `pipes` prints how many rows each filter removed (`without --verifier: 8`), so you can relax exactly one.
 - Add `--limit 0` when you need the whole set; output is still capped near 2,000 tokens and ends with a `more:` command if cut.
 - `--detail` adds descriptions to list rows and scale, gate, knob and evidence to cards.
