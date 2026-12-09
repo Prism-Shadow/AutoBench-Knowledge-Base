@@ -6,9 +6,11 @@ abk  AutoBench Atlas knowledge CLI (read-only)  as_of 2026-12-08
   commands:
     show <id>...            cards for benchmarks, pipelines, archived entries, domains or subdomains
     pipes <bench-id>...     pipelines that can produce data for a benchmark; filter by facets, --since
-    gaps [node]             benchmarks with no (matching) pipeline, most cited first
+    gaps [node]             benchmarks with no (matching) pipeline (or --unaudited), most cited first
     find [text] [filters]   search ids, names, aliases, descriptions; or filter only
     tree [node]             domain → subdomain → leaves with counts
+    judge [text] [filters]  query Judge-KB IR: benchmark audits (--bench-eval), mechanisms, defenses
+    builder [text] [filters] query Builder-KB IR: construction paradigms, anti-saturation, runtimes
   status: frontier = in a late-2026 flagship launch table and still discriminating; candidate = new (2025-12+), watched; active = maintained but not in launch tables; saturated
   cited_by (launch tables): anthropic openai google xai minimax kimi deepseek glm qwen
   artifact: env=可执行环境 traj=轨迹/SFT rl=可验证题库 eval=评测集 gen=程序化生成器 tool=框架/格式

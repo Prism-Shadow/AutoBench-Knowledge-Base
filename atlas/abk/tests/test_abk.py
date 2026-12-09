@@ -320,5 +320,75 @@ class E1(unittest.TestCase):
         self.assertEqual(rep[0]["halluc_id_rate"], 0.5)
 
 
+class KbIr(unittest.TestCase):
+    LIVE = HERE.parent.parent
+
+    def run_live(self, *args):
+        return run(*args, "--data", str(self.LIVE))
+
+    def test_judge_filters_and_json(self):
+        code, out, err = self.run_live("judge", "--bench-eval", "third_party_audit,meta_benchmark", "--budget", "0", "--json")
+        self.assertEqual(code, 0, err)
+        env = json.loads(out)
+        ids = {x["id"] for x in env["data"]}
+        self.assertIn("benchmarks-last-exam", ids)
+        self.assertIn("envaudit", ids)
+        self.assertIn("verifierbench", ids)
+        self.assertEqual(env["total"], 9)
+
+        # Convenience alias 'any' excludes bench_eval == 'none'
+        code, out, err = self.run_live("judge", "--bench-eval", "any", "--limit", "0", "--budget", "0", "--json")
+        self.assertEqual(code, 0, err)
+        env_any = json.loads(out)
+        self.assertEqual(env_any["total"], 50)
+        self.assertEqual(env_any["shown"], 50)
+        self.assertTrue(all(x["judge"]["bench_eval"] != "none" for x in env_any["data"]))
+
+        # Invalid facet value -> exit 2
+        code, _, err = self.run_live("judge", "--bench-eval", "bogus")
+        self.assertEqual(code, 2)
+        self.assertIn("invalid --bench-eval", err)
+
+    def test_judge_by_bench_and_show_audits(self):
+        code, out, err = self.run_live("judge", "--bench", "terminal-bench", "--detail", "--json")
+        self.assertEqual(code, 0, err)
+        env = json.loads(out)
+        ids = {x["id"] for x in env["data"]}
+        self.assertTrue({"benchmarks-last-exam", "envaudit", "verifierbench"}.issubset(ids))
+
+        code, out, err = self.run_live("show", "terminal-bench", "--json")
+        self.assertEqual(code, 0, err)
+        card = json.loads(out)["data"][0]
+        self.assertGreaterEqual(len(card.get("audits") or []), 3)
+
+    def test_builder_filters(self):
+        code, out, err = self.run_live("builder", "--runtime", "harbor", "--detail", "--json")
+        self.assertEqual(code, 0, err)
+        env = json.loads(out)
+        ids = {x["id"] for x in env["data"]}
+        self.assertIn("coworkenv", ids)
+        self.assertIn("frontiercowork", ids)
+        self.assertIn("recipe-runtime-env-synthesis", ids)
+
+    def test_gaps_unaudited(self):
+        code, out, err = self.run_live("gaps", "--unaudited", "--status", "frontier", "--limit", "5", "--json")
+        self.assertEqual(code, 0, err)
+        env = json.loads(out)
+        self.assertGreater(env["total"], 100)
+        self.assertTrue(all(x.get("audited") is False for x in env["data"]))
+
+    def test_kb_ir_in_sync_with_notes(self):
+        ir = json.loads((self.LIVE / "kb_ir.json").read_text(encoding="utf-8"))
+        repo = self.LIVE.parent
+        j_disk = {p.stem for p in (repo / "judge-kb" / "notes").glob("*.md")
+                  if p.name != "README.md" and not p.name.endswith(".zh.md")}
+        b_disk = {p.stem for p in (repo / "builder-kb" / "notes").glob("*.md")
+                  if p.name != "README.md" and not p.name.endswith(".zh.md")}
+        j_ir = {w["id"] for w in ir["works"] if "judge" in w}
+        b_ir = {w["id"] for w in ir["works"] if "builder" in w}
+        self.assertEqual(j_ir, j_disk)
+        self.assertEqual(b_ir, b_disk)
+
+
 if __name__ == "__main__":
     unittest.main()

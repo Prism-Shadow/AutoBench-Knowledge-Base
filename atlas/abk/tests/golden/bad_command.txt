@@ -1,6 +1,6 @@
 $ abk shwo x
 # exit 2
 # stderr
-error: argument {show,pipes,gaps,find,tree}: invalid choice: 'shwo' (choose from show, pipes, gaps, find, tree)
-usage: abk [-h] [--version] {show,pipes,gaps,find,tree} ...
+error: argument {show,pipes,gaps,find,tree,judge,builder}: invalid choice: 'shwo' (choose from show, pipes, gaps, find, tree, judge, builder)
+usage: abk [-h] [--version] {show,pipes,gaps,find,tree,judge,builder} ...
 hint: abk --help

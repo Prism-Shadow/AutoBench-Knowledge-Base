@@ -11,6 +11,7 @@ Snapshot of 2026-12-08:
 | Benchmark tree | 189 live benchmarks in 13 domains and 49 subdomains, plus 20 archived ones with their successors. Each has a status (frontier, candidate, active, saturated) and the late-2026 flagship launch tables (9 labs) that cite it. |
 | Pipeline tree | 547 data pipelines, each with four facets (artifact, source, verifier, openness), linked to the benchmarks they produce data for by 589 `mirrors` edges. 56 benchmarks have no pipeline yet, 24 of them frontier. |
 | Asset registry | 209 entries and 597 links to papers (arXiv), code (GitHub) and data (Hugging Face, direct URLs). Every link was checked against its source API. |
+| KB Intermediate Representation (`kb_ir.yaml`) | Structured Judge-KB (63) & Builder-KB (63) IR covering 64 deep-reading works, with explicit `bench_eval` audit tagging (50 works; 50/189 live benchmarks audited, 23/137 frontier) and `bench → audits` reverse index. |
 
 ## Quick start
 
@@ -23,6 +24,9 @@ python3 atlas/abk/abk.py pipes osworld --open full --verifier exec,state
 python3 atlas/abk/abk.py gaps --status frontier --min-cited 2
 python3 atlas/abk/abk.py find "computer use" --kind pipe --since 2026-07
 python3 atlas/abk/abk.py find --access open --status frontier
+python3 atlas/abk/abk.py judge --bench-eval third_party_audit,meta_benchmark
+python3 atlas/abk/abk.py builder --runtime harbor
+python3 atlas/abk/abk.py gaps --unaudited --status frontier --min-cited 3
 ```
 
 Running `abk` with no command prints an overview with every command and facet value. Every output starts with a title line that carries `as_of` and ends with `next:` commands that run as they are. Add `--json` for structured output. The agent-facing reference is [`abk/SKILL.md`](./abk/SKILL.md).
@@ -31,8 +35,8 @@ Running `abk` with no command prints an overview with every command and facet va
 
 | Path | What it is |
 |---|---|
-| `taxonomy.yaml`, `pipelines.yaml` | Sources of truth for the two trees (hand-edited) |
-| `build.py` | Validates both YAML files and renders `taxonomy.json`, `pipelines.json`, [`TREE.md`](./TREE.md), [`PIPELINES.md`](./PIPELINES.md), `tree.html`, `pipelines.html`, `canvas.html` and `tree.svg` |
+| `taxonomy.yaml`, `pipelines.yaml`, `kb_ir.yaml` | Sources of truth for the two trees and the Judge/Builder KB intermediate representation (hand-edited) |
+| `build.py` | Validates all YAML files (including 1:1 sync with `judge-kb/notes/` & `builder-kb/notes/`) and renders `taxonomy.json`, `pipelines.json`, `kb_ir.json`, [`TREE.md`](./TREE.md), [`PIPELINES.md`](./PIPELINES.md), [`KB_IR.md`](./KB_IR.md), `tree.html`, `pipelines.html`, `canvas.html` and `tree.svg` |
 | `assets.yaml` | Paper, code and data links per benchmark; `python3 atlas/abk/mirror.py build` validates it into `assets.json` |
 | `abk/abk.py` | The read-only CLI |
 | `abk/mirror.py` | Downloads the registered papers, code and data to a lab server and keeps a manifest |

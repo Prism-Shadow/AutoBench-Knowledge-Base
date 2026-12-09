@@ -11,6 +11,7 @@
 | Benchmark 树 | 13 个领域、49 个子领域，共 189 个现役 benchmark；另有 20 个已归档的，并写明了后继。每个 benchmark 有状态（frontier、candidate、active、saturated），并记录 2026 下半年 9 家旗舰发布表中有哪些引用了它。 |
 | 管线树 | 547 条数据管线，每条有 4 个分面（产物、来源、判分、开放度），通过 589 条 `mirrors` 边指向它们能为之造数据的 benchmark。56 个 benchmark 还没有任何管线，其中 24 个是 frontier。 |
 | 资源登记表 | 209 个条目，597 个链接，指向论文（arXiv）、代码（GitHub）和数据（Hugging Face、直链）。每个链接都用来源方的 API 核实过。 |
+| 精读 KB 中间表示 (`kb_ir.yaml`) | 覆盖 `judge-kb/`（63 篇）与 `builder-kb/`（63 篇）共 64 项精读工作的结构化中间表示，显式标注 `bench_eval`（50 项含 Benchmark 评估/审计；已审计 50/189 个现役 benchmark，含 23/137 个 frontier），并自动构建 `bench → audits` 反向索引。 |
 
 ## 快速开始
 
@@ -23,6 +24,9 @@ python3 atlas/abk/abk.py pipes osworld --open full --verifier exec,state
 python3 atlas/abk/abk.py gaps --status frontier --min-cited 2
 python3 atlas/abk/abk.py find "computer use" --kind pipe --since 2026-07
 python3 atlas/abk/abk.py find --access open --status frontier
+python3 atlas/abk/abk.py judge --bench-eval third_party_audit,meta_benchmark
+python3 atlas/abk/abk.py builder --runtime harbor
+python3 atlas/abk/abk.py gaps --unaudited --status frontier --min-cited 3
 ```
 
 不带命令运行 `abk` 会给出总览，列出全部命令和分面取值。每条输出的第一行是标题，带 `as_of`；最后是 `next:`，给出可以原样运行的后续命令。加 `--json` 可得到结构化输出。给 agent 用的说明见 [`abk/SKILL.md`](./abk/SKILL.md)。
@@ -31,8 +35,8 @@ python3 atlas/abk/abk.py find --access open --status frontier
 
 | 路径 | 内容 |
 |---|---|
-| `taxonomy.yaml`、`pipelines.yaml` | 两棵树的源文件（手工编辑） |
-| `build.py` | 校验两个 YAML，生成 `taxonomy.json`、`pipelines.json`、[`TREE.md`](./TREE.md)、[`PIPELINES.md`](./PIPELINES.md)、`tree.html`、`pipelines.html`、`canvas.html` 和 `tree.svg` |
+| `taxonomy.yaml`、`pipelines.yaml`、`kb_ir.yaml` | 两棵树及 Judge/Builder 精读 KB 中间表示的源文件（手工编辑） |
+| `build.py` | 校验全部 YAML（含与 `judge-kb/notes/`、`builder-kb/notes/` 1:1 同步检查），生成 `taxonomy.json`、`pipelines.json`、`kb_ir.json`、[`TREE.md`](./TREE.md)、[`PIPELINES.md`](./PIPELINES.md)、[`KB_IR.md`](./KB_IR.md)、`tree.html`、`pipelines.html`、`canvas.html` 和 `tree.svg` |
 | `assets.yaml` | 每个 benchmark 的论文、代码、数据链接；`python3 atlas/abk/mirror.py build` 校验后生成 `assets.json` |
 | `abk/abk.py` | 只读 CLI |
 | `abk/mirror.py` | 把登记的论文、代码、数据下载到实验室服务器，并维护清单 |
