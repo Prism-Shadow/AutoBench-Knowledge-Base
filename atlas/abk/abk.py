@@ -191,6 +191,7 @@ class KB:
         self.vias = sorted({e["via"] for e in list(self.bench.values()) + list(self.pipe.values()) if e.get("via")})
         self._names = None
         self._load_assets(data_dir)
+        self._load_kb_ir(data_dir)
 
     def _load_assets(self, data_dir):
         """Optional: assets.json (paper/code/data links, built by mirror.py from assets.yaml) and
@@ -203,6 +204,20 @@ class KB:
         if f.is_file():
             m = json.loads(f.read_text(encoding="utf-8"))
             self.mirror, self.mirror_loc, self.mirror_pulled = m["refs"], f"{m['host']}:{m['root']}", m["pulled"][:10]
+
+    def _load_kb_ir(self, data_dir):
+        """Optional: kb_ir.json (Judge-KB & Builder-KB intermediate representation built by build.py)."""
+        self.kb_ir, self.kb_works, self.kb_facets, self.kb_summary = None, {}, {}, {}
+        self.bench_audits, self.bench_notes = {}, {}
+        f = data_dir / "kb_ir.json"
+        if f.is_file():
+            raw = json.loads(f.read_text(encoding="utf-8"))
+            self.kb_ir = raw
+            self.kb_facets = raw.get("facets") or {}
+            self.kb_summary = raw.get("summary") or {}
+            self.kb_works = {w["id"]: w for w in raw.get("works") or []}
+            self.bench_audits = raw.get("bench_to_audits") or {}
+            self.bench_notes = raw.get("bench_to_notes") or {}
 
     @staticmethod
     def _pipe(x, sub, domain, archived=False):
@@ -663,12 +678,15 @@ def cmd_overview(ctx):
         f"{n_edges} pipeline→benchmark edges · {len(gaps)} benchmarks without pipelines · "
         f"archived {len(kb.abench)} benchmarks, {len(kb.apipe)} pipelines",
         *overview_assets(kb),
+        *overview_kb_ir(kb),
         "  commands:",
         "    show <id>...            cards for benchmarks, pipelines, archived entries, domains or subdomains",
         "    pipes <bench-id>...     pipelines that can produce data for a benchmark; filter by facets, --since",
-        "    gaps [node]             benchmarks with no (matching) pipeline, most cited first",
+        "    gaps [node]             benchmarks with no (matching) pipeline (or --unaudited), most cited first",
         "    find [text] [filters]   search ids, names, aliases, descriptions; or filter only",
         "    tree [node]             domain → subdomain → leaves with counts",
+        "    judge [text] [filters]  query Judge-KB IR: benchmark audits (--bench-eval), mechanisms, defenses",
+        "    builder [text] [filters] query Builder-KB IR: construction paradigms, anti-saturation, runtimes",
         "  status: frontier = in a late-2026 flagship launch table and still discriminating; candidate = new"
         " (2025-12+), watched; active = maintained but not in launch tables; saturated",
         f"  cited_by (launch tables): {' '.join(kb.sources)}",
@@ -680,10 +698,27 @@ def cmd_overview(ctx):
                 "gaps": len(gaps), "archived": {"benchmarks": len(kb.abench), "pipelines": len(kb.apipe)},
                 "sources": {k: v.get("short") for k, v in kb.sources.items()}, "facets": kb.facets,
                 "domains": [d for d in kb.domain_order]}
+    if kb.kb_ir is not None:
+        out.data["kb_ir"] = kb.kb_summary
     out.hint("tree")
     out.hint("gaps", "--status", "frontier")
     out.hint("find", "osworld")
     return out
+
+
+def overview_kb_ir(kb):
+    if not kb.kb_ir:
+        return []
+    s = kb.kb_summary
+    ec = s.get("bench_eval_counts") or {}
+    return [
+        f"  kb_ir: {s['total_works']} deep-reading works ({s['judge_works']} judge, {s['builder_works']} builder) · "
+        f"{s['works_with_bench_eval']} with bench_eval "
+        f"(third_party {ec.get('third_party_audit', 0)} source_code {ec.get('source_code_audit', 0)} "
+        f"meta {ec.get('meta_benchmark', 0)} self {ec.get('self_audit', 0)}) · "
+        f"{s['audited_live_benches']}/{s['live_benches_total']} live benchmarks audited "
+        f"(frontier {s['frontier_audited']}/{s['frontier_total']})"
+    ]
 
 
 def overview_assets(kb):
@@ -753,6 +788,23 @@ def bench_card(ctx, b, out):
             out.hint("gaps", b["domain"])
     for c in kb.checks.get(b["id"], []):
         lines.append(f"  ! open question (kb_align): {c}")
+    bnotes = kb.bench_notes.get(b["id"]) or []
+    baudits = kb.bench_audits.get(b["id"]) or []
+    if bnotes:
+        parts = []
+        for n in bnotes:
+            paths = [p for p in (n.get("judge_note"), n.get("builder_note")) if p]
+            parts.append(" · ".join(paths))
+        lines.append(f"  kb_notes: {'; '.join(parts)}")
+        obj["kb_notes"] = bnotes
+    if baudits:
+        lines.append(f"  audits ({len(baudits)}):")
+        for au in baudits[:4]:
+            lines.append(f"    [{au['bench_eval']}] {au['work_id']}: {trunc(au['finding'], 120)}")
+        if len(baudits) > 4:
+            lines.append(f"    … {len(baudits) - 4} more: abk judge --bench {b['id']}")
+        obj["audits"] = baudits
+        out.hint("judge", "--bench", b["id"])
     out.hint("find", "--sub", b["sub"], "--status", "frontier")
     return lines, obj
 
@@ -1000,6 +1052,8 @@ def cmd_gaps(ctx):
     scope = node or ""
     if a.orphans:
         return gaps_orphans(ctx, f, node)
+    if getattr(a, "unaudited", False):
+        return gaps_unaudited(ctx, f, node)
     pipe_filter = f.pipe_keys()
     benches = [kb.bench[b] for b in kb.node_benches(node)]
     benches = [b for b in benches if f.bench_ok(b) and f.common_ok(b)]
@@ -1047,6 +1101,209 @@ def cmd_gaps(ctx):
         hint = neighbour_pipes(kb, gaps[0])
         if hint:
             out.hint(*hint)
+    return out
+
+
+def gaps_unaudited(ctx, f, node):
+    kb, a = ctx.kb, ctx.args
+    if not kb.kb_ir:
+        raise AbkError(EXIT_ERROR, "kb_ir.json not found in data directory",
+                       ["hint: run `python3 atlas/build.py` to build kb_ir.json"])
+    if f.pipe_keys():
+        raise AbkError(EXIT_USAGE, "--unaudited cannot be combined with pipeline filters")
+    benches = [kb.bench[b] for b in kb.node_benches(node)]
+    benches = [b for b in benches if f.bench_ok(b) and f.common_ok(b)]
+    unaudited = sort_benches([b for b in benches if not kb.bench_audits.get(b["id"])])
+    st = counts_str(Counter(b["status"] for b in unaudited), STATUS_RANK, by_order=True)
+    bf = " ".join(f.flags())
+    head = " ".join(x for x in ("gaps --unaudited", node or "", bf) if x)
+    out = Out(f"{head}  {len(unaudited)} of {len(benches)} benchmarks have no audit in kb_ir ({st or 'none'})  "
+              f"sort: status, most cited  {ctx.as_of()}")
+    w = id_width([b["id"] for b in unaudited])
+    for b in unaudited:
+        lines = [bench_row(kb, b, w, sub=True)]
+        if a.detail:
+            lines += detail_lines(b, ("desc", "url"))
+        out.item(lines, dict(bench_obj(kb, b, a.detail), audited=False))
+    if unaudited:
+        out.hint("show", *[b["id"] for b in unaudited[:3]])
+        out.hint("judge", "--bench-eval", "third_party_audit,meta_benchmark")
+    return out
+
+
+# -- judge & builder KB IR
+
+BENCH_EVAL_RANK = {"third_party_audit": 0, "meta_benchmark": 1, "source_code_audit": 2, "self_audit": 3, "none": 4}
+
+
+def _ir_choices(kb, key, raw, allow_any=False):
+    allowed = list((kb.kb_facets.get(key) or {}).get("values") or [])
+    vals = [x.strip().lower() for x in raw.split(",") if x.strip()]
+    out = []
+    for x in vals:
+        if allow_any and x == "any":
+            out.extend(v for v in allowed if v != "none")
+        elif x not in allowed:
+            raise AbkError(EXIT_USAGE, f"invalid --{key.replace('_', '-')} '{x}'",
+                           [f"choose from: {' '.join(allowed)}" + (" (or 'any')" if allow_any else "")])
+        else:
+            out.append(x)
+    return list(dict.fromkeys(out))
+
+
+def _resolve_ir_bench(kb, token):
+    hits, _ = kb.resolve(token, kinds=("bench",))
+    if not hits:
+        sugg = kb.suggest(token, kinds=("bench",))
+        raise AbkError(EXIT_UNKNOWN, f"no benchmark '{token}'",
+                       [f"did you mean: {' | '.join(sugg)}" if sugg else f"see: {_prog()} find {token}"])
+    return {h["id"] for h in hits}
+
+
+def _match_terms(terms, blob):
+    if not terms:
+        return True
+    fb = fold(blob)
+    return all(fold(t) in fb for t in terms)
+
+
+def cmd_judge(ctx):
+    kb, a = ctx.kb, ctx.args
+    if not kb.kb_ir:
+        raise AbkError(EXIT_ERROR, "kb_ir.json not found in data directory",
+                       ["hint: run `python3 atlas/build.py` to build kb_ir.json"])
+    be_vals = _ir_choices(kb, "bench_eval", a.bench_eval, allow_any=True) if a.bench_eval else None
+    mech_vals = _ir_choices(kb, "mechanism", a.mechanism) if a.mechanism else None
+    tgt_vals = _ir_choices(kb, "grading_target", a.target) if a.target else None
+    foc_vals = _ir_choices(kb, "audit_focus", a.focus) if a.focus else None
+    rig_vals = _ir_choices(kb, "rigor", a.rigor) if a.rigor else None
+    bench_ids = _resolve_ir_bench(kb, a.bench) if a.bench else None
+    terms = [t for tok in (a.text or []) for t in tok.split() if t]
+
+    matched = []
+    for w in kb.kb_works.values():
+        j = w.get("judge")
+        if not j:
+            continue
+        if be_vals and j["bench_eval"] not in be_vals:
+            continue
+        if mech_vals and not (set(j["mechanism"]) & set(mech_vals)):
+            continue
+        if tgt_vals and not (set(j["grading_target"]) & set(tgt_vals)):
+            continue
+        if foc_vals and not (set(j["audit_focus"]) & set(foc_vals)):
+            continue
+        if rig_vals and not (set(j["rigor"]) & set(rig_vals)):
+            continue
+        if bench_ids:
+            linked = {x["id"] for x in j.get("audited_benches") or []}
+            linked |= {r.split(":", 1)[1] for r in (w.get("atlas_refs") or []) if r.startswith("bench:")}
+            if not (linked & bench_ids):
+                continue
+        blob = " ".join([
+            w["id"], w["name"], w["category"], j["bench_eval"], j.get("evidence", ""),
+            " ".join(j.get("defenses") or []), " ".join(j.get("failure_modes") or []),
+            " ".join(f"{x['id']} {x['finding']}" for x in j.get("audited_benches") or []),
+        ])
+        if not _match_terms(terms, blob):
+            continue
+        matched.append(w)
+
+    matched.sort(key=lambda w: (BENCH_EVAL_RANK.get(w["judge"]["bench_eval"], 9), -int(w["year"]), w["id"]))
+    ec = Counter(w["judge"]["bench_eval"] for w in matched)
+    summary_ec = counts_str(ec, BENCH_EVAL_RANK, by_order=True)
+    title_parts = ["judge"]
+    if terms:
+        title_parts.append(" ".join(terms))
+    out = Out(f"{' '.join(title_parts)}  {len(matched)} of {kb.kb_summary['judge_works']} judge-kb works"
+              + (f" ({summary_ec})" if summary_ec else "") + f"  sort: bench_eval, newest  {ctx.as_of()}")
+    wid = id_width([w["id"] for w in matched], 28)
+    for w in matched:
+        j = w["judge"]
+        nb = len(j.get("audited_benches") or [])
+        au_tag = f"  audits:{nb}" if nb else ""
+        row = f"  {w['id']:<{wid}}  {j['bench_eval']:<17}  {'/'.join(j['mechanism'][:2]):<20}  {w['name']}{au_tag}"
+        lines = [row]
+        if a.detail:
+            lines.append(f"      note: {j['note']}")
+            lines.append(f"      focus: {', '.join(j['audit_focus'])} · target: {', '.join(j['grading_target'])} · rigor: {', '.join(j['rigor'])}")
+            if j.get("defenses"):
+                lines.append(f"      defenses: {', '.join(j['defenses'])}")
+            if j.get("failure_modes"):
+                lines.append(f"      failure_modes: {', '.join(j['failure_modes'])}")
+            lines.append(f"      evidence: {j['evidence']}")
+            for ab in j.get("audited_benches") or []:
+                lines.append(f"      audited [{ab['id']}]: {ab['finding']}")
+        obj = {"id": w["id"], "name": w["name"], "year": w["year"], "category": w["category"],
+               "atlas_refs": w.get("atlas_refs") or [], "judge": j}
+        out.item(lines, obj)
+    if matched and not a.detail:
+        out.hint("judge", matched[0]["id"], "--detail")
+    if not a.bench_eval:
+        out.hint("judge", "--bench-eval", "third_party_audit,meta_benchmark")
+    if not a.bench:
+        out.hint("gaps", "--unaudited", "--status", "frontier")
+    return out
+
+
+def cmd_builder(ctx):
+    kb, a = ctx.kb, ctx.args
+    if not kb.kb_ir:
+        raise AbkError(EXIT_ERROR, "kb_ir.json not found in data directory",
+                       ["hint: run `python3 atlas/build.py` to build kb_ir.json"])
+    par_vals = _ir_choices(kb, "paradigm", a.paradigm) if a.paradigm else None
+    sat_vals = _ir_choices(kb, "anti_sat", a.anti_sat) if a.anti_sat else None
+    rt_vals = _ir_choices(kb, "runtime", a.runtime) if a.runtime else None
+    bench_ids = _resolve_ir_bench(kb, a.bench) if a.bench else None
+    terms = [t for tok in (a.text or []) for t in tok.split() if t]
+
+    matched = []
+    for w in kb.kb_works.values():
+        b = w.get("builder")
+        if not b:
+            continue
+        if par_vals and not (set(b["paradigm"]) & set(par_vals)):
+            continue
+        if sat_vals and not (set(b["anti_sat"]) & set(sat_vals)):
+            continue
+        if rt_vals and not (set(b["runtime"]) & set(rt_vals)):
+            continue
+        if bench_ids:
+            linked = {r.split(":", 1)[1] for r in (w.get("atlas_refs") or []) if r.startswith("bench:")}
+            if not (linked & bench_ids):
+                continue
+        blob = " ".join([
+            w["id"], w["name"], w["category"], b.get("evidence", ""),
+            " ".join(b.get("primitives") or []), " ".join(b["paradigm"]), " ".join(b["anti_sat"]), " ".join(b["runtime"]),
+        ])
+        if not _match_terms(terms, blob):
+            continue
+        matched.append(w)
+
+    matched.sort(key=lambda w: (-int(w["year"]), w["id"]))
+    title_parts = ["builder"]
+    if terms:
+        title_parts.append(" ".join(terms))
+    out = Out(f"{' '.join(title_parts)}  {len(matched)} of {kb.kb_summary['builder_works']} builder-kb works  "
+              f"sort: newest  {ctx.as_of()}")
+    wid = id_width([w["id"] for w in matched], 28)
+    for w in matched:
+        b = w["builder"]
+        row = f"  {w['id']:<{wid}}  {'/'.join(b['paradigm'][:2]):<22}  {'/'.join(b['runtime'][:2]):<18}  {w['name']}"
+        lines = [row]
+        if a.detail:
+            lines.append(f"      note: {b['note']}")
+            lines.append(f"      anti_sat: {', '.join(b['anti_sat'])} · runtime: {', '.join(b['runtime'])}")
+            if b.get("primitives"):
+                lines.append(f"      primitives: {', '.join(b['primitives'])}")
+            lines.append(f"      evidence: {b['evidence']}")
+        obj = {"id": w["id"], "name": w["name"], "year": w["year"], "category": w["category"],
+               "atlas_refs": w.get("atlas_refs") or [], "builder": b}
+        out.item(lines, obj)
+    if matched and not a.detail:
+        out.hint("builder", matched[0]["id"], "--detail")
+    if not a.runtime:
+        out.hint("builder", "--runtime", "harbor")
     return out
 
 
@@ -1340,7 +1597,7 @@ def build_parser():
                                        "pipelines and the edges between them. Run with no command for an overview.",
                epilog=EPILOG, formatter_class=fmt)
     p.add_argument("--version", action="version", version=f"abk {SCHEMA}")
-    sp = p.add_subparsers(dest="cmd", metavar="{show,pipes,gaps,find,tree}", parser_class=Parser)
+    sp = p.add_subparsers(dest="cmd", metavar="{show,pipes,gaps,find,tree,judge,builder}", parser_class=Parser)
 
     s = sp.add_parser("show", parents=[common], help="cards for one or more ids", formatter_class=fmt,
                       description="Cards for benchmarks, pipelines, archived entries, domains, subdomains or "
@@ -1369,6 +1626,7 @@ def build_parser():
     node_filters(s)
     s.add_argument("--orphans", action="store_true", help="list pipelines whose only edges point at archived "
                                                           "benchmarks instead")
+    s.add_argument("--unaudited", action="store_true", help="list benchmarks with no audit in kb_ir.json instead")
 
     s = sp.add_parser("find", parents=[common], help="search and filter both trees", formatter_class=fmt,
                       description="Search ids, names, aliases and (weakly) descriptions, org, scale and subdomain "
@@ -1388,14 +1646,51 @@ def build_parser():
 
     s = sp.add_parser("tree", parents=[common], help="browse domain → subdomain → leaves", formatter_class=fmt,
                       description="Root: every domain with its subdomains' counts. Domain: subdomains and leaf "
-                      "ids. Subdomain: one row per benchmark.", epilog="examples: abk tree | abk tree agents | "
-                                                                      "abk tree agents.computer")
+                                  "ids. Subdomain: one row per benchmark.", epilog="examples: abk tree | abk tree agents | "
+                                                                                  "abk tree agents.computer")
     s.add_argument("node", nargs="?", metavar="node")
     s.add_argument("--depth", type=int, metavar="N", help="1 = node lines only; 2 = with subdomains / leaves")
+
+    s = sp.add_parser("judge", parents=[common], help="query Judge-KB IR (audits, mechanisms, defenses)",
+                      formatter_class=fmt,
+                      description="Query Judge-KB structured intermediate representation (atlas/kb_ir.json): "
+                                  "filter by benchmark-evaluation type (--bench-eval), mechanism, grading target, "
+                                  "audit focus, rigor, audited benchmark id, or free text.",
+                      epilog="examples: abk judge --bench-eval third_party_audit,meta_benchmark | "
+                             "abk judge --focus reward_hacking --detail | abk judge --bench terminal-bench")
+    s.add_argument("text", nargs="*")
+    s.add_argument("--bench-eval", metavar="V[,V]",
+                   help="third_party_audit | source_code_audit | meta_benchmark | self_audit | none | any")
+    s.add_argument("--mechanism", metavar="V[,V]",
+                   help="exec_test | state_diff | formal_check | rule_match | rubric_llm | panel_llm | agent_judge | learned_orm | human_blind | hybrid")
+    s.add_argument("--target", metavar="V[,V]",
+                   help="final_answer | code_patch | env_state | deliverable_file | trajectory | verifier_itself")
+    s.add_argument("--focus", metavar="V[,V]",
+                   help="solvability | false_negative | false_positive | reward_hacking | contamination | judge_bias | harness_drift | metric_saturation")
+    s.add_argument("--rigor", metavar="V[,V]",
+                   help="oracle_mutation | negative_control | human_agreement | cross_family_panel | blind_eval | code_level_audit")
+    s.add_argument("--bench", metavar="ID", help="filter works auditing or linked to a specific benchmark id")
+
+    s = sp.add_parser("builder", parents=[common], help="query Builder-KB IR (paradigms, anti-saturation, runtimes)",
+                      formatter_class=fmt,
+                      description="Query Builder-KB structured intermediate representation (atlas/kb_ir.json): "
+                                  "filter by construction paradigm, anti-saturation technique, runtime, benchmark id, or free text.",
+                      epilog="examples: abk builder --runtime harbor | abk builder --anti-sat env_shift --detail")
+    s.add_argument("text", nargs="*")
+    s.add_argument("--paradigm", metavar="V[,V]",
+                   help="mined | expert_curated | synth_loop | procedural | self_play | corpus_snapshot | harness_infra")
+    s.add_argument("--anti-sat", metavar="V[,V]",
+                   help="env_shift | perturbation | behavior_probe | difficulty_ladder | cutoff_fresh | irt_selection | none")
+    s.add_argument("--runtime", metavar="V[,V]",
+                   help="harbor | docker_sandbox | gpu_kernel | mcp_tool | static_corpus | multi_agent")
+    s.add_argument("--bench", metavar="ID", help="filter works linked to a specific benchmark id")
     return p
 
 
-COMMANDS = {"show": cmd_show, "pipes": cmd_pipes, "gaps": cmd_gaps, "find": cmd_find, "tree": cmd_tree}
+COMMANDS = {
+    "show": cmd_show, "pipes": cmd_pipes, "gaps": cmd_gaps, "find": cmd_find, "tree": cmd_tree,
+    "judge": cmd_judge, "builder": cmd_builder,
+}
 
 
 def main(argv=None):

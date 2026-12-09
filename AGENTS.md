@@ -17,8 +17,8 @@
   - [`judge-kb/experiences/`](judge-kb/experiences/README.md): experience logs from evaluation and judge calibration runs.
   - [`judge-kb/notes/`](judge-kb/notes/README.md): directory storing deep reading notes from the evaluation and auditing perspective.
 - **`Material-Collection/`** — Domain tables ([`Material-Collection/README.md`](Material-Collection/README.md)) listing raw source links (papers, code repos, datasets, blogs).
-- **`atlas/`** — Machine-readable atlas of 189 benchmarks and 547 data pipelines (status, launch-table citations, coverage gaps, paper/code/data links), queried with the read-only CLI `abk` ([`atlas/README.md`](atlas/README.md)):
-  - Before building data or tasks for a benchmark, run `python3 atlas/abk/abk.py show <id>` for its card and links, `python3 atlas/abk/abk.py pipes <id>` for pipelines that already produce data for it, and `python3 atlas/abk/abk.py gaps` for benchmarks that have none (if `abk` is not on `PATH`).
+- **`atlas/`** — Machine-readable atlas of 189 benchmarks, 547 data pipelines, and the structured Judge-KB & Builder-KB intermediate representation (`kb_ir.yaml`, 64 deep-reading works with `bench_eval` audit tagging and `bench → audits` reverse index), queried with the read-only CLI `abk` ([`atlas/README.md`](atlas/README.md)):
+  - Before building data or tasks for a benchmark, run `python3 atlas/abk/abk.py show <id>` for its card, links and audits, `python3 atlas/abk/abk.py pipes <id>` for pipelines that already produce data for it, `python3 atlas/abk/abk.py judge --bench <id>` / `abk judge --bench-eval any` for Judge-KB audit evidence and defenses, `python3 atlas/abk/abk.py builder --runtime harbor` for Builder-KB construction patterns, and `python3 atlas/abk/abk.py gaps` (or `gaps --unaudited`) for uncovered benchmarks.
   - [`atlas/abk/SKILL.md`](atlas/abk/SKILL.md): every command, filter and facet value; run `abk` with no command for the same overview.
 
 ## Maintenance Workflow

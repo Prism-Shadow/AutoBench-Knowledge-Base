@@ -558,11 +558,253 @@ def render_svg(tree):
     )
 
 
+KB_IR_JUDGE_FACETS = ("mechanism", "grading_target", "audit_focus", "rigor")
+KB_IR_BUILDER_FACETS = ("paradigm", "anti_sat", "runtime")
+KB_IR_ALL_FACETS = ("bench_eval",) + KB_IR_JUDGE_FACETS + KB_IR_BUILDER_FACETS
+BENCH_EVAL_RANK = {"third_party_audit": 0, "meta_benchmark": 1, "source_code_audit": 2, "self_audit": 3, "none": 4}
+
+
+def load_kb_ir(tax, pip_data):
+    """Validate kb_ir.yaml against taxonomy.yaml, pipelines.yaml, and judge-kb/ + builder-kb/ notes."""
+    ir_path = HERE / "kb_ir.yaml"
+    if not ir_path.is_file():
+        return None
+    data = yaml.safe_load(ir_path.read_text(encoding="utf-8"))
+    facets = data.get("facets") or {}
+    if set(facets) != set(KB_IR_ALL_FACETS):
+        fail(f"kb_ir: facets must define {sorted(KB_IR_ALL_FACETS)}, got {sorted(facets)}")
+
+    benches = {b["id"] for d in tax["domains"] for s in d["subdomains"] for b in s["benchmarks"]}
+    abenches = {a["id"] for a in (tax.get("archive") or [])}
+    all_benches = benches | abenches
+    pipes = {p["id"] for g in pip_data["groups"] for p in (g.get("pipelines") or [])}
+    apipes = {a["id"] for a in (pip_data.get("archive") or [])}
+    all_pipes = pipes | apipes
+
+    repo_root = HERE.parent
+    seen = set()
+    j_slugs_ir, b_slugs_ir = set(), set()
+
+    for w in data.get("works") or []:
+        wid = w.get("id")
+        if not wid or wid in seen:
+            fail(f"kb_ir: missing or duplicate work id '{wid}'")
+        seen.add(wid)
+        for key in ("name", "year", "category"):
+            if not w.get(key):
+                fail(f"kb_ir {wid}: missing {key}")
+        if "judge" not in w and "builder" not in w:
+            fail(f"kb_ir {wid}: must have at least one of 'judge' or 'builder'")
+        for ref in w.get("atlas_refs") or []:
+            kind, _, rid = str(ref).partition(":")
+            if kind == "bench" and rid not in all_benches:
+                fail(f"kb_ir {wid}: unknown bench atlas_ref '{rid}'")
+            elif kind == "pipe" and rid not in all_pipes:
+                fail(f"kb_ir {wid}: unknown pipe atlas_ref '{rid}'")
+            elif kind not in ("bench", "pipe"):
+                fail(f"kb_ir {wid}: invalid atlas_ref '{ref}' (expected bench:<id> or pipe:<id>)")
+
+        if "judge" in w:
+            j = w["judge"]
+            j_slugs_ir.add(wid)
+            note_rel = j.get("note")
+            if not note_rel or not (repo_root / note_rel).is_file():
+                fail(f"kb_ir {wid}: judge.note '{note_rel}' does not exist")
+            if j.get("bench_eval") not in facets["bench_eval"]["values"]:
+                fail(f"kb_ir {wid}: invalid judge.bench_eval '{j.get('bench_eval')}'")
+            for fkey in KB_IR_JUDGE_FACETS:
+                vals = j.get(fkey) or []
+                if not vals:
+                    fail(f"kb_ir {wid}: judge.{fkey} must be non-empty")
+                for v in vals:
+                    if v not in facets[fkey]["values"]:
+                        fail(f"kb_ir {wid}: invalid judge.{fkey} value '{v}'")
+            for a in j.get("audited_benches") or []:
+                if a.get("id") not in all_benches:
+                    fail(f"kb_ir {wid}: unknown audited_benches id '{a.get('id')}'")
+                if not a.get("finding"):
+                    fail(f"kb_ir {wid}: audited_benches '{a.get('id')}' missing finding")
+            if not j.get("evidence"):
+                fail(f"kb_ir {wid}: missing judge.evidence")
+
+        if "builder" in w:
+            b = w["builder"]
+            b_slugs_ir.add(wid)
+            note_rel = b.get("note")
+            if not note_rel or not (repo_root / note_rel).is_file():
+                fail(f"kb_ir {wid}: builder.note '{note_rel}' does not exist")
+            for fkey in KB_IR_BUILDER_FACETS:
+                vals = b.get(fkey) or []
+                if not vals:
+                    fail(f"kb_ir {wid}: builder.{fkey} must be non-empty")
+                for v in vals:
+                    if v not in facets[fkey]["values"]:
+                        fail(f"kb_ir {wid}: invalid builder.{fkey} value '{v}'")
+            if not b.get("evidence"):
+                fail(f"kb_ir {wid}: missing builder.evidence")
+
+    # Enforce 1:1 coverage with judge-kb/notes/ and builder-kb/notes/
+    j_dir = repo_root / "judge-kb" / "notes"
+    b_dir = repo_root / "builder-kb" / "notes"
+    if j_dir.is_dir():
+        j_disk = {p.stem for p in j_dir.glob("*.md") if p.name != "README.md" and not p.name.endswith(".zh.md")}
+        if j_disk != j_slugs_ir:
+            fail(f"kb_ir: judge-kb/notes mismatch (missing={sorted(j_disk - j_slugs_ir)}, extra={sorted(j_slugs_ir - j_disk)})")
+    if b_dir.is_dir():
+        b_disk = {p.stem for p in b_dir.glob("*.md") if p.name != "README.md" and not p.name.endswith(".zh.md")}
+        if b_disk != b_slugs_ir:
+            fail(f"kb_ir: builder-kb/notes mismatch (missing={sorted(b_disk - b_slugs_ir)}, extra={sorted(b_slugs_ir - b_disk)})")
+    return data
+
+
+def to_kb_ir(data, tree):
+    """Build kb_ir.json with reverse indexes from benchmark ids to audits and KB notes."""
+    live_benches = {b["id"]: b for d in tree["children"] for s in d["children"] for b in s["children"]}
+    arch_benches = {a["id"]: a for a in tree.get("archive") or []}
+
+    bench_to_audits = {}
+    bench_to_notes = {}
+    eval_counts = {k: 0 for k in data["facets"]["bench_eval"]["values"]}
+
+    for w in data["works"]:
+        j = w.get("judge")
+        b = w.get("builder")
+        if j:
+            eval_counts[j["bench_eval"]] = eval_counts.get(j["bench_eval"], 0) + 1
+            for a in j.get("audited_benches") or []:
+                bench_to_audits.setdefault(a["id"], []).append({
+                    "work_id": w["id"],
+                    "work_name": w["name"],
+                    "year": w["year"],
+                    "bench_eval": j["bench_eval"],
+                    "finding": a["finding"],
+                    "note": j["note"],
+                })
+        # Map atlas_refs bench:<id> to KB notes
+        linked_benches = []
+        for ref in w.get("atlas_refs") or []:
+            if ref.startswith("bench:"):
+                linked_benches.append(ref.split(":", 1)[1])
+        for bid in linked_benches:
+            bench_to_notes.setdefault(bid, []).append({
+                "work_id": w["id"],
+                "work_name": w["name"],
+                "judge_note": j["note"] if j else None,
+                "builder_note": b["note"] if b else None,
+                "bench_eval": j["bench_eval"] if j else None,
+            })
+
+    # Sort audits per benchmark by bench_eval rigor rank, then newest year
+    for bid, items in bench_to_audits.items():
+        items.sort(key=lambda x: (BENCH_EVAL_RANK.get(x["bench_eval"], 9), -int(x["year"]), x["work_id"]))
+
+    audited_live = sorted(bid for bid in bench_to_audits if bid in live_benches)
+    audited_arch = sorted(bid for bid in bench_to_audits if bid in arch_benches)
+    frontier_ids = {bid for bid, bn in live_benches.items() if bn["status"] == "frontier"}
+    frontier_audited = sorted(bid for bid in audited_live if bid in frontier_ids)
+
+    return {
+        "meta": data["meta"],
+        "facets": data["facets"],
+        "summary": {
+            "total_works": len(data["works"]),
+            "judge_works": sum("judge" in w for w in data["works"]),
+            "builder_works": sum("builder" in w for w in data["works"]),
+            "works_with_bench_eval": sum("judge" in w and w["judge"]["bench_eval"] != "none" for w in data["works"]),
+            "bench_eval_counts": eval_counts,
+            "audited_live_benches": len(audited_live),
+            "audited_archived_benches": len(audited_arch),
+            "live_benches_total": len(live_benches),
+            "frontier_audited": len(frontier_audited),
+            "frontier_total": len(frontier_ids),
+            "kb_linked_live_benches": sum(bid in live_benches for bid in bench_to_notes),
+        },
+        "bench_to_audits": dict(sorted(bench_to_audits.items())),
+        "bench_to_notes": dict(sorted(bench_to_notes.items())),
+        "works": data["works"],
+    }
+
+
+def render_kb_ir_md(ir, tree):
+    """Render human-readable KB_IR.md summarizing benchmark audits, Judge-KB and Builder-KB facets."""
+    meta, s, facets = ir["meta"], ir["summary"], ir["facets"]
+    live = {b["id"]: b for d in tree["children"] for s_ in d["children"] for b in s_["children"]}
+    arch = {a["id"]: a for a in tree.get("archive") or []}
+    ec = s["bench_eval_counts"]
+
+    lines = [
+        f"# {meta['title']}",
+        "",
+        f"> 生成自 `kb_ir.yaml`（勿手改本文件），更新于 {meta['updated']}。"
+        f" 共 **{s['total_works']}** 项精读工作（Judge-KB {s['judge_works']} / Builder-KB {s['builder_works']}），"
+        f"其中 **{s['works_with_bench_eval']}** 项包含对 Benchmark 的评估/审计，"
+        f"覆盖 **{s['audited_live_benches']}/{s['live_benches_total']}** 个现役 benchmark"
+        f"（含 **{s['frontier_audited']}/{s['frontier_total']}** 个 frontier）及 **{s['audited_archived_benches']}** 个归档 benchmark。",
+        "",
+        "## Benchmark 评估/审计分布 (`bench_eval`)",
+        "",
+        "| 类型 | 说明 | 数量 |",
+        "|---|---|---:|",
+    ]
+    for k, lbl in facets["bench_eval"]["values"].items():
+        lines.append(f"| `{k}` | {lbl} | {ec.get(k, 0)} |")
+
+    lines += [
+        "",
+        "## Benchmark → 审计证据反向索引",
+        "",
+        "| Benchmark | 状态 | 审计来源 (`bench_eval`) | 核心发现 |",
+        "|---|---|---|---|",
+    ]
+    for bid, audits in ir["bench_to_audits"].items():
+        bobj = live.get(bid) or arch.get(bid)
+        bname = bobj["name"] if bobj else bid
+        bstatus = bobj["status"] if bid in live else "archived"
+        for a in audits:
+            finding = a["finding"].replace("|", "\\|")
+            lines.append(f"| `{bid}` ({bname}) | {bstatus} | `{a['work_id']}` (`{a['bench_eval']}`) | {finding} |")
+
+    lines += [
+        "",
+        "## Judge-KB 分面与防御原语索引（63）",
+        "",
+        "| 工作 | `bench_eval` | 判分机制 | 审计维度 | 核心证据 |",
+        "|---|---|---|---|---|",
+    ]
+    for w in sorted((x for x in ir["works"] if "judge" in x), key=lambda x: (BENCH_EVAL_RANK.get(x["judge"]["bench_eval"], 9), x["id"])):
+        j = w["judge"]
+        mech = ", ".join(j["mechanism"])
+        foc = ", ".join(j["audit_focus"])
+        ev = j["evidence"].replace("|", "\\|")
+        lines.append(f"| [{w['name']}](../{j['note']}) | `{j['bench_eval']}` | `{mech}` | `{foc}` | {ev} |")
+
+    lines += [
+        "",
+        "## Builder-KB 构建范式与抗饱和索引（63）",
+        "",
+        "| 工作 | 构建范式 | 抗饱和手段 | 运行时 | 核心证据 |",
+        "|---|---|---|---|---|",
+    ]
+    for w in sorted((x for x in ir["works"] if "builder" in x), key=lambda x: x["id"]):
+        b = w["builder"]
+        par = ", ".join(b["paradigm"])
+        anti = ", ".join(b["anti_sat"])
+        rt = ", ".join(b["runtime"])
+        ev = b["evidence"].replace("|", "\\|")
+        lines.append(f"| [{w['name']}](../{b['note']}) | `{par}` | `{anti}` | `{rt}` | {ev} |")
+
+    return "\n".join(lines) + "\n"
+
+
 def main():
-    # Validate both trees before writing anything: canvas.html embeds both.
+    # Validate all sources before writing anything: canvas.html embeds both trees.
     tax = load()
     tree = to_tree(tax)
-    ptree = to_pipeline_tree(tree, load_pipelines(tax))
+    pip_data = load_pipelines(tax)
+    ptree = to_pipeline_tree(tree, pip_data)
+    kb_data = load_kb_ir(tax, pip_data)
+    kb_ir = to_kb_ir(kb_data, tree) if kb_data is not None else None
+
     payload = json.dumps(tree, ensure_ascii=False).replace("</", "<\\/")
     ppayload = json.dumps(ptree, ensure_ascii=False).replace("</", "<\\/")
 
@@ -585,12 +827,25 @@ def main():
         (HERE / out).write_text(page, encoding="utf-8")
     (HERE / "tree.svg").write_text(render_svg(tree), encoding="utf-8")
 
+    if kb_ir is not None:
+        (HERE / "kb_ir.json").write_text(
+            json.dumps(kb_ir, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        (HERE / "KB_IR.md").write_text(render_kb_ir_md(kb_ir, tree), encoding="utf-8")
+
     n = sum(len(s["children"]) for d in tree["children"] for s in d["children"])
     leaves = [p for d in ptree["children"] for s in d["children"] for p in s["children"]]
     benches = [b for d in ptree["children"] for s in d["children"] for b in s.get("benchmarks", [])]
     covered = sum(bool(b["pipelines"]) for b in benches)
     print(f"ok: {len(tree['children'])} domains, {n} benchmarks -> taxonomy.json, TREE.md, tree.html, canvas.html, tree.svg")
     print(f"ok: {len(leaves)} pipelines, {covered}/{len(benches)} benchmarks mirrored -> pipelines.json, PIPELINES.md, pipelines.html, canvas.html")
+    if kb_ir is not None:
+        s = kb_ir["summary"]
+        print(
+            f"ok: {s['total_works']} KB works ({s['judge_works']} judge, {s['builder_works']} builder), "
+            f"{s['works_with_bench_eval']} with bench_eval, "
+            f"{s['audited_live_benches']}/{s['live_benches_total']} live benchmarks audited -> kb_ir.json, KB_IR.md"
+        )
 
 
 if __name__ == "__main__":

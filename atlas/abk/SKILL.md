@@ -22,6 +22,11 @@ Run it as `abk ...` if it is on PATH, otherwise as `python3 <folder of this file
 | Filter without words | `abk find --domain coding --status frontier` |
 | Benchmarks whose paper, code and data are all public | `abk find --access open --status frontier` |
 | Browse the tree with counts | `abk tree`, `abk tree work`, `abk tree agents.computer` |
+| Judge-KB IR: works with benchmark audits / evaluations | `abk judge --bench-eval third_party_audit,meta_benchmark` |
+| Judge-KB IR: audits & defenses for one benchmark | `abk judge --bench terminal-bench --detail` |
+| Judge-KB IR: filter by anti-cheating / grading focus | `abk judge --focus reward_hacking --target env_state` |
+| Builder-KB IR: filter by construction paradigm / runtime | `abk builder --runtime harbor --detail` |
+| Benchmarks with no audit in `kb_ir.json` yet | `abk gaps --unaudited --status frontier --min-cited 3` |
 
 ## Vocabulary
 
@@ -31,6 +36,8 @@ Run it as `abk ...` if it is on PATH, otherwise as `python3 <folder of this file
 - source: `mined synth evolved reverse human procedural`. verifier: `exec state formal match sim rubric human pref`.
 - open: `full` data+code, `data`, `code`, `gated`, `paper` (paper only). This is a pipeline facet.
 - access (benchmarks, from `assets.yaml`): `open` paper+code+data public, `partial`, `gated`, `private`, `none` (no entry yet).
+- `bench_eval` (Judge-KB IR, from `kb_ir.yaml`): `third_party_audit`, `source_code_audit`, `meta_benchmark`, `self_audit`, `none` (or `any` = all except `none`).
+- Judge-KB facets: `mechanism`, `target` (`grading_target`), `focus` (`audit_focus`), `rigor`. Builder-KB facets: `paradigm`, `anti_sat`, `runtime`.
 
 ## Reading the output
 

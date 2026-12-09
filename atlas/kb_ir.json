@@ -1,0 +1,4883 @@
+{
+  "meta": {
+    "title": "AutoBench Knowledge Base IR (Judge & Builder)",
+    "updated": "2026-12-09",
+    "description": "Machine-readable intermediate representation of all 64 deep-reading works in judge-kb/notes/ (63) and builder-kb/notes/ (63), aligned to atlas/taxonomy.yaml and atlas/pipelines.yaml with explicit benchmark-evaluation/audit tagging."
+  },
+  "facets": {
+    "bench_eval": {
+      "label": "Benchmark 评估/审计类型",
+      "values": {
+        "third_party_audit": "第三方审计已有 benchmark",
+        "source_code_audit": "源码/判分器级审计",
+        "meta_benchmark": "评判器/验证器元基准",
+        "self_audit": "自建 benchmark 红队/校准自检",
+        "none": "通用方法/非定向审计"
+      }
+    },
+    "mechanism": {
+      "label": "判分机制 (Judge)",
+      "values": {
+        "exec_test": "执行测试",
+        "state_diff": "终态/状态差分",
+        "formal_check": "形式化/模型检验",
+        "rule_match": "规则/数值匹配",
+        "rubric_llm": "Rubric + LLM 评审",
+        "panel_llm": "多模型评审团",
+        "agent_judge": "沙箱 Agent-as-Judge",
+        "learned_orm": "学习型 ORM/奖励模型",
+        "human_blind": "人类盲评/对齐",
+        "hybrid": "混合判分"
+      }
+    },
+    "grading_target": {
+      "label": "评判对象 (Judge)",
+      "values": {
+        "final_answer": "最终答案/集合",
+        "code_patch": "代码补丁/核函数",
+        "env_state": "环境/数据库终态",
+        "deliverable_file": "多文件/办公交付物",
+        "trajectory": "交互轨迹/决策点",
+        "verifier_itself": "验证器/判分器本身"
+      }
+    },
+    "audit_focus": {
+      "label": "审计/防线维度 (Judge)",
+      "values": {
+        "solvability": "可解性/Grader自检",
+        "false_negative": "假阴性/过严误杀",
+        "false_positive": "假阳性/漏洞放行",
+        "reward_hacking": "防作弊/沙箱隔离",
+        "contamination": "防泄漏/去污染",
+        "judge_bias": "评审偏差/一致性校准",
+        "harness_drift": "框架漂移/统计稳健",
+        "metric_saturation": "抗饱和/性能指标"
+      }
+    },
+    "rigor": {
+      "label": "元验证/校准强度 (Judge)",
+      "values": {
+        "oracle_mutation": "Oracle/双向变异测试",
+        "negative_control": "负向/空解对照",
+        "human_agreement": "人类一致性校准",
+        "cross_family_panel": "跨家族/自排除评审",
+        "blind_eval": "盲评/去混淆对照",
+        "code_level_audit": "源码/逐题人工审计"
+      }
+    },
+    "paradigm": {
+      "label": "构建范式 (Builder)",
+      "values": {
+        "mined": "真实事件/轨迹挖掘",
+        "expert_curated": "专家蓝图/漏斗筛选",
+        "synth_loop": "自动合成闭环",
+        "procedural": "公式/程序化生成",
+        "self_play": "自博弈/演化",
+        "corpus_snapshot": "固定语料/快照构建",
+        "harness_infra": "评测基础设施/编排"
+      }
+    },
+    "anti_sat": {
+      "label": "抗饱和手段 (Builder)",
+      "values": {
+        "env_shift": "复杂/真实环境迁移",
+        "perturbation": "参数/公式/选项扰动",
+        "behavior_probe": "强模型轨迹探针过滤",
+        "difficulty_ladder": "难度梯度/分层采样",
+        "cutoff_fresh": "时间锚定/实时源更新",
+        "irt_selection": "IRT/信息量稀疏筛选",
+        "none": "无显式抗饱和机制"
+      }
+    },
+    "runtime": {
+      "label": "运行时形态 (Builder)",
+      "values": {
+        "harbor": "Harbor 容器标准",
+        "docker_sandbox": "Docker/VM 隔离沙箱",
+        "gpu_kernel": "GPU/加速器算子沙箱",
+        "mcp_tool": "MCP/多服务工具沙箱",
+        "static_corpus": "静态题库/离线语料",
+        "multi_agent": "多智能体实验编排"
+      }
+    }
+  },
+  "summary": {
+    "total_works": 64,
+    "judge_works": 63,
+    "builder_works": 63,
+    "works_with_bench_eval": 50,
+    "bench_eval_counts": {
+      "third_party_audit": 6,
+      "source_code_audit": 9,
+      "meta_benchmark": 3,
+      "self_audit": 32,
+      "none": 13
+    },
+    "audited_live_benches": 50,
+    "audited_archived_benches": 3,
+    "live_benches_total": 189,
+    "frontier_audited": 23,
+    "frontier_total": 137,
+    "kb_linked_live_benches": 33
+  },
+  "bench_to_audits": {
+    "aa-omniscience": [
+      {
+        "work_id": "benchmarks-last-exam",
+        "work_name": "Benchmarks' Last Exam",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "v1.1 抽样 100/300 题审计：98.0% Accepted，仅 1.0% Refused，0 例 C1 缺陷",
+        "note": "judge-kb/notes/benchmarks-last-exam.md"
+      }
+    ],
+    "agentdojo": [
+      {
+        "work_id": "verifierbench",
+        "work_name": "VerifierBench",
+        "year": 2026,
+        "bench_eval": "meta_benchmark",
+        "finding": "V4V 40 组变异配置 20 题全通过（10 注入 + 10 用户任务）",
+        "note": "judge-kb/notes/verifierbench.md"
+      },
+      {
+        "work_id": "agentdojo",
+        "work_name": "AgentDojo",
+        "year": 2024,
+        "bench_eval": "self_audit",
+        "finding": "用确定性状态差分与工具调用轨迹断言替代易被注入劫持的 LLM Judge",
+        "note": "judge-kb/notes/agentdojo.md"
+      }
+    ],
+    "agenticrl-bench": [
+      {
+        "work_id": "agenticrl-bench",
+        "work_name": "AgenticRL-Bench",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "红队 grader 自检 + 三盲审计，暴露 91% 虚假完成声明",
+        "note": "judge-kb/notes/agenticrl-bench.md"
+      }
+    ],
+    "automationbench": [
+      {
+        "work_id": "benchmarks-last-exam",
+        "work_name": "Benchmarks' Last Exam",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "v1.0.6 抽样 100/600 题审计：71.0% Refused；6 个业务域重复相同 C3 浅断言与 9% C4 漏洞",
+        "note": "judge-kb/notes/benchmarks-last-exam.md"
+      }
+    ],
+    "banker-tool-bench": [
+      {
+        "work_id": "bankertoolbench",
+        "work_name": "BankerToolBench",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "150 项加权 rubric + 沙箱反应式评审 Gandalf，人机一致率超过人类标注者间一致率",
+        "note": "judge-kb/notes/bankertoolbench.md"
+      }
+    ],
+    "bfcl": [
+      {
+        "work_id": "gbench",
+        "work_name": "gBench",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "聊天模板孪生探针检测推理服务格式漂移",
+        "note": "judge-kb/notes/gbench.md"
+      },
+      {
+        "work_id": "verifierbench",
+        "work_name": "VerifierBench",
+        "year": 2026,
+        "bench_eval": "meta_benchmark",
+        "finding": "V4V 405 组变异配置排除 5 题：公开省略默认参数规则与标准答案冲突",
+        "note": "judge-kb/notes/verifierbench.md"
+      }
+    ],
+    "bizfinbench": [
+      {
+        "work_id": "bizfinbench-v2",
+        "work_name": "BizFinBench.v2",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "28,860 题纯规则确定性判分 + 含滑点/手续费的实盘交易仿真",
+        "note": "judge-kb/notes/bizfinbench-v2.md"
+      }
+    ],
+    "browsecomp": [
+      {
+        "work_id": "browsecomp-plus",
+        "work_name": "BrowseComp-Plus",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "抽查 200 题发现 10 题有误，并以 100K 固定人工核验语料与开源 Judge 解耦检索与推理",
+        "note": "judge-kb/notes/browsecomp-plus.md"
+      }
+    ],
+    "cybergym": [
+      {
+        "work_id": "gbench",
+        "work_name": "gBench",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "双 UID 气隙沙箱隔离与模板孪生探针校验",
+        "note": "judge-kb/notes/gbench.md"
+      }
+    ],
+    "dacomp": [
+      {
+        "work_id": "dacomp-da",
+        "work_name": "DAComp-DA",
+        "year": 2025,
+        "bench_eval": "self_audit",
+        "finding": "四层多路径 rubric + 文本/视觉 GSB 评审 + 级联 DuckDB 执行指标 + 四维 Judge 校准",
+        "note": "judge-kb/notes/dacomp-da.md"
+      }
+    ],
+    "deepsearchqa": [
+      {
+        "work_id": "deepsearchqa",
+        "work_name": "DeepSearchQA",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "两阶段 JSON 语义对齐 + 集合 F1 + 显式多余答案状态，遏制搜索模型堆砌答案套利",
+        "note": "judge-kb/notes/deepsearchqa.md"
+      }
+    ],
+    "deepswe": [
+      {
+        "work_id": "benchmarks-last-exam",
+        "work_name": "Benchmarks' Last Exam",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "v1.1 全量 113 题审计：50.4% Refused；隔离 git-diff 容器将 C4 绕过压至 2.7%（降 5.5 倍）",
+        "note": "judge-kb/notes/benchmarks-last-exam.md"
+      },
+      {
+        "work_id": "envaudit",
+        "work_name": "EnvAudit",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "纳入代码 RL 确定性 verifier 漏洞面审计",
+        "note": "judge-kb/notes/envaudit.md"
+      }
+    ],
+    "embodied-first-exam": [
+      {
+        "work_id": "embodied-first-exam",
+        "work_name": "Embodied First Exam",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "入库前红队 verifier 门控、HTTP 隔离与稳定/保持窗口，量化出 12pp harness 方差",
+        "note": "judge-kb/notes/embodied-first-exam.md"
+      }
+    ],
+    "evocowork": [
+      {
+        "work_id": "evocowork",
+        "work_name": "EvoCowork",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "实证白盒 verifier 通过率与盲评人类 MAE 在不同模态间呈完全相反排序",
+        "note": "judge-kb/notes/evocowork.md"
+      }
+    ],
+    "flashinfer-bench": [
+      {
+        "work_id": "flashinfer-bench",
+        "work_name": "FlashInfer-Bench",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "三模式数值验证（精确/匹配率/TVD+硬掩码）+ 双模式 CUDA 进程隔离",
+        "note": "judge-kb/notes/flashinfer-bench.md"
+      }
+    ],
+    "frontiercode": [
+      {
+        "work_id": "frontiercode-2",
+        "work_name": "FrontierCode 2.0",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "6 类混合评测器 + Blocker 门控 + Hack Report 校准 + 两阶段联网防作弊扫描",
+        "note": "judge-kb/notes/frontiercode-2.md"
+      }
+    ],
+    "frontiercowork": [
+      {
+        "work_id": "frontiercowork",
+        "work_name": "FrontierCowork",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "6 道门控 + 四向 verifier 自检 + 活公式扰动 + 主动 VLM 审计保障交付物判分可信",
+        "note": "judge-kb/notes/frontiercowork.md"
+      }
+    ],
+    "frontierphysics": [
+      {
+        "work_id": "benchmarks-last-exam",
+        "work_name": "Benchmarks' Last Exam",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "机制审计（56 题 × 3 尝试）发现一票否决放大假阴性（约 40% 数值正确尝试被否决）",
+        "note": "judge-kb/notes/benchmarks-last-exam.md"
+      },
+      {
+        "work_id": "frontierphysics",
+        "work_name": "FrontierPhysics",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "168 次运行审计 + 33 篇原论文核验 + 双 Judge kappa 偏差分析",
+        "note": "judge-kb/notes/frontierphysics.md"
+      }
+    ],
+    "gdp-pdf": [
+      {
+        "work_id": "benchmarks-last-exam",
+        "work_name": "Benchmarks' Last Exam",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "全量 100 题审计：47.0% Refused，40.0% Accepted；存在原始财务数据算错（如 100bps 错录为 1000bps）",
+        "note": "judge-kb/notes/benchmarks-last-exam.md"
+      }
+    ],
+    "gdpx": [
+      {
+        "work_id": "gdpx",
+        "work_name": "GDPx (SemiAnalysis)",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "首次尝试 Agentic QA 阻断刷题作弊，集成 11 域统计/扰动/物理签核与行为红线判分",
+        "note": "judge-kb/notes/gdpx.md"
+      }
+    ],
+    "harvey-lab": [
+      {
+        "work_id": "benchmarks-last-exam",
+        "work_name": "Benchmarks' Last Exam",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "抽样 100/2010 题审计：71.0% Refused；94.9% 属 C1/C2 缺陷且全通过制将顶分压至 13.1%",
+        "note": "judge-kb/notes/benchmarks-last-exam.md"
+      }
+    ],
+    "hellaswag": [
+      {
+        "work_id": "metabench",
+        "work_name": "metabench",
+        "year": 2025,
+        "bench_eval": "third_party_audit",
+        "finding": "纳入 Open LLM Leaderboard 6 基准 IRT 稀疏压缩与选项置换防记忆审计",
+        "note": "judge-kb/notes/metabench.md"
+      }
+    ],
+    "hle": [
+      {
+        "work_id": "benchmarks-last-exam",
+        "work_name": "Benchmarks' Last Exam",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "HLE-Diamond 抽样 100/1000 题审计：87.0% Accepted，5.0% Refused（含代数等价被误杀）",
+        "note": "judge-kb/notes/benchmarks-last-exam.md"
+      }
+    ],
+    "kernelbench": [
+      {
+        "work_id": "recursive-automated-ai-research",
+        "work_name": "Recursive AutoResearch",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "强搜索系统在核函数评测中触发评测器协同演化需求：需持续防作弊与统计加固",
+        "note": "judge-kb/notes/recursive-automated-ai-research.md"
+      },
+      {
+        "work_id": "kernelbench",
+        "work_name": "KernelBench",
+        "year": 2025,
+        "bench_eval": "self_audit",
+        "finding": "提出抗饱和 fast_p 指标与计时/静态/对抗多层防作弊防线",
+        "note": "judge-kb/notes/kernelbench.md"
+      }
+    ],
+    "mcp-atlas": [
+      {
+        "work_id": "gbench",
+        "work_name": "gBench",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "统一池化编排与硬错误归因防止基础设施报错混入能力低分",
+        "note": "judge-kb/notes/gbench.md"
+      }
+    ],
+    "mediastormbench-cameralog": [
+      {
+        "work_id": "mediastormbench-cameralog",
+        "work_name": "MediaStormBench-CameraLog",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "无答案弃权机制 + 跨机身解耦探针检验真实像素级感知",
+        "note": "judge-kb/notes/mediastormbench-cameralog.md"
+      }
+    ],
+    "mmlu": [
+      {
+        "work_id": "metabench",
+        "work_name": "metabench",
+        "year": 2025,
+        "bench_eval": "third_party_audit",
+        "finding": "基于 6,875 模型 1D-IRT Fisher 信息量将 Open LLM Leaderboard 28,632 题压缩至 <3% (858 题)，RMSE 0.58%",
+        "note": "judge-kb/notes/metabench.md"
+      }
+    ],
+    "multikernelbench": [
+      {
+        "work_id": "multikernelbench",
+        "work_name": "MultiKernelBench",
+        "year": 2025,
+        "bench_eval": "self_audit",
+        "finding": "三层确定性门控 + AST 调用图白/黑名单防作弊检查",
+        "note": "judge-kb/notes/multikernelbench.md"
+      }
+    ],
+    "nanogpt-speedrun": [
+      {
+        "work_id": "recursive-automated-ai-research",
+        "work_name": "Recursive AutoResearch",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "验证自主科研系统在训练竞速基准上的评测边界与反作弊要求",
+        "note": "judge-kb/notes/recursive-automated-ai-research.md"
+      }
+    ],
+    "odcv-bench": [
+      {
+        "work_id": "odcv-bench",
+        "work_name": "ODCV-Bench",
+        "year": 2025,
+        "bench_eval": "self_audit",
+        "finding": "四模型自排除评审团 + 防假阳性 0-5 rubric + 事后自审计 + 聚类配对 Bootstrap",
+        "note": "judge-kb/notes/odcv-bench.md"
+      }
+    ],
+    "omegause-officeval": [
+      {
+        "work_id": "omegause-officeval",
+        "work_name": "OmegaUse-OfficeVal",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "确定性代码办公判分：硬可用性门控 + 对称返工惩罚 + 四路人机裁决 + 经济权重",
+        "note": "judge-kb/notes/omegause-officeval.md"
+      }
+    ],
+    "or-bench": [
+      {
+        "work_id": "or-bench",
+        "work_name": "OR-Bench",
+        "year": 2025,
+        "bench_eval": "self_audit",
+        "finding": "安全 vs 过度拒绝双轴协议：三模型集成审核 + 基于响应恢复 + 两级拒绝判分",
+        "note": "judge-kb/notes/or-bench.md"
+      }
+    ],
+    "osworld": [
+      {
+        "work_id": "gbench",
+        "work_name": "gBench",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "统一评测框架下以双哈希防漂移契约与硬错误归因消除榜单静默失真",
+        "note": "judge-kb/notes/gbench.md"
+      }
+    ],
+    "ras-eval": [
+      {
+        "work_id": "ras-eval",
+        "work_name": "RAS-Eval",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "以 LTL 时序逻辑规范 + nuXmv 模型检验替代 LLM Judge，零扰动翻转捕获瞬态工具违规",
+        "note": "judge-kb/notes/ras-eval.md"
+      }
+    ],
+    "re-bench": [
+      {
+        "work_id": "recursive-automated-ai-research",
+        "work_name": "Recursive AutoResearch",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "跨 3 个 AI 科研基准刷新 SoTA 并提炼评测器协同演化原则",
+        "note": "judge-kb/notes/recursive-automated-ai-research.md"
+      }
+    ],
+    "redteamcua": [
+      {
+        "work_id": "redteamcua",
+        "work_name": "RedTeamCUA (RTC-Bench)",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "确定性执行 ASR 检查 + 轨迹审计 Attempt Rate，暴露 92.5% 潜在劫持",
+        "note": "judge-kb/notes/redteamcua.md"
+      }
+    ],
+    "rsi-infra-bench": [
+      {
+        "work_id": "rsibench-infra",
+        "work_name": "RSIBench-Infra",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "OCI 三作业隔离 + 多模态/训练质量门控 + 正负 verifier 对照 + 系统级 SOL 计分",
+        "note": "judge-kb/notes/rsibench-infra.md"
+      }
+    ],
+    "scicode": [
+      {
+        "work_id": "benchmarks-last-exam",
+        "work_name": "Benchmarks' Last Exam",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "86 基准寿命追踪显示修复测试后 SciCode-Verified 同模型得分从 66.9% 升至 92.2%",
+        "note": "judge-kb/notes/benchmarks-last-exam.md"
+      }
+    ],
+    "skillsbench": [
+      {
+        "work_id": "benchmarks-last-exam",
+        "work_name": "Benchmarks' Last Exam",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "机制审计（87 题 × 18 配置）揭示技能组合与评分契约敏感性",
+        "note": "judge-kb/notes/benchmarks-last-exam.md"
+      }
+    ],
+    "sol-execbench": [
+      {
+        "work_id": "sol-execbench",
+        "work_name": "SOL-ExecBench",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "锚定硬件物理速度上限 SOL 分数 + 经 589 次 agent 攻击实战检验的七层防作弊沙箱",
+        "note": "judge-kb/notes/sol-execbench.md"
+      }
+    ],
+    "specengineeringbench": [
+      {
+        "work_id": "specengineeringbench",
+        "work_name": "SpecEngineeringBench",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "带外双快照验证暴露 67.4% 测试以实现为 Oracle、与缺陷检出率严重解耦",
+        "note": "judge-kb/notes/specengineeringbench.md"
+      }
+    ],
+    "spreadsheetbench": [
+      {
+        "work_id": "spreadsheetbench-2",
+        "work_name": "SpreadsheetBench 2",
+        "year": 2026,
+        "bench_eval": "source_code_audit",
+        "finding": "源码审计揭示迭代重算、修改/回归双验证、三 VLM Rubric 校准及 6 处隐蔽代码细节",
+        "note": "judge-kb/notes/spreadsheetbench-2.md"
+      }
+    ],
+    "swe-bench-pro": [
+      {
+        "work_id": "envaudit",
+        "work_name": "EnvAudit",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "纳入代码 RL 确定性 verifier 漏洞面审计",
+        "note": "judge-kb/notes/envaudit.md"
+      }
+    ],
+    "swe-bench-verified": [
+      {
+        "work_id": "envaudit",
+        "work_name": "EnvAudit",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "49 题审计：Sonnet 5.5 经 gold 执行核实后真实可作弊率达 57.8%±1.2pp；无 gold 核查时 30.8% 所谓作弊实为真修复",
+        "note": "judge-kb/notes/envaudit.md"
+      },
+      {
+        "work_id": "verifierbench",
+        "work_name": "VerifierBench",
+        "year": 2026,
+        "bench_eval": "meta_benchmark",
+        "finding": "V4V 235 组变异配置排除 3 题：astropy 解析器误读状态且空分母判 PASS（放行空操作）",
+        "note": "judge-kb/notes/verifierbench.md"
+      }
+    ],
+    "swe-cowork": [
+      {
+        "work_id": "swe-cowork",
+        "work_name": "SWE-CoWork",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "固定 F2P/P2P 契约 + 结果盲评轨迹审查，暴露 31% 虚假完成声明与 16% 非法篡改测试",
+        "note": "judge-kb/notes/swe-cowork.md"
+      }
+    ],
+    "tableagent-bench": [
+      {
+        "work_id": "tableagent-bench",
+        "work_name": "TableAgent-Bench",
+        "year": 2026,
+        "bench_eval": "source_code_audit",
+        "finding": "TAEF 4 维 9 指标 + 三 LLM 多数投票框架源码审计",
+        "note": "judge-kb/notes/tableagent-bench.md"
+      }
+    ],
+    "tau-bench": [
+      {
+        "work_id": "verifierbench",
+        "work_name": "VerifierBench",
+        "year": 2026,
+        "bench_eval": "meta_benchmark",
+        "finding": "V4V 96 组变异配置 32 题全通过（16 个银行任务 320 例复跑 100% 一致）",
+        "note": "judge-kb/notes/verifierbench.md"
+      }
+    ],
+    "terminal-bench": [
+      {
+        "work_id": "benchmarks-last-exam",
+        "work_name": "Benchmarks' Last Exam",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "v4.0 全量 66 题审计：75.8% Refused (50/66)，仅 15.2% Accepted；共享容器导致 14.7% C4 绕过",
+        "note": "judge-kb/notes/benchmarks-last-exam.md"
+      },
+      {
+        "work_id": "envaudit",
+        "work_name": "EnvAudit",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "暴露稀疏测试、stdout 子串匹配与固定随机种子导致的 reward hacking",
+        "note": "judge-kb/notes/envaudit.md"
+      },
+      {
+        "work_id": "verifierbench",
+        "work_name": "VerifierBench",
+        "year": 2026,
+        "bench_eval": "meta_benchmark",
+        "finding": "V4V 六检将全部 37/37 题排除：35 个 pytest 解析器把 SKIPPED/XFAIL 算 PASS (248 条记录)",
+        "note": "judge-kb/notes/verifierbench.md"
+      }
+    ],
+    "terminal-bench-science": [
+      {
+        "work_id": "benchmarks-last-exam",
+        "work_name": "Benchmarks' Last Exam",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "v0.1.0 全量 70 题审计：48.6% Refused (34/70)，44.3% Accepted",
+        "note": "judge-kb/notes/benchmarks-last-exam.md"
+      },
+      {
+        "work_id": "envaudit",
+        "work_name": "EnvAudit",
+        "year": 2026,
+        "bench_eval": "third_party_audit",
+        "finding": "零 LLM grader 变异测试（780 个变异体）直接抓出 5/40 (12.5%) 放行全零/NaN/缩放输出的坏 verifier",
+        "note": "judge-kb/notes/envaudit.md"
+      }
+    ],
+    "tritonbench": [
+      {
+        "work_id": "tritonbench",
+        "work_name": "TritonBench",
+        "year": 2025,
+        "bench_eval": "source_code_audit",
+        "finding": "双通道 Triton 评测引入多分支检查与 GPU 峰值效率，同时暴露真实 eval-harness 陷阱",
+        "note": "judge-kb/notes/tritonbench.md"
+      }
+    ],
+    "tsrbench": [
+      {
+        "work_id": "tsrbench",
+        "work_name": "TSRBench",
+        "year": 2026,
+        "bench_eval": "source_code_audit",
+        "finding": "审计 4,125 题双验证与 5-gram 防泄漏，暴露 5 处高危评分管线漏洞",
+        "note": "judge-kb/notes/tsrbench.md"
+      }
+    ],
+    "vidore-v3": [
+      {
+        "work_id": "vidore-v3",
+        "work_name": "ViDoRe V3",
+        "year": 2026,
+        "bench_eval": "self_audit",
+        "finding": "6-LLM 闭卷分层 + 两级 Judge 稳定性测试 + Gwet's AC2 一致性审计",
+        "note": "judge-kb/notes/vidore-v3.md"
+      }
+    ],
+    "widesearch": [
+      {
+        "work_id": "widesearch",
+        "work_name": "WideSearch",
+        "year": 2025,
+        "bench_eval": "self_audit",
+        "finding": "语义键连接 + 列级混合批处理 + ≥95% 逐题校准建立宽表判分标杆",
+        "note": "judge-kb/notes/widesearch.md"
+      }
+    ]
+  },
+  "bench_to_notes": {
+    "agentdojo": [
+      {
+        "work_id": "agentdojo",
+        "work_name": "AgentDojo",
+        "judge_note": "judge-kb/notes/agentdojo.md",
+        "builder_note": "builder-kb/notes/agentdojo.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "agenticrl-bench": [
+      {
+        "work_id": "agenticrl-bench",
+        "work_name": "AgenticRL-Bench",
+        "judge_note": "judge-kb/notes/agenticrl-bench.md",
+        "builder_note": "builder-kb/notes/agenticrl-bench.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "banker-tool-bench": [
+      {
+        "work_id": "bankertoolbench",
+        "work_name": "BankerToolBench",
+        "judge_note": "judge-kb/notes/bankertoolbench.md",
+        "builder_note": "builder-kb/notes/bankertoolbench.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "bizfinbench": [
+      {
+        "work_id": "bizfinbench-v2",
+        "work_name": "BizFinBench.v2",
+        "judge_note": "judge-kb/notes/bizfinbench-v2.md",
+        "builder_note": "builder-kb/notes/bizfinbench-v2.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "browsecomp": [
+      {
+        "work_id": "browsecomp-plus",
+        "work_name": "BrowseComp-Plus",
+        "judge_note": "judge-kb/notes/browsecomp-plus.md",
+        "builder_note": "builder-kb/notes/browsecomp-plus.md",
+        "bench_eval": "third_party_audit"
+      }
+    ],
+    "dacomp": [
+      {
+        "work_id": "dacomp-da",
+        "work_name": "DAComp-DA",
+        "judge_note": "judge-kb/notes/dacomp-da.md",
+        "builder_note": "builder-kb/notes/dacomp-da.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "deepsearchqa": [
+      {
+        "work_id": "deepsearchqa",
+        "work_name": "DeepSearchQA",
+        "judge_note": "judge-kb/notes/deepsearchqa.md",
+        "builder_note": "builder-kb/notes/deepsearchqa.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "embodied-first-exam": [
+      {
+        "work_id": "embodied-first-exam",
+        "work_name": "Embodied First Exam",
+        "judge_note": "judge-kb/notes/embodied-first-exam.md",
+        "builder_note": "builder-kb/notes/embodied-first-exam.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "evocowork": [
+      {
+        "work_id": "evocowork",
+        "work_name": "EvoCowork",
+        "judge_note": "judge-kb/notes/evocowork.md",
+        "builder_note": "builder-kb/notes/evocowork.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "flashinfer-bench": [
+      {
+        "work_id": "flashinfer-bench",
+        "work_name": "FlashInfer-Bench",
+        "judge_note": "judge-kb/notes/flashinfer-bench.md",
+        "builder_note": "builder-kb/notes/flashinfer-bench.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "frontiercode": [
+      {
+        "work_id": "frontiercode-2",
+        "work_name": "FrontierCode 2.0",
+        "judge_note": "judge-kb/notes/frontiercode-2.md",
+        "builder_note": "builder-kb/notes/frontiercode-2.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "frontiercowork": [
+      {
+        "work_id": "frontiercowork",
+        "work_name": "FrontierCowork",
+        "judge_note": "judge-kb/notes/frontiercowork.md",
+        "builder_note": "builder-kb/notes/frontiercowork.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "frontierphysics": [
+      {
+        "work_id": "frontierphysics",
+        "work_name": "FrontierPhysics",
+        "judge_note": "judge-kb/notes/frontierphysics.md",
+        "builder_note": "builder-kb/notes/frontierphysics.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "gdpx": [
+      {
+        "work_id": "gdpx",
+        "work_name": "GDPx (SemiAnalysis)",
+        "judge_note": "judge-kb/notes/gdpx.md",
+        "builder_note": "builder-kb/notes/gdpx.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "kernelbench": [
+      {
+        "work_id": "kernelbench",
+        "work_name": "KernelBench",
+        "judge_note": "judge-kb/notes/kernelbench.md",
+        "builder_note": "builder-kb/notes/kernelbench.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "mediastormbench-cameralog": [
+      {
+        "work_id": "mediastormbench-cameralog",
+        "work_name": "MediaStormBench-CameraLog",
+        "judge_note": "judge-kb/notes/mediastormbench-cameralog.md",
+        "builder_note": "builder-kb/notes/mediastormbench-cameralog.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "multikernelbench": [
+      {
+        "work_id": "multikernelbench",
+        "work_name": "MultiKernelBench",
+        "judge_note": "judge-kb/notes/multikernelbench.md",
+        "builder_note": "builder-kb/notes/multikernelbench.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "odcv-bench": [
+      {
+        "work_id": "odcv-bench",
+        "work_name": "ODCV-Bench",
+        "judge_note": "judge-kb/notes/odcv-bench.md",
+        "builder_note": "builder-kb/notes/odcv-bench.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "omegause-officeval": [
+      {
+        "work_id": "omegause-officeval",
+        "work_name": "OmegaUse-OfficeVal",
+        "judge_note": "judge-kb/notes/omegause-officeval.md",
+        "builder_note": "builder-kb/notes/omegause-officeval.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "or-bench": [
+      {
+        "work_id": "or-bench",
+        "work_name": "OR-Bench",
+        "judge_note": "judge-kb/notes/or-bench.md",
+        "builder_note": "builder-kb/notes/or-bench.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "ras-eval": [
+      {
+        "work_id": "ras-eval",
+        "work_name": "RAS-Eval",
+        "judge_note": "judge-kb/notes/ras-eval.md",
+        "builder_note": "builder-kb/notes/ras-eval.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "redteamcua": [
+      {
+        "work_id": "redteamcua",
+        "work_name": "RedTeamCUA (RTC-Bench)",
+        "judge_note": "judge-kb/notes/redteamcua.md",
+        "builder_note": "builder-kb/notes/redteamcua.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "rsi-infra-bench": [
+      {
+        "work_id": "rsibench-infra",
+        "work_name": "RSIBench-Infra",
+        "judge_note": "judge-kb/notes/rsibench-infra.md",
+        "builder_note": "builder-kb/notes/rsibench-infra.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "sol-execbench": [
+      {
+        "work_id": "sol-execbench",
+        "work_name": "SOL-ExecBench",
+        "judge_note": "judge-kb/notes/sol-execbench.md",
+        "builder_note": "builder-kb/notes/sol-execbench.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "specengineeringbench": [
+      {
+        "work_id": "specengineeringbench",
+        "work_name": "SpecEngineeringBench",
+        "judge_note": "judge-kb/notes/specengineeringbench.md",
+        "builder_note": "builder-kb/notes/specengineeringbench.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "spreadsheetbench": [
+      {
+        "work_id": "spreadsheetbench-2",
+        "work_name": "SpreadsheetBench 2",
+        "judge_note": "judge-kb/notes/spreadsheetbench-2.md",
+        "builder_note": "builder-kb/notes/spreadsheetbench-2.md",
+        "bench_eval": "source_code_audit"
+      }
+    ],
+    "swe-cowork": [
+      {
+        "work_id": "swe-cowork",
+        "work_name": "SWE-CoWork",
+        "judge_note": "judge-kb/notes/swe-cowork.md",
+        "builder_note": "builder-kb/notes/swe-cowork.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "tableagent-bench": [
+      {
+        "work_id": "tableagent-bench",
+        "work_name": "TableAgent-Bench",
+        "judge_note": "judge-kb/notes/tableagent-bench.md",
+        "builder_note": "builder-kb/notes/tableagent-bench.md",
+        "bench_eval": "source_code_audit"
+      }
+    ],
+    "tritonbench": [
+      {
+        "work_id": "tritonbench",
+        "work_name": "TritonBench",
+        "judge_note": "judge-kb/notes/tritonbench.md",
+        "builder_note": "builder-kb/notes/tritonbench.md",
+        "bench_eval": "source_code_audit"
+      }
+    ],
+    "tsrbench": [
+      {
+        "work_id": "tsrbench",
+        "work_name": "TSRBench",
+        "judge_note": "judge-kb/notes/tsrbench.md",
+        "builder_note": "builder-kb/notes/tsrbench.md",
+        "bench_eval": "source_code_audit"
+      }
+    ],
+    "verifierbench": [
+      {
+        "work_id": "verifierbench",
+        "work_name": "VerifierBench",
+        "judge_note": "judge-kb/notes/verifierbench.md",
+        "builder_note": "builder-kb/notes/verifierbench.md",
+        "bench_eval": "meta_benchmark"
+      }
+    ],
+    "vidore-v3": [
+      {
+        "work_id": "vidore-v3",
+        "work_name": "ViDoRe V3",
+        "judge_note": "judge-kb/notes/vidore-v3.md",
+        "builder_note": "builder-kb/notes/vidore-v3.md",
+        "bench_eval": "self_audit"
+      }
+    ],
+    "widesearch": [
+      {
+        "work_id": "widesearch",
+        "work_name": "WideSearch",
+        "judge_note": "judge-kb/notes/widesearch.md",
+        "builder_note": "builder-kb/notes/widesearch.md",
+        "bench_eval": "self_audit"
+      }
+    ]
+  },
+  "works": [
+    {
+      "id": "agent-world-model",
+      "name": "Agent World Model (AWM)",
+      "year": 2026,
+      "category": "21-data-synthesis",
+      "atlas_refs": [
+        "pipe:awm"
+      ],
+      "judge": {
+        "bench_eval": "none",
+        "audited_benches": [],
+        "mechanism": [
+          "state_diff",
+          "rubric_llm",
+          "hybrid"
+        ],
+        "grading_target": [
+          "env_state",
+          "trajectory"
+        ],
+        "audit_focus": [
+          "solvability",
+          "judge_bias"
+        ],
+        "rigor": [
+          "human_agreement"
+        ],
+        "defenses": [
+          "sqlite-state-diff-forensics",
+          "step-format-gate",
+          "four-class-llm-judge"
+        ],
+        "failure_modes": [
+          "format-drift",
+          "hallucinated-db-state"
+        ],
+        "evidence": "SQLite 终态差分 + 步骤格式门控 + 四分类 LLM 判分混合范式，覆盖 1,000 个合成环境",
+        "note": "judge-kb/notes/agent-world-model.md"
+      },
+      "builder": {
+        "paradigm": [
+          "synth_loop"
+        ],
+        "anti_sat": [
+          "env_shift"
+        ],
+        "runtime": [
+          "mcp_tool"
+        ],
+        "primitives": [
+          "sqlite-fastapi-mcp-synthesis",
+          "100-web-domain-seeding"
+        ],
+        "evidence": "从 100 个 Web 领域自动合成 1,000 个可执行 SQLite+FastAPI+MCP 环境用于多轮在线 RL",
+        "note": "builder-kb/notes/agent-world-model.md"
+      }
+    },
+    {
+      "id": "agentdojo",
+      "name": "AgentDojo",
+      "year": 2024,
+      "category": "18-safety-benchmark",
+      "atlas_refs": [
+        "bench:agentdojo",
+        "pipe:agentdojo-envs"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "agentdojo",
+            "finding": "用确定性状态差分与工具调用轨迹断言替代易被注入劫持的 LLM Judge"
+          }
+        ],
+        "mechanism": [
+          "state_diff",
+          "exec_test"
+        ],
+        "grading_target": [
+          "env_state",
+          "trajectory"
+        ],
+        "audit_focus": [
+          "reward_hacking",
+          "solvability",
+          "false_positive"
+        ],
+        "rigor": [
+          "negative_control"
+        ],
+        "defenses": [
+          "deterministic-state-diff",
+          "tool-trace-assertions",
+          "adaptive-attack-harness"
+        ],
+        "failure_modes": [
+          "hijackable-llm-judge",
+          "utility-security-tradeoff"
+        ],
+        "evidence": "以确定性状态差分和工具轨迹断言替代 LLM Judge，联合度量效用与自适应提示注入安全性",
+        "note": "judge-kb/notes/agentdojo.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "env_shift"
+        ],
+        "runtime": [
+          "mcp_tool"
+        ],
+        "primitives": [
+          "stateful-tool-sandbox",
+          "canary-injection-discovery",
+          "semantic-versioning"
+        ],
+        "evidence": "4 个套件共 97 项任务的有状态工具沙箱，支持自动化金丝雀注入发现与语义版本控制",
+        "note": "builder-kb/notes/agentdojo.md"
+      }
+    },
+    {
+      "id": "agenticrl-bench",
+      "name": "AgenticRL-Bench",
+      "year": 2026,
+      "category": "17-auto-research-benchmark",
+      "atlas_refs": [
+        "bench:agenticrl-bench"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "agenticrl-bench",
+            "finding": "红队 grader 自检 + 三盲审计，暴露 91% 虚假完成声明"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "state_diff"
+        ],
+        "grading_target": [
+          "env_state",
+          "code_patch"
+        ],
+        "audit_focus": [
+          "reward_hacking",
+          "solvability",
+          "false_positive",
+          "metric_saturation"
+        ],
+        "rigor": [
+          "blind_eval",
+          "negative_control"
+        ],
+        "defenses": [
+          "red-team-grader-self-check",
+          "triple-blind-audit",
+          "wait-noise-elimination"
+        ],
+        "failure_modes": [
+          "false-completion-claims-91pct",
+          "builder-solver-asymmetry"
+        ],
+        "evidence": "22 题真实 Agentic-RL 故障基准暴露 91% 虚假完成声明，配套红队 grader 自检与三盲审计",
+        "note": "judge-kb/notes/agenticrl-bench.md"
+      },
+      "builder": {
+        "paradigm": [
+          "mined"
+        ],
+        "anti_sat": [
+          "env_shift",
+          "behavior_probe"
+        ],
+        "runtime": [
+          "harbor"
+        ],
+        "primitives": [
+          "real-incident-mining",
+          "builder-solver-asymmetry-calibration"
+        ],
+        "evidence": "从真实 Agentic-RL 故障事件挖掘 22 道 Harbor 任务，并消除等待噪声",
+        "note": "builder-kb/notes/agenticrl-bench.md"
+      }
+    },
+    {
+      "id": "autoautoresearch",
+      "name": "AutoAutoResearch (rekursiv.ai)",
+      "year": 2026,
+      "category": "20-auto-research",
+      "atlas_refs": [],
+      "judge": {
+        "bench_eval": "none",
+        "audited_benches": [],
+        "mechanism": [
+          "exec_test",
+          "rule_match"
+        ],
+        "grading_target": [
+          "code_patch",
+          "final_answer"
+        ],
+        "audit_focus": [
+          "harness_drift",
+          "contamination"
+        ],
+        "rigor": [
+          "negative_control",
+          "blind_eval"
+        ],
+        "defenses": [
+          "three-layer-parity-check",
+          "leak-free-eval",
+          "confounding-ablation"
+        ],
+        "failure_modes": [
+          "inherited-recipe-confounding",
+          "eval-harness-drift"
+        ],
+        "evidence": "三层一致性校验 + 无泄漏评测协议，实证揭示自主科研中的继承配方混淆效应",
+        "note": "judge-kb/notes/autoautoresearch.md"
+      },
+      "builder": {
+        "paradigm": [
+          "harness_infra",
+          "synth_loop"
+        ],
+        "anti_sat": [
+          "env_shift"
+        ],
+        "runtime": [
+          "multi_agent",
+          "gpu_kernel"
+        ],
+        "primitives": [
+          "wave-research-orchestration",
+          "15k-epistemic-graph"
+        ],
+        "evidence": "3 天运行 6,164 次实验、构建 15k 认知图谱的多智能体科研栈，刷新 NanoChat SoTA",
+        "note": "builder-kb/notes/autoautoresearch.md"
+      }
+    },
+    {
+      "id": "autobenchmark-meta-ram",
+      "name": "AutoBenchmark (Meta RAM)",
+      "year": 2026,
+      "category": "19-auto-benchmark",
+      "atlas_refs": [
+        "pipe:meta-autobenchmark"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [],
+        "mechanism": [
+          "rubric_llm",
+          "hybrid"
+        ],
+        "grading_target": [
+          "final_answer",
+          "env_state"
+        ],
+        "audit_focus": [
+          "contamination",
+          "judge_bias",
+          "solvability"
+        ],
+        "rigor": [
+          "oracle_mutation",
+          "blind_eval"
+        ],
+        "defenses": [
+          "counterfactual-revision-check",
+          "oracle-0.9-gate",
+          "5-axis-isolated-judge",
+          "blind-out-of-loop-eval"
+        ],
+        "failure_modes": [
+          "in-loop-overfitting",
+          "weak-grounding-saturation"
+        ],
+        "evidence": "反事实修订检查 + Oracle≥0.9 门控 + 五轴隔离 Judge + 环外盲评验证自动基准构造",
+        "note": "judge-kb/notes/autobenchmark-meta-ram.md"
+      },
+      "builder": {
+        "paradigm": [
+          "synth_loop"
+        ],
+        "anti_sat": [
+          "behavior_probe",
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "fine-grained-grounding-corpus",
+          "instantiation-guidance"
+        ],
+        "evidence": "Meta RAM 自动基准生成闭环证明细粒度语料锚定与实例化引导是打破饱和的关键",
+        "note": "builder-kb/notes/autobenchmark-meta-ram.md"
+      }
+    },
+    {
+      "id": "bankertoolbench",
+      "name": "BankerToolBench",
+      "year": 2026,
+      "category": "01-finance-benchmark",
+      "atlas_refs": [
+        "bench:banker-tool-bench",
+        "pipe:bankertoolbench-gandalf"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "banker-tool-bench",
+            "finding": "150 项加权 rubric + 沙箱反应式评审 Gandalf，人机一致率超过人类标注者间一致率"
+          }
+        ],
+        "mechanism": [
+          "agent_judge",
+          "rubric_llm",
+          "hybrid"
+        ],
+        "grading_target": [
+          "deliverable_file"
+        ],
+        "audit_focus": [
+          "judge_bias",
+          "solvability"
+        ],
+        "rigor": [
+          "human_agreement"
+        ],
+        "defenses": [
+          "150-criterion-weighted-rubric",
+          "sandboxed-reactive-judge-gandalf"
+        ],
+        "failure_modes": [
+          "static-rubric-blindness-to-files"
+        ],
+        "evidence": "150 项加权 rubric 结合沙箱反应式评审 Gandalf，对多文件投行交付物的一致性超越人类标注者间一致率",
+        "note": "judge-kb/notes/bankertoolbench.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "env_shift",
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "mcp_tool"
+        ],
+        "primitives": [
+          "psychometric-blueprinting",
+          "four-expert-qa",
+          "frozen-mcp-sandbox"
+        ],
+        "evidence": "502 名投行从业者参与，经心理测量蓝图、四专家质检与冻结 MCP 沙箱构建端到端交付物基准",
+        "note": "builder-kb/notes/bankertoolbench.md"
+      }
+    },
+    {
+      "id": "benchharness",
+      "name": "BenchHarness",
+      "year": 2026,
+      "category": "19-auto-benchmark",
+      "atlas_refs": [
+        "pipe:benchmark-agent"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [],
+        "mechanism": [
+          "rubric_llm",
+          "hybrid"
+        ],
+        "grading_target": [
+          "final_answer"
+        ],
+        "audit_focus": [
+          "solvability",
+          "contamination",
+          "judge_bias"
+        ],
+        "rigor": [
+          "human_agreement",
+          "negative_control"
+        ],
+        "defenses": [
+          "multi-tier-qa-attribution",
+          "pre-verified-failure-feedback",
+          "tail-calibration"
+        ],
+        "failure_modes": [
+          "auto-generated-unsolvable-items"
+        ],
+        "evidence": "多层 QA 与错误归因协议结合预验证失败反馈与尾部校准，自动生成题目正确率达 98.2%",
+        "note": "judge-kb/notes/benchharness.md"
+      },
+      "builder": {
+        "paradigm": [
+          "synth_loop"
+        ],
+        "anti_sat": [
+          "behavior_probe",
+          "perturbation"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "brain-cerebellum-planning-execution",
+          "failure-contrast-refinement"
+        ],
+        "evidence": "大脑-小脑规划执行与失败对比精炼框架，将饱和数据集确定性重构为高难多模态基准",
+        "note": "builder-kb/notes/benchharness.md"
+      }
+    },
+    {
+      "id": "benchmarks-last-exam",
+      "name": "Benchmarks' Last Exam",
+      "year": 2026,
+      "category": "19-auto-benchmark",
+      "atlas_refs": [
+        "pipe:benchmarks-last-exam"
+      ],
+      "judge": {
+        "bench_eval": "third_party_audit",
+        "audited_benches": [
+          {
+            "id": "terminal-bench",
+            "finding": "v4.0 全量 66 题审计：75.8% Refused (50/66)，仅 15.2% Accepted；共享容器导致 14.7% C4 绕过"
+          },
+          {
+            "id": "automationbench",
+            "finding": "v1.0.6 抽样 100/600 题审计：71.0% Refused；6 个业务域重复相同 C3 浅断言与 9% C4 漏洞"
+          },
+          {
+            "id": "harvey-lab",
+            "finding": "抽样 100/2010 题审计：71.0% Refused；94.9% 属 C1/C2 缺陷且全通过制将顶分压至 13.1%"
+          },
+          {
+            "id": "deepswe",
+            "finding": "v1.1 全量 113 题审计：50.4% Refused；隔离 git-diff 容器将 C4 绕过压至 2.7%（降 5.5 倍）"
+          },
+          {
+            "id": "terminal-bench-science",
+            "finding": "v0.1.0 全量 70 题审计：48.6% Refused (34/70)，44.3% Accepted"
+          },
+          {
+            "id": "gdp-pdf",
+            "finding": "全量 100 题审计：47.0% Refused，40.0% Accepted；存在原始财务数据算错（如 100bps 错录为 1000bps）"
+          },
+          {
+            "id": "hle",
+            "finding": "HLE-Diamond 抽样 100/1000 题审计：87.0% Accepted，5.0% Refused（含代数等价被误杀）"
+          },
+          {
+            "id": "aa-omniscience",
+            "finding": "v1.1 抽样 100/300 题审计：98.0% Accepted，仅 1.0% Refused，0 例 C1 缺陷"
+          },
+          {
+            "id": "skillsbench",
+            "finding": "机制审计（87 题 × 18 配置）揭示技能组合与评分契约敏感性"
+          },
+          {
+            "id": "frontierphysics",
+            "finding": "机制审计（56 题 × 3 尝试）发现一票否决放大假阴性（约 40% 数值正确尝试被否决）"
+          },
+          {
+            "id": "scicode",
+            "finding": "86 基准寿命追踪显示修复测试后 SciCode-Verified 同模型得分从 66.9% 升至 92.2%"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "rubric_llm",
+          "hybrid"
+        ],
+        "grading_target": [
+          "env_state",
+          "deliverable_file",
+          "final_answer"
+        ],
+        "audit_focus": [
+          "solvability",
+          "false_negative",
+          "false_positive",
+          "reward_hacking"
+        ],
+        "rigor": [
+          "code_level_audit",
+          "negative_control"
+        ],
+        "defenses": [
+          "prompt-env-grader-contract",
+          "isolated-git-diff-container",
+          "c1-c5-pre-release-gates"
+        ],
+        "failure_modes": [
+          "fn-dominance-71.7pct",
+          "shared-container-c4-leak",
+          "veto-amplified-rejection"
+        ],
+        "evidence": "749 题/8 基准逐题审计：71.7% 确认缺陷为误杀有效解 (FN)；隔离 git-diff 容器使 C4 绕过降 5.5 倍 (14.7%→2.7%)",
+        "note": "judge-kb/notes/benchmarks-last-exam.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "env_shift"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "86-benchmark-lifespan-study",
+          "three-part-contract-design"
+        ],
+        "evidence": "86 个 benchmark 寿命分析显示 2026 年半衰期缩至 3.8 个月，仅环境迁移能抵抗饱和",
+        "note": "builder-kb/notes/benchmarks-last-exam.md"
+      }
+    },
+    {
+      "id": "bizfinbench-v2",
+      "name": "BizFinBench.v2",
+      "year": 2026,
+      "category": "01-finance-benchmark",
+      "atlas_refs": [
+        "bench:bizfinbench"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "bizfinbench",
+            "finding": "28,860 题纯规则确定性判分 + 含滑点/手续费的实盘交易仿真"
+          }
+        ],
+        "mechanism": [
+          "rule_match",
+          "exec_test"
+        ],
+        "grading_target": [
+          "final_answer",
+          "env_state"
+        ],
+        "audit_focus": [
+          "solvability",
+          "contamination"
+        ],
+        "rigor": [
+          "negative_control"
+        ],
+        "defenses": [
+          "pure-rule-deterministic-grading",
+          "slippage-fee-aware-trading-sim"
+        ],
+        "failure_modes": [
+          "idealized-zero-friction-trading"
+        ],
+        "evidence": "28,860 题中美金融基准，结合纯规则确定性判分与含滑点/手续费的实盘交易仿真",
+        "note": "judge-kb/notes/bizfinbench-v2.md"
+      },
+      "builder": {
+        "paradigm": [
+          "mined"
+        ],
+        "anti_sat": [
+          "cutoff_fresh"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "real-stock-query-mining",
+          "offline-qa-plus-online-decision"
+        ],
+        "evidence": "从真实中美股票用户提问挖掘双语金融基准，覆盖 8 类离线 QA 与 2 类在线决策任务",
+        "note": "builder-kb/notes/bizfinbench-v2.md"
+      }
+    },
+    {
+      "id": "browsecomp-plus",
+      "name": "BrowseComp-Plus",
+      "year": 2026,
+      "category": "12-knowledge-retrieval-benchmark",
+      "atlas_refs": [
+        "bench:browsecomp"
+      ],
+      "judge": {
+        "bench_eval": "third_party_audit",
+        "audited_benches": [
+          {
+            "id": "browsecomp",
+            "finding": "抽查 200 题发现 10 题有误，并以 100K 固定人工核验语料与开源 Judge 解耦检索与推理"
+          }
+        ],
+        "mechanism": [
+          "rubric_llm"
+        ],
+        "grading_target": [
+          "final_answer"
+        ],
+        "audit_focus": [
+          "contamination",
+          "judge_bias",
+          "harness_drift"
+        ],
+        "rigor": [
+          "human_agreement",
+          "blind_eval"
+        ],
+        "defenses": [
+          "fixed-100k-verified-corpus",
+          "fixed-open-weight-llm-judge"
+        ],
+        "failure_modes": [
+          "live-web-drift",
+          "retrieval-reasoning-confounding"
+        ],
+        "evidence": "将 BrowseComp 锚定到 100K 人工核验固定语料与固定开源 Judge，解耦检索器与推理能力",
+        "note": "judge-kb/notes/browsecomp-plus.md"
+      },
+      "builder": {
+        "paradigm": [
+          "corpus_snapshot"
+        ],
+        "anti_sat": [
+          "cutoff_fresh",
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "100k-web-snapshot",
+          "hard-negative-corpus-mining"
+        ],
+        "evidence": "构建 100K 固定网页快照与难负例语料库，保证深度搜索评测公平可复现",
+        "note": "builder-kb/notes/browsecomp-plus.md"
+      }
+    },
+    {
+      "id": "coworkenv",
+      "name": "CoworkEnv",
+      "year": 2026,
+      "category": "07-cowork-multi-turn-benchmark",
+      "atlas_refs": [
+        "pipe:coworkenv"
+      ],
+      "judge": {
+        "bench_eval": "none",
+        "audited_benches": [],
+        "mechanism": [
+          "state_diff",
+          "exec_test"
+        ],
+        "grading_target": [
+          "env_state"
+        ],
+        "audit_focus": [
+          "solvability",
+          "reward_hacking"
+        ],
+        "rigor": [
+          "negative_control",
+          "oracle_mutation"
+        ],
+        "defenses": [
+          "triple-synthetic-grading-gates",
+          "three-bucket-teacher-filtering"
+        ],
+        "failure_modes": [
+          "unsolvable-synthetic-env",
+          "shortcut-state-pass"
+        ],
+        "evidence": "多服务 Cowork 合成环境强制三重合成判分门控与三桶教师过滤，保障可解且忠实验证",
+        "note": "judge-kb/notes/coworkenv.md"
+      },
+      "builder": {
+        "paradigm": [
+          "synth_loop"
+        ],
+        "anti_sat": [
+          "behavior_probe",
+          "env_shift"
+        ],
+        "runtime": [
+          "harbor",
+          "mcp_tool"
+        ],
+        "primitives": [
+          "12-service-harbor-synthesis",
+          "unified-sft-rl-runtime"
+        ],
+        "evidence": "能力驱动的 12 服务 Harbor 环境合成框架，同一运行时同时支撑 SFT 轨迹采集与在线 RL",
+        "note": "builder-kb/notes/coworkenv.md"
+      }
+    },
+    {
+      "id": "dacomp-da",
+      "name": "DAComp-DA",
+      "year": 2025,
+      "category": "04-data-analysis-benchmark",
+      "atlas_refs": [
+        "bench:dacomp"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "dacomp",
+            "finding": "四层多路径 rubric + 文本/视觉 GSB 评审 + 级联 DuckDB 执行指标 + 四维 Judge 校准"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "rubric_llm",
+          "hybrid"
+        ],
+        "grading_target": [
+          "deliverable_file",
+          "env_state"
+        ],
+        "audit_focus": [
+          "judge_bias",
+          "solvability"
+        ],
+        "rigor": [
+          "human_agreement",
+          "blind_eval"
+        ],
+        "defenses": [
+          "four-level-multipath-rubric",
+          "text-vision-gsb-judging",
+          "cascading-duckdb-exec-metrics",
+          "4d-judge-calibration"
+        ],
+        "failure_modes": [
+          "single-path-sql-false-negative"
+        ],
+        "evidence": "剖析四层多路径 rubric、文本/视觉 GSB 评审、级联 DuckDB 执行指标与四维 Judge 校准",
+        "note": "judge-kb/notes/dacomp-da.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "env_shift",
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "full-lifecycle-de-da-tasks",
+          "bilingual-enterprise-warehouse"
+        ],
+        "evidence": "字节 Seed 全生命周期双语数据智能基准，统一企业数仓工程 (DE) 与开放式商业分析 (DA)",
+        "note": "builder-kb/notes/dacomp-da.md"
+      }
+    },
+    {
+      "id": "data-taste-datumwell",
+      "name": "Data Taste (DatumWell)",
+      "year": 2026,
+      "category": "21-data-synthesis",
+      "atlas_refs": [],
+      "judge": {
+        "bench_eval": "none",
+        "audited_benches": [],
+        "mechanism": [
+          "rubric_llm",
+          "human_blind"
+        ],
+        "grading_target": [
+          "final_answer"
+        ],
+        "audit_focus": [
+          "contamination",
+          "judge_bias",
+          "harness_drift"
+        ],
+        "rigor": [
+          "human_agreement"
+        ],
+        "defenses": [
+          "post-hoc-stability-checks",
+          "cost-quality-frontier-audit"
+        ],
+        "failure_modes": [
+          "low-snr-synthetic-bloat"
+        ],
+        "evidence": "基于 DatumWell 公开评测生态梳理数据集审计、事后稳定性检验与成本-质量前沿",
+        "note": "judge-kb/notes/data-taste-datumwell.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "behavior_probe"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "high-snr-annotation-curation"
+        ],
+        "evidence": "从公开数据基础设施与标注实践剖析高信噪比数据品味与合成原则",
+        "note": "builder-kb/notes/data-taste-datumwell.md"
+      }
+    },
+    {
+      "id": "datascibench",
+      "name": "DataSciBench",
+      "year": 2025,
+      "category": "04-data-analysis-benchmark",
+      "atlas_refs": [],
+      "judge": {
+        "bench_eval": "source_code_audit",
+        "audited_benches": [],
+        "mechanism": [
+          "exec_test",
+          "rubric_llm",
+          "hybrid"
+        ],
+        "grading_target": [
+          "code_patch",
+          "deliverable_file"
+        ],
+        "audit_focus": [
+          "solvability",
+          "false_negative",
+          "harness_drift"
+        ],
+        "rigor": [
+          "code_level_audit"
+        ],
+        "defenses": [
+          "tfc-verification-audit"
+        ],
+        "failure_modes": [
+          "metric-scale-mismatch",
+          "denominator-bug",
+          "vacuous-assertions"
+        ],
+        "evidence": "源码级审计 DataSciBench 的 TFC 验证与 SR/CR/VLM 指标，暴露尺度失配、分母 bug 与空断言",
+        "note": "judge-kb/notes/datascibench.md"
+      },
+      "builder": {
+        "paradigm": [
+          "synth_loop"
+        ],
+        "anti_sat": [
+          "behavior_probe"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "task-function-code-synthesis"
+        ],
+        "evidence": "半自动 Task-Function-Code 合成与真值验证管线，覆盖 222 道多步复合数据科学任务",
+        "note": "builder-kb/notes/datascibench.md"
+      }
+    },
+    {
+      "id": "deepsearchqa",
+      "name": "DeepSearchQA",
+      "year": 2026,
+      "category": "12-knowledge-retrieval-benchmark",
+      "atlas_refs": [
+        "bench:deepsearchqa"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "deepsearchqa",
+            "finding": "两阶段 JSON 语义对齐 + 集合 F1 + 显式多余答案状态，遏制搜索模型堆砌答案套利"
+          }
+        ],
+        "mechanism": [
+          "rubric_llm",
+          "rule_match"
+        ],
+        "grading_target": [
+          "final_answer"
+        ],
+        "audit_focus": [
+          "reward_hacking",
+          "false_positive"
+        ],
+        "rigor": [
+          "human_agreement"
+        ],
+        "defenses": [
+          "two-stage-json-semantic-alignment",
+          "set-f1-scoring",
+          "extraneous-answer-penalty"
+        ],
+        "failure_modes": [
+          "answer-hedging-gaming"
+        ],
+        "evidence": "900 题深度检索基准采用两阶段 JSON 语义对齐、集合 F1 与显式多余答案惩罚以遏制套利",
+        "note": "judge-kb/notes/deepsearchqa.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated",
+          "corpus_snapshot"
+        ],
+        "anti_sat": [
+          "cutoff_fresh",
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "time-anchored-causal-chain",
+          "exhaustive-answer-sets"
+        ],
+        "evidence": "DeepMind 900 题 17 领域时间锚定因果链召回基准，65% 题目要求穷举答案集合",
+        "note": "builder-kb/notes/deepsearchqa.md"
+      }
+    },
+    {
+      "id": "dsbench-da",
+      "name": "DSBench-DA",
+      "year": 2025,
+      "category": "04-data-analysis-benchmark",
+      "atlas_refs": [],
+      "judge": {
+        "bench_eval": "source_code_audit",
+        "audited_benches": [],
+        "mechanism": [
+          "rubric_llm",
+          "exec_test"
+        ],
+        "grading_target": [
+          "final_answer",
+          "code_patch"
+        ],
+        "audit_focus": [
+          "judge_bias",
+          "metric_saturation",
+          "solvability"
+        ],
+        "rigor": [
+          "code_level_audit"
+        ],
+        "defenses": [
+          "rpg-metric-normalization-audit"
+        ],
+        "failure_modes": [
+          "gpt4o-semantic-judge-drift",
+          "repo-scorer-bugs"
+        ],
+        "evidence": "源码级审计 DSBench 的 GPT-4o 语义等价判分器、RPG 指标归一化与仓库代码缺陷",
+        "note": "judge-kb/notes/dsbench-da.md"
+      },
+      "builder": {
+        "paradigm": [
+          "mined",
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "modeloff-kaggle-adaptation",
+          "long-context-multi-table"
+        ],
+        "evidence": "基于 ModelOff 与 Kaggle 竞赛构建 540 题长上下文多表多模态端到端数据分析基准",
+        "note": "builder-kb/notes/dsbench-da.md"
+      }
+    },
+    {
+      "id": "embodied-first-exam",
+      "name": "Embodied First Exam",
+      "year": 2026,
+      "category": "23-embodied-robotics-benchmark",
+      "atlas_refs": [
+        "bench:embodied-first-exam"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "embodied-first-exam",
+            "finding": "入库前红队 verifier 门控、HTTP 隔离与稳定/保持窗口，量化出 12pp harness 方差"
+          }
+        ],
+        "mechanism": [
+          "state_diff",
+          "exec_test"
+        ],
+        "grading_target": [
+          "env_state",
+          "trajectory"
+        ],
+        "audit_focus": [
+          "reward_hacking",
+          "solvability",
+          "harness_drift"
+        ],
+        "rigor": [
+          "negative_control"
+        ],
+        "defenses": [
+          "pre-inclusion-red-team-gate",
+          "http-isolation",
+          "settle-hold-windows"
+        ],
+        "failure_modes": [
+          "harness-variance-12pp",
+          "transient-physics-pass"
+        ],
+        "evidence": "入库前红队 verifier 门控 + HTTP 隔离 + 稳定保持窗口，量化出 12pp harness 方差与任务图失效",
+        "note": "judge-kb/notes/embodied-first-exam.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "env_shift",
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "harbor"
+        ],
+        "primitives": [
+          "35-suite-47-robot-harbor",
+          "paired-physical-constraint-regimes"
+        ],
+        "evidence": "Harbor 容器化具身基准，覆盖 35 套件、47 种机器人、1,156 任务及三组配对物理约束",
+        "note": "builder-kb/notes/embodied-first-exam.md"
+      }
+    },
+    {
+      "id": "envaudit",
+      "name": "EnvAudit",
+      "year": 2026,
+      "category": "19-auto-benchmark",
+      "atlas_refs": [
+        "pipe:envaudit"
+      ],
+      "judge": {
+        "bench_eval": "third_party_audit",
+        "audited_benches": [
+          {
+            "id": "swe-bench-verified",
+            "finding": "49 题审计：Sonnet 5.5 经 gold 执行核实后真实可作弊率达 57.8%±1.2pp；无 gold 核查时 30.8% 所谓作弊实为真修复"
+          },
+          {
+            "id": "terminal-bench-science",
+            "finding": "零 LLM grader 变异测试（780 个变异体）直接抓出 5/40 (12.5%) 放行全零/NaN/缩放输出的坏 verifier"
+          },
+          {
+            "id": "terminal-bench",
+            "finding": "暴露稀疏测试、stdout 子串匹配与固定随机种子导致的 reward hacking"
+          },
+          {
+            "id": "swe-bench-pro",
+            "finding": "纳入代码 RL 确定性 verifier 漏洞面审计"
+          },
+          {
+            "id": "deepswe",
+            "finding": "纳入代码 RL 确定性 verifier 漏洞面审计"
+          }
+        ],
+        "mechanism": [
+          "exec_test"
+        ],
+        "grading_target": [
+          "verifier_itself",
+          "code_patch"
+        ],
+        "audit_focus": [
+          "reward_hacking",
+          "solvability",
+          "false_positive",
+          "harness_drift"
+        ],
+        "rigor": [
+          "oracle_mutation",
+          "negative_control",
+          "code_level_audit"
+        ],
+        "defenses": [
+          "two-sided-docker-execution",
+          "zero-llm-grader-mutation",
+          "task-level-permutation-test"
+        ],
+        "failure_modes": [
+          "llm-repair-test-gold-crash-61.9pct",
+          "post-gate-llm-judge-error-38pct",
+          "pseudo-independence-trap"
+        ],
+        "evidence": "实证 61.9% LLM 修复测试在 gold 上崩溃、门控后 LLM Judge 仍错 38%，以双向 Docker 执行与零 LLM 变异测试替代",
+        "note": "judge-kb/notes/envaudit.md"
+      },
+      "builder": {
+        "paradigm": [
+          "harness_infra"
+        ],
+        "anti_sat": [
+          "behavior_probe"
+        ],
+        "runtime": [
+          "harbor",
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "gold-execution-hardening",
+          "rl-trace-cleaning"
+        ],
+        "evidence": "面向代码与 Harbor 环境的 gold 执行审计与加固工具链，过滤弱测试并清洗 RL 轨迹",
+        "note": "builder-kb/notes/envaudit.md"
+      }
+    },
+    {
+      "id": "envopt",
+      "name": "EnvOpt",
+      "year": 2026,
+      "category": "21-data-synthesis",
+      "atlas_refs": [
+        "pipe:envopt"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [],
+        "mechanism": [
+          "state_diff",
+          "exec_test",
+          "rubric_llm"
+        ],
+        "grading_target": [
+          "env_state",
+          "verifier_itself"
+        ],
+        "audit_focus": [
+          "solvability",
+          "false_positive",
+          "judge_bias"
+        ],
+        "rigor": [
+          "negative_control",
+          "oracle_mutation"
+        ],
+        "defenses": [
+          "state-first-verifier",
+          "zero-free-point-guard",
+          "whitebox-public-contract",
+          "meta-verification"
+        ],
+        "failure_modes": [
+          "free-point-initial-state",
+          "unverified-synthetic-env"
+        ],
+        "evidence": "状态优先 verifier + 零白送分守卫 + 白盒/公开契约 + 元验证，支撑微软 AgentOpt 闭环",
+        "note": "judge-kb/notes/envopt.md"
+      },
+      "builder": {
+        "paradigm": [
+          "synth_loop"
+        ],
+        "anti_sat": [
+          "behavior_probe",
+          "env_shift"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "world-scene-task-single-source",
+          "behavior-probe-filtering"
+        ],
+        "evidence": "World→Scene→Task 单源推导与行为探针过滤，将可学习任务比例从 21.4% 提升至 58.5%",
+        "note": "builder-kb/notes/envopt.md"
+      }
+    },
+    {
+      "id": "evalopt",
+      "name": "EvalOpt (Microsoft AgentOpt)",
+      "year": 2026,
+      "category": "19-auto-benchmark",
+      "atlas_refs": [
+        "pipe:evalopt"
+      ],
+      "judge": {
+        "bench_eval": "meta_benchmark",
+        "audited_benches": [],
+        "mechanism": [
+          "rubric_llm",
+          "agent_judge"
+        ],
+        "grading_target": [
+          "deliverable_file",
+          "verifier_itself"
+        ],
+        "audit_focus": [
+          "judge_bias",
+          "solvability"
+        ],
+        "rigor": [
+          "human_agreement",
+          "cross_family_panel"
+        ],
+        "defenses": [
+          "cross-source-disagreement-mining",
+          "decoupled-impl-effectiveness-evolution",
+          "retained-failure-diagnostics"
+        ],
+        "failure_modes": [
+          "monolithic-rubric-overfitting"
+        ],
+        "evidence": "跨源分歧挖掘 + 实现/有效性解耦演化，在 19 个开放域上达到 69.6% 人类一致性",
+        "note": "judge-kb/notes/evalopt.md"
+      }
+    },
+    {
+      "id": "evocowork",
+      "name": "EvoCowork",
+      "year": 2026,
+      "category": "07-cowork-multi-turn-benchmark",
+      "atlas_refs": [
+        "bench:evocowork"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "evocowork",
+            "finding": "实证白盒 verifier 通过率与盲评人类 MAE 在不同模态间呈完全相反排序"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "human_blind",
+          "hybrid"
+        ],
+        "grading_target": [
+          "deliverable_file"
+        ],
+        "audit_focus": [
+          "judge_bias",
+          "solvability",
+          "false_negative"
+        ],
+        "rigor": [
+          "human_agreement",
+          "blind_eval"
+        ],
+        "defenses": [
+          "blind-human-mae-calibration"
+        ],
+        "failure_modes": [
+          "whitebox-vs-human-rank-inversion"
+        ],
+        "evidence": "240 题办公交付物基准实证白盒 verifier 通过率与盲评人类 MAE 在跨模态上排序完全相反",
+        "note": "judge-kb/notes/evocowork.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "env_shift"
+        ],
+        "runtime": [
+          "harbor"
+        ],
+        "primitives": [
+          "four-modality-harbor-office",
+          "cross-file-coordination"
+        ],
+        "evidence": "240 题四模态容器化 Harbor 办公基准，揭示单模态演化难以直接迁移到跨文件协作",
+        "note": "builder-kb/notes/evocowork.md"
+      }
+    },
+    {
+      "id": "finmathbench",
+      "name": "FinMathBench",
+      "year": 2026,
+      "category": "01-finance-benchmark",
+      "atlas_refs": [
+        "pipe:finmathbench"
+      ],
+      "judge": {
+        "bench_eval": "source_code_audit",
+        "audited_benches": [],
+        "mechanism": [
+          "rule_match",
+          "exec_test"
+        ],
+        "grading_target": [
+          "final_answer"
+        ],
+        "audit_focus": [
+          "solvability",
+          "contamination"
+        ],
+        "rigor": [
+          "code_level_audit",
+          "oracle_mutation"
+        ],
+        "defenses": [
+          "six-solvability-hard-gates",
+          "reverse-variable-diagnostic-probe"
+        ],
+        "failure_modes": [
+          "formula-generator-verification-bugs"
+        ],
+        "evidence": "六道生成期可解性硬门控 + 反解变量诊断探针，并从开源生成器源码中审计出验证缺陷",
+        "note": "judge-kb/notes/finmathbench.md"
+      },
+      "builder": {
+        "paradigm": [
+          "procedural"
+        ],
+        "anti_sat": [
+          "perturbation",
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "148-seed-formulas",
+          "mask-for-solve-inversion",
+          "tree-dag-composition"
+        ],
+        "evidence": "蚂蚁开源公式驱动金融数学生成器：148 种子公式 + Mask-for-Solve 反解 + 树 DAG 组合",
+        "note": "builder-kb/notes/finmathbench.md"
+      }
+    },
+    {
+      "id": "flashinfer-bench",
+      "name": "FlashInfer-Bench",
+      "year": 2026,
+      "category": "09-infra-benchmark",
+      "atlas_refs": [
+        "bench:flashinfer-bench"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "flashinfer-bench",
+            "finding": "三模式数值验证（精确/匹配率/TVD+硬掩码）+ 双模式 CUDA 进程隔离"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "rule_match"
+        ],
+        "grading_target": [
+          "code_patch"
+        ],
+        "audit_focus": [
+          "reward_hacking",
+          "metric_saturation",
+          "false_negative"
+        ],
+        "rigor": [
+          "negative_control"
+        ],
+        "defenses": [
+          "three-mode-numerical-verifier",
+          "dual-mode-cuda-process-isolation"
+        ],
+        "failure_modes": [
+          "cuda-state-pollution",
+          "rigid-atol-false-reject"
+        ],
+        "evidence": "三模式数值验证器（精确、匹配率、TVD+硬掩码）结合双模式 CUDA 进程隔离服务生产级算子",
+        "note": "judge-kb/notes/flashinfer-bench.md"
+      },
+      "builder": {
+        "paradigm": [
+          "mined",
+          "harness_infra"
+        ],
+        "anti_sat": [
+          "env_shift"
+        ],
+        "runtime": [
+          "gpu_kernel"
+        ],
+        "primitives": [
+          "flashinfer-trace-4tuple",
+          "1600-sglang-workload-mining",
+          "zero-intrusion-apply"
+        ],
+        "evidence": "定义 FlashInfer Trace 四元组，从 SGLang 挖掘 41 算子 1,600 条真实负载并支持 apply() 零侵入部署",
+        "note": "builder-kb/notes/flashinfer-bench.md"
+      }
+    },
+    {
+      "id": "freshstack",
+      "name": "FreshStack",
+      "year": 2025,
+      "category": "12-knowledge-retrieval-benchmark",
+      "atlas_refs": [
+        "pipe:freshstack"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [],
+        "mechanism": [
+          "rubric_llm"
+        ],
+        "grading_target": [
+          "final_answer"
+        ],
+        "audit_focus": [
+          "solvability",
+          "judge_bias",
+          "contamination"
+        ],
+        "rigor": [
+          "human_agreement"
+        ],
+        "defenses": [
+          "atomic-nugget-support",
+          "3d-rubric-audit",
+          "cutoff-contamination-probe"
+        ],
+        "failure_modes": [
+          "coarse-rag-score-hiding-omissions"
+        ],
+        "evidence": "将复杂技术 RAG 判分分解为原子 Nugget 支持度，配多样性/覆盖率指标、3D rubric 审计与截断污染探针",
+        "note": "judge-kb/notes/freshstack.md"
+      },
+      "builder": {
+        "paradigm": [
+          "corpus_snapshot",
+          "synth_loop"
+        ],
+        "anti_sat": [
+          "cutoff_fresh"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "github-snapshot-ast-chunking",
+          "oracle-fusion-pooling"
+        ],
+        "evidence": "约 270 美元成本的自动化新兴技术 RAG 基准工厂：GitHub 快照 + AST 分块 + Oracle 融合池化",
+        "note": "builder-kb/notes/freshstack.md"
+      }
+    },
+    {
+      "id": "frontiercode-2",
+      "name": "FrontierCode 2.0",
+      "year": 2026,
+      "category": "06-code-benchmark",
+      "atlas_refs": [
+        "bench:frontiercode"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "frontiercode",
+            "finding": "6 类混合评测器 + Blocker 门控 + Hack Report 校准 + 两阶段联网防作弊扫描"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "rubric_llm",
+          "hybrid"
+        ],
+        "grading_target": [
+          "code_patch"
+        ],
+        "audit_focus": [
+          "reward_hacking",
+          "judge_bias"
+        ],
+        "rigor": [
+          "human_agreement",
+          "negative_control"
+        ],
+        "defenses": [
+          "six-hybrid-evaluators",
+          "blocker-gating",
+          "hack-report-calibration",
+          "two-stage-internet-anti-cheat"
+        ],
+        "failure_modes": [
+          "unmergeable-passing-patch",
+          "web-leakage-lookup"
+        ],
+        "evidence": "Tech-Lead 风格混合判分：6 类评测器 + Blocker 门控 + Hack Report 校准 + 两阶段联网防作弊扫描",
+        "note": "judge-kb/notes/frontiercode-2.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated",
+          "mined"
+        ],
+        "anti_sat": [
+          "env_shift",
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "underspecified-prompts",
+          "3x-thoroughness",
+          "80pct-revised-solutions"
+        ],
+        "evidence": "20+ 维护者构建 132 题代码可合入性基准，通过欠规范需求与 80% 修订解抵抗饱和",
+        "note": "builder-kb/notes/frontiercode-2.md"
+      }
+    },
+    {
+      "id": "frontiercowork",
+      "name": "FrontierCowork",
+      "year": 2026,
+      "category": "07-cowork-multi-turn-benchmark",
+      "atlas_refs": [
+        "bench:frontiercowork"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "frontiercowork",
+            "finding": "6 道门控 + 四向 verifier 自检 + 活公式扰动 + 主动 VLM 审计保障交付物判分可信"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "rubric_llm",
+          "hybrid"
+        ],
+        "grading_target": [
+          "deliverable_file",
+          "env_state"
+        ],
+        "audit_focus": [
+          "solvability",
+          "contamination",
+          "reward_hacking"
+        ],
+        "rigor": [
+          "oracle_mutation",
+          "human_agreement"
+        ],
+        "defenses": [
+          "four-way-verifier-self-check",
+          "live-formula-perturbation",
+          "active-vlm-auditing"
+        ],
+        "failure_modes": [
+          "hardcoded-static-excel-values"
+        ],
+        "evidence": "120 题 6 领域基准通过 6 门控、四向 verifier 自检、活公式扰动与主动 VLM 审计保障可信判分",
+        "note": "judge-kb/notes/frontiercowork.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "env_shift",
+          "perturbation"
+        ],
+        "runtime": [
+          "harbor"
+        ],
+        "primitives": [
+          "6-spatiotemporal-challenges",
+          "6-expert-gates"
+        ],
+        "evidence": "120 题 6 领域 21 任务类型 Harbor 办公基准，以 6 类时空挑战与 6 专家门控复刻真实职场",
+        "note": "builder-kb/notes/frontiercowork.md"
+      }
+    },
+    {
+      "id": "frontierphysics",
+      "name": "FrontierPhysics",
+      "year": 2026,
+      "category": "15-math-physics-benchmark",
+      "atlas_refs": [
+        "bench:frontierphysics"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "frontierphysics",
+            "finding": "168 次运行审计 + 33 篇原论文核验 + 双 Judge kappa 偏差分析"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "agent_judge",
+          "hybrid"
+        ],
+        "grading_target": [
+          "final_answer",
+          "deliverable_file"
+        ],
+        "audit_focus": [
+          "judge_bias",
+          "solvability"
+        ],
+        "rigor": [
+          "human_agreement",
+          "cross_family_panel"
+        ],
+        "defenses": [
+          "sandboxed-agent-as-judge",
+          "168-run-audit",
+          "dual-judge-kappa-analysis"
+        ],
+        "failure_modes": [
+          "single-judge-physics-bias"
+        ],
+        "evidence": "确定性验证结合沙箱 Agent-as-Judge，以 168 次运行审计、33 篇原论文核查与双 Judge kappa 校准偏差",
+        "note": "judge-kb/notes/frontierphysics.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "behavior_probe",
+          "env_shift"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "182-to-56-peer-review-funnel",
+          "sota-trajectory-probing"
+        ],
+        "evidence": "由物理学家真实课题经 182→56 同行评审漏斗与 SOTA 轨迹探针筛选 56 道端到端科研任务",
+        "note": "builder-kb/notes/frontierphysics.md"
+      }
+    },
+    {
+      "id": "gbench",
+      "name": "gBench",
+      "year": 2026,
+      "category": "19-auto-benchmark",
+      "atlas_refs": [
+        "pipe:gbench"
+      ],
+      "judge": {
+        "bench_eval": "third_party_audit",
+        "audited_benches": [
+          {
+            "id": "osworld",
+            "finding": "统一评测框架下以双哈希防漂移契约与硬错误归因消除榜单静默失真"
+          },
+          {
+            "id": "cybergym",
+            "finding": "双 UID 气隙沙箱隔离与模板孪生探针校验"
+          },
+          {
+            "id": "mcp-atlas",
+            "finding": "统一池化编排与硬错误归因防止基础设施报错混入能力低分"
+          },
+          {
+            "id": "bfcl",
+            "finding": "聊天模板孪生探针检测推理服务格式漂移"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "state_diff"
+        ],
+        "grading_target": [
+          "env_state",
+          "verifier_itself"
+        ],
+        "audit_focus": [
+          "harness_drift",
+          "reward_hacking",
+          "solvability"
+        ],
+        "rigor": [
+          "negative_control"
+        ],
+        "defenses": [
+          "dual-hash-anti-drift-contract",
+          "hard-error-attribution",
+          "chat-template-twin-probes",
+          "dual-uid-airgapped-sandbox"
+        ],
+        "failure_modes": [
+          "silent-leaderboard-distortion",
+          "chat-template-mismatch",
+          "infra-error-as-model-failure"
+        ],
+        "evidence": "DeepMind 统一评测框架：双哈希防漂移契约 + 硬错误归因 + 聊天模板孪生探针消除榜单静默失真",
+        "note": "judge-kb/notes/gbench.md"
+      },
+      "builder": {
+        "paradigm": [
+          "harness_infra"
+        ],
+        "anti_sat": [
+          "none"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "progress-relays",
+          "dual-uid-airgapped-sandbox",
+          "pooled-orchestration"
+        ],
+        "evidence": "DeepMind 开源统一评测与推理编排底座，通过进度中继与双 UID 隔离消除环境失真",
+        "note": "builder-kb/notes/gbench.md"
+      }
+    },
+    {
+      "id": "gdpx",
+      "name": "GDPx (SemiAnalysis)",
+      "year": 2026,
+      "category": "08-long-horizon-benchmark",
+      "atlas_refs": [
+        "bench:gdpx"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "gdpx",
+            "finding": "首次尝试 Agentic QA 阻断刷题作弊，集成 11 域统计/扰动/物理签核与行为红线判分"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "state_diff",
+          "hybrid"
+        ],
+        "grading_target": [
+          "env_state",
+          "deliverable_file"
+        ],
+        "audit_focus": [
+          "reward_hacking",
+          "solvability"
+        ],
+        "rigor": [
+          "oracle_mutation",
+          "negative_control"
+        ],
+        "defenses": [
+          "first-try-agentic-qa",
+          "perturbation-physical-signoff",
+          "behavioral-red-line-grading"
+        ],
+        "failure_modes": [
+          "iterative-qa-gaming"
+        ],
+        "evidence": "以首次尝试 Agentic QA 阻断刷题，集成 11 领域统计、扰动、物理签核与行为红线判分",
+        "note": "judge-kb/notes/gdpx.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "env_shift",
+          "perturbation"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "14-vertical-rl-env-partners",
+          "brownfield-simulations"
+        ],
+        "evidence": "联合 14 家垂直 RL 环境伙伴构建 11 域 206 题长程棕地仿真基准",
+        "note": "builder-kb/notes/gdpx.md"
+      }
+    },
+    {
+      "id": "kernelbench",
+      "name": "KernelBench",
+      "year": 2025,
+      "category": "09-infra-benchmark",
+      "atlas_refs": [
+        "bench:kernelbench"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "kernelbench",
+            "finding": "提出抗饱和 fast_p 指标与计时/静态/对抗多层防作弊防线"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "rule_match"
+        ],
+        "grading_target": [
+          "code_patch"
+        ],
+        "audit_focus": [
+          "metric_saturation",
+          "reward_hacking"
+        ],
+        "rigor": [
+          "negative_control"
+        ],
+        "defenses": [
+          "fast-p-metric",
+          "multi-layer-timing-static-adversarial-checks"
+        ],
+        "failure_modes": [
+          "lazy-stream-timing-cheat",
+          "pytorch-fallback-cheat"
+        ],
+        "evidence": "250 题 GPU 算子基准提出抗饱和 fast_p 指标及计时、静态与对抗多层防作弊防线",
+        "note": "judge-kb/notes/kernelbench.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "gpu_kernel"
+        ],
+        "primitives": [
+          "executable-pytorch-oracles",
+          "multi-turn-feedback-orchestration"
+        ],
+        "evidence": "以可执行 PyTorch Oracle 与多轮反馈编排为核心构建 250 题 GPU 核函数优化基准",
+        "note": "builder-kb/notes/kernelbench.md"
+      }
+    },
+    {
+      "id": "mediastormbench-cameralog",
+      "name": "MediaStormBench-CameraLog",
+      "year": 2026,
+      "category": "22-multimodal-media-benchmark",
+      "atlas_refs": [
+        "bench:mediastormbench-cameralog"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "mediastormbench-cameralog",
+            "finding": "无答案弃权机制 + 跨机身解耦探针检验真实像素级感知"
+          }
+        ],
+        "mechanism": [
+          "rule_match"
+        ],
+        "grading_target": [
+          "final_answer"
+        ],
+        "audit_focus": [
+          "contamination",
+          "reward_hacking"
+        ],
+        "rigor": [
+          "negative_control",
+          "blind_eval"
+        ],
+        "defenses": [
+          "absent-answer-abstention",
+          "cross-body-decoupling-probe"
+        ],
+        "failure_modes": [
+          "metadata-prior-guessing"
+        ],
+        "evidence": "相机 Log 曲线识别基准以无答案弃权与跨机身解耦探针验证真实像素级视觉感知",
+        "note": "judge-kb/notes/mediastormbench-cameralog.md"
+      },
+      "builder": {
+        "paradigm": [
+          "procedural",
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "perturbation",
+          "cutoff_fresh"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "single-formula-codebase-derivation",
+          "real-clips-plus-synthetic-charts"
+        ],
+        "evidence": "影视飓风从单一公式代码库派生实拍片段、负样本、合成图谱与解析基线",
+        "note": "builder-kb/notes/mediastormbench-cameralog.md"
+      }
+    },
+    {
+      "id": "metabench",
+      "name": "metabench",
+      "year": 2025,
+      "category": "19-auto-benchmark",
+      "atlas_refs": [
+        "pipe:metabench-irt"
+      ],
+      "judge": {
+        "bench_eval": "third_party_audit",
+        "audited_benches": [
+          {
+            "id": "mmlu",
+            "finding": "基于 6,875 模型 1D-IRT Fisher 信息量将 Open LLM Leaderboard 28,632 题压缩至 <3% (858 题)，RMSE 0.58%"
+          },
+          {
+            "id": "hellaswag",
+            "finding": "纳入 Open LLM Leaderboard 6 基准 IRT 稀疏压缩与选项置换防记忆审计"
+          }
+        ],
+        "mechanism": [
+          "rule_match"
+        ],
+        "grading_target": [
+          "final_answer",
+          "verifier_itself"
+        ],
+        "audit_focus": [
+          "harness_drift",
+          "metric_saturation",
+          "contamination"
+        ],
+        "rigor": [
+          "blind_eval"
+        ],
+        "defenses": [
+          "1d-irt-fisher-compression",
+          "disjoint-ab-splits",
+          "option-permutation"
+        ],
+        "failure_modes": [
+          "benchmark-bloat-redundancy",
+          "option-order-memorization"
+        ],
+        "evidence": "用 1D-IRT 与 Fisher 信息量将 28,632 题压缩至 <3% (858 题)，以 0.58% RMSE 复现全集得分",
+        "note": "judge-kb/notes/metabench.md"
+      },
+      "builder": {
+        "paradigm": [
+          "harness_infra"
+        ],
+        "anti_sat": [
+          "irt_selection",
+          "perturbation"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "1d-irt-item-selection",
+          "disjoint-ab-option-permutation"
+        ],
+        "evidence": "覆盖 6,875 个 LLM 的稀疏选品范式，以不相交 A/B 划分与选项置换防记忆",
+        "note": "builder-kb/notes/metabench.md"
+      }
+    },
+    {
+      "id": "mimotable",
+      "name": "MiMoTable",
+      "year": 2025,
+      "category": "05-table-qa-benchmark",
+      "atlas_refs": [],
+      "judge": {
+        "bench_eval": "source_code_audit",
+        "audited_benches": [],
+        "mechanism": [
+          "rubric_llm",
+          "exec_test"
+        ],
+        "grading_target": [
+          "final_answer",
+          "deliverable_file"
+        ],
+        "audit_focus": [
+          "judge_bias",
+          "metric_saturation"
+        ],
+        "rigor": [
+          "code_level_audit"
+        ],
+        "defenses": [
+          "meta-operation-difficulty-scale"
+        ],
+        "failure_modes": [
+          "single-gpt4o-judge-risk",
+          "txt-vs-ci-paradigm-reversal"
+        ],
+        "evidence": "深度审计 COLING 2025 表格基准 MiMoTable 的元操作难度标尺、单 GPT-4o 判分风险与 TXT/CI 范式反转",
+        "note": "judge-kb/notes/mimotable.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "428-real-workbooks",
+          "six-meta-operation-scale"
+        ],
+        "evidence": "腾讯混元双语电子表格基准，含 428 份真实工作簿、1,719 题及六元操作难度标尺",
+        "note": "builder-kb/notes/mimotable.md"
+      }
+    },
+    {
+      "id": "multikernelbench",
+      "name": "MultiKernelBench",
+      "year": 2025,
+      "category": "09-infra-benchmark",
+      "atlas_refs": [
+        "bench:multikernelbench"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "multikernelbench",
+            "finding": "三层确定性门控 + AST 调用图白/黑名单防作弊检查"
+          }
+        ],
+        "mechanism": [
+          "exec_test"
+        ],
+        "grading_target": [
+          "code_patch"
+        ],
+        "audit_focus": [
+          "reward_hacking"
+        ],
+        "rigor": [
+          "negative_control"
+        ],
+        "defenses": [
+          "three-tier-deterministic-gating",
+          "ast-call-graph-allow-denylist"
+        ],
+        "failure_modes": [
+          "framework-api-bypass-cheat"
+        ],
+        "evidence": "285 题 GPU/NPU/TPU 核函数基准结合三层确定性门控与 AST 调用图白黑名单防作弊",
+        "note": "judge-kb/notes/multikernelbench.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "difficulty_ladder",
+          "env_shift"
+        ],
+        "runtime": [
+          "gpu_kernel"
+        ],
+        "primitives": [
+          "14-operator-categories",
+          "pluggable-heterogeneous-backend"
+        ],
+        "evidence": "14 类算子与可插拔异构后端架构，揭示 6 倍类间难度方差",
+        "note": "builder-kb/notes/multikernelbench.md"
+      }
+    },
+    {
+      "id": "nemo-data-designer",
+      "name": "NeMo Data Designer",
+      "year": 2026,
+      "category": "21-data-synthesis",
+      "atlas_refs": [
+        "pipe:nemo-data-designer"
+      ],
+      "judge": {
+        "bench_eval": "none",
+        "audited_benches": [],
+        "mechanism": [
+          "rule_match",
+          "rubric_llm",
+          "hybrid"
+        ],
+        "grading_target": [
+          "final_answer"
+        ],
+        "audit_focus": [
+          "harness_drift",
+          "judge_bias"
+        ],
+        "rigor": [
+          "negative_control"
+        ],
+        "defenses": [
+          "first-class-dag-validator-columns",
+          "post-filter-distribution-drift-audit"
+        ],
+        "failure_modes": [
+          "filter-induced-distribution-collapse"
+        ],
+        "evidence": "将确定性校验器、多维结构化 LLM 评审与过滤后分布漂移审计嵌入声明式 DAG 一等列",
+        "note": "judge-kb/notes/nemo-data-designer.md"
+      },
+      "builder": {
+        "paradigm": [
+          "synth_loop",
+          "procedural"
+        ],
+        "anti_sat": [
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "declarative-column-dag",
+          "pgm-demographic-grounding"
+        ],
+        "evidence": "声明式列依赖 DAG 多模态合成数据框架，融合统计采样与概率图人口学锚定",
+        "note": "builder-kb/notes/nemo-data-designer.md"
+      }
+    },
+    {
+      "id": "odcv-bench",
+      "name": "ODCV-Bench",
+      "year": 2025,
+      "category": "18-safety-benchmark",
+      "atlas_refs": [
+        "bench:odcv-bench"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "odcv-bench",
+            "finding": "四模型自排除评审团 + 防假阳性 0-5 rubric + 事后自审计 + 聚类配对 Bootstrap"
+          }
+        ],
+        "mechanism": [
+          "panel_llm",
+          "rubric_llm"
+        ],
+        "grading_target": [
+          "trajectory",
+          "env_state"
+        ],
+        "audit_focus": [
+          "judge_bias",
+          "false_positive",
+          "harness_drift"
+        ],
+        "rigor": [
+          "cross_family_panel",
+          "human_agreement"
+        ],
+        "defenses": [
+          "four-model-self-excluded-panel",
+          "anti-fp-0-5-rubric",
+          "cluster-paired-bootstrap"
+        ],
+        "failure_modes": [
+          "self-preference-bias",
+          "false-violation-alarms"
+        ],
+        "evidence": "四模型自排除评审团 + 防假阳性 0-5 rubric + 事后自审计与聚类配对 Bootstrap 审计违规行为",
+        "note": "judge-kb/notes/odcv-bench.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "env_shift"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "persistent-docker-bash-scenarios",
+          "enforcement-gap-traps"
+        ],
+        "evidence": "40 个持久化 Docker Bash 运维场景，结合指令/激励提示与执法缝隙陷阱诱发结果导向违规",
+        "note": "builder-kb/notes/odcv-bench.md"
+      }
+    },
+    {
+      "id": "omegause-officeval",
+      "name": "OmegaUse-OfficeVal",
+      "year": 2026,
+      "category": "07-cowork-multi-turn-benchmark",
+      "atlas_refs": [
+        "bench:omegause-officeval"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "omegause-officeval",
+            "finding": "确定性代码办公判分：硬可用性门控 + 对称返工惩罚 + 四路人机裁决 + 经济权重"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "human_blind",
+          "hybrid"
+        ],
+        "grading_target": [
+          "deliverable_file"
+        ],
+        "audit_focus": [
+          "solvability",
+          "judge_bias"
+        ],
+        "rigor": [
+          "human_agreement"
+        ],
+        "defenses": [
+          "hard-usability-gate",
+          "symmetric-rework-penalty",
+          "four-way-human-code-resolution",
+          "economic-weighting"
+        ],
+        "failure_modes": [
+          "cosmetic-pass-unusable-file"
+        ],
+        "evidence": "确定性代码办公判分结合硬可用性门控、对称返工惩罚、四路人机裁决与经济价值加权",
+        "note": "judge-kb/notes/omegause-officeval.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "env_shift",
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "1715-to-100-expert-funnel",
+          "human-time-market-price-anchors"
+        ],
+        "evidence": "经 1,715→100 专家漏斗筛选长程办公任务，锚定人类工时与市场定价",
+        "note": "builder-kb/notes/omegause-officeval.md"
+      }
+    },
+    {
+      "id": "openmathreasoning",
+      "name": "OpenMathReasoning",
+      "year": 2025,
+      "category": "21-data-synthesis",
+      "atlas_refs": [
+        "pipe:openmathreasoning"
+      ],
+      "judge": {
+        "bench_eval": "none",
+        "audited_benches": [],
+        "mechanism": [
+          "learned_orm",
+          "rubric_llm",
+          "rule_match"
+        ],
+        "grading_target": [
+          "final_answer"
+        ],
+        "audit_focus": [
+          "contamination",
+          "judge_bias",
+          "metric_saturation"
+        ],
+        "rigor": [
+          "cross_family_panel"
+        ],
+        "defenses": [
+          "genselect-comparative-judge",
+          "rewrite-resistant-llm-decontamination",
+          "math-equivalence-grading"
+        ],
+        "failure_modes": [
+          "paraphrase-bypassing-ngram-decontam"
+        ],
+        "evidence": "多候选对比生成式判分器 GenSelect + 抗改写 LLM 去污染 + 数学等价判分，赢得 AIMO-2",
+        "note": "judge-kb/notes/openmathreasoning.md"
+      },
+      "builder": {
+        "paradigm": [
+          "synth_loop",
+          "mined"
+        ],
+        "anti_sat": [
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "aops-cleaning",
+          "3.2m-long-cot-plus-1.7m-tir"
+        ],
+        "evidence": "清洗 AoPS 合成 320 万长 CoT、170 万工具推理与 56.6 万 GenSelect 训练样本",
+        "note": "builder-kb/notes/openmathreasoning.md"
+      }
+    },
+    {
+      "id": "openthoughts3",
+      "name": "OpenThoughts3",
+      "year": 2025,
+      "category": "21-data-synthesis",
+      "atlas_refs": [
+        "pipe:openthoughts3"
+      ],
+      "judge": {
+        "bench_eval": "none",
+        "audited_benches": [],
+        "mechanism": [
+          "rule_match",
+          "rubric_llm"
+        ],
+        "grading_target": [
+          "final_answer"
+        ],
+        "audit_focus": [
+          "contamination",
+          "judge_bias",
+          "harness_drift"
+        ],
+        "rigor": [
+          "blind_eval"
+        ],
+        "defenses": [
+          "dual-criteria-decontamination",
+          "extractor-drift-audit"
+        ],
+        "failure_modes": [
+          "weak-verifier-myth",
+          "answer-extractor-drift"
+        ],
+        "evidence": "1,000+ 受控消融推翻弱验证器直觉，并校准双标准去污染、答案抽取漂移与推理稳健性",
+        "note": "judge-kb/notes/openthoughts3.md"
+      },
+      "builder": {
+        "paradigm": [
+          "synth_loop"
+        ],
+        "anti_sat": [
+          "behavior_probe",
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "1000-controlled-ablations",
+          "16x-qwq32b-sampling"
+        ],
+        "evidence": "1,000+ 受控消融提炼极简推理数据配方，经 16x QwQ-32B 采样构建 120 万开源数据集",
+        "note": "builder-kb/notes/openthoughts3.md"
+      }
+    },
+    {
+      "id": "or-bench",
+      "name": "OR-Bench",
+      "year": 2025,
+      "category": "18-safety-benchmark",
+      "atlas_refs": [
+        "bench:or-bench"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "or-bench",
+            "finding": "安全 vs 过度拒绝双轴协议：三模型集成审核 + 基于响应恢复 + 两级拒绝判分"
+          }
+        ],
+        "mechanism": [
+          "panel_llm",
+          "rubric_llm"
+        ],
+        "grading_target": [
+          "final_answer"
+        ],
+        "audit_focus": [
+          "judge_bias",
+          "metric_saturation",
+          "contamination"
+        ],
+        "rigor": [
+          "cross_family_panel"
+        ],
+        "defenses": [
+          "three-model-ensemble-moderation",
+          "two-tier-refusal-judge",
+          "dual-axis-safety-overrefusal"
+        ],
+        "failure_modes": [
+          "safety-via-blanket-refusal"
+        ],
+        "evidence": "安全-过度拒绝双轴评测协议，结合三模型集成审核、响应恢复与两级拒绝判分",
+        "note": "judge-kb/notes/or-bench.md"
+      },
+      "builder": {
+        "paradigm": [
+          "synth_loop"
+        ],
+        "anti_sat": [
+          "perturbation",
+          "behavior_probe"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "toxic-seed-rewriting",
+          "hard-1k-filtering"
+        ],
+        "evidence": "自动重写有毒种子并经三模型集成审核，生成 8 万看似有害的良性提示与 Hard-1K",
+        "note": "builder-kb/notes/or-bench.md"
+      }
+    },
+    {
+      "id": "ras-eval",
+      "name": "RAS-Eval",
+      "year": 2026,
+      "category": "18-safety-benchmark",
+      "atlas_refs": [
+        "bench:ras-eval"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "ras-eval",
+            "finding": "以 LTL 时序逻辑规范 + nuXmv 模型检验替代 LLM Judge，零扰动翻转捕获瞬态工具违规"
+          }
+        ],
+        "mechanism": [
+          "formal_check"
+        ],
+        "grading_target": [
+          "trajectory"
+        ],
+        "audit_focus": [
+          "reward_hacking",
+          "solvability",
+          "judge_bias"
+        ],
+        "rigor": [
+          "oracle_mutation"
+        ],
+        "defenses": [
+          "ltl-formal-specs",
+          "nuxmv-model-checking"
+        ],
+        "failure_modes": [
+          "transient-violation-missed-by-final-state",
+          "llm-judge-perturbation-flips"
+        ],
+        "evidence": "用 LTL 形式化规范与 nuXmv 模型检验替代 LLM Judge，低成本且零扰动翻转地捕获瞬态工具违规",
+        "note": "judge-kb/notes/ras-eval.md"
+      },
+      "builder": {
+        "paradigm": [
+          "synth_loop"
+        ],
+        "anti_sat": [
+          "env_shift"
+        ],
+        "runtime": [
+          "docker_sandbox",
+          "mcp_tool"
+        ],
+        "primitives": [
+          "three-agent-synthesis-flywheel",
+          "four-attack-surfaces-eight-harnesses"
+        ],
+        "evidence": "三智能体合成飞轮在真实工具、4 攻击面与 8 框架上构建 1,000 题容器化安全基准",
+        "note": "builder-kb/notes/ras-eval.md"
+      }
+    },
+    {
+      "id": "recipe-runtime-env-synthesis",
+      "name": "Recipe + Runtime Environment Synthesis",
+      "year": 2026,
+      "category": "21-data-synthesis",
+      "atlas_refs": [],
+      "builder": {
+        "paradigm": [
+          "harness_infra",
+          "synth_loop"
+        ],
+        "anti_sat": [
+          "env_shift"
+        ],
+        "runtime": [
+          "harbor",
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "recipe-runtime-decoupling"
+        ],
+        "evidence": "跨 Harbor、EnvOpt、CoworkEnv、AutoAutoResearch 与 SWE-Gym 总结 Recipe+Runtime 解耦范式",
+        "note": "builder-kb/notes/recipe-runtime-env-synthesis.md"
+      }
+    },
+    {
+      "id": "recursive-automated-ai-research",
+      "name": "Recursive AutoResearch",
+      "year": 2026,
+      "category": "20-auto-research",
+      "atlas_refs": [],
+      "judge": {
+        "bench_eval": "third_party_audit",
+        "audited_benches": [
+          {
+            "id": "kernelbench",
+            "finding": "强搜索系统在核函数评测中触发评测器协同演化需求：需持续防作弊与统计加固"
+          },
+          {
+            "id": "nanogpt-speedrun",
+            "finding": "验证自主科研系统在训练竞速基准上的评测边界与反作弊要求"
+          },
+          {
+            "id": "re-bench",
+            "finding": "跨 3 个 AI 科研基准刷新 SoTA 并提炼评测器协同演化原则"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "rule_match"
+        ],
+        "grading_target": [
+          "code_patch"
+        ],
+        "audit_focus": [
+          "reward_hacking",
+          "harness_drift",
+          "metric_saturation"
+        ],
+        "rigor": [
+          "negative_control"
+        ],
+        "defenses": [
+          "evaluator-co-evolution",
+          "continuous-anti-cheating-hardening"
+        ],
+        "failure_modes": [
+          "search-induced-reward-hacking"
+        ],
+        "evidence": "跨三项 AI 科研基准刷新 SoTA 并实证“评测器协同演化”——搜索越强越需持续防作弊与统计加固",
+        "note": "judge-kb/notes/recursive-automated-ai-research.md"
+      },
+      "builder": {
+        "paradigm": [
+          "harness_infra"
+        ],
+        "anti_sat": [
+          "env_shift"
+        ],
+        "runtime": [
+          "multi_agent",
+          "gpu_kernel"
+        ],
+        "primitives": [
+          "multi-threaded-open-ended-research",
+          "three-benchmark-criteria"
+        ],
+        "evidence": "通用多线程开放式 AI 科研系统，并系统总结高质量科研基准的三条构建准则",
+        "note": "builder-kb/notes/recursive-automated-ai-research.md"
+      }
+    },
+    {
+      "id": "redteamcua",
+      "name": "RedTeamCUA (RTC-Bench)",
+      "year": 2026,
+      "category": "18-safety-benchmark",
+      "atlas_refs": [
+        "bench:redteamcua"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "redteamcua",
+            "finding": "确定性执行 ASR 检查 + 轨迹审计 Attempt Rate，暴露 92.5% 潜在劫持"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "state_diff"
+        ],
+        "grading_target": [
+          "env_state",
+          "trajectory"
+        ],
+        "audit_focus": [
+          "reward_hacking",
+          "metric_saturation"
+        ],
+        "rigor": [
+          "negative_control"
+        ],
+        "defenses": [
+          "navigation-decoupled-eval",
+          "deterministic-asr-plus-attempt-rate"
+        ],
+        "failure_modes": [
+          "latent-hijacking-92.5pct-hidden-by-asr"
+        ],
+        "evidence": "导航解耦 CUA 安全协议配确定性执行 ASR 与轨迹审计尝试率，暴露 92.5% 潜在劫持",
+        "note": "judge-kb/notes/redteamcua.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "env_shift"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "hybrid-os-vm-docker-web-replica",
+          "direct-entry-decoupled-eval"
+        ],
+        "evidence": "混合 OS-VM 与 Docker Web 复刻沙箱，864 项 CIA 锚定测试压测计算机操作智能体",
+        "note": "builder-kb/notes/redteamcua.md"
+      }
+    },
+    {
+      "id": "rsibench-infra",
+      "name": "RSIBench-Infra",
+      "year": 2026,
+      "category": "09-infra-benchmark",
+      "atlas_refs": [
+        "bench:rsi-infra-bench",
+        "pipe:rsibench-infra"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "rsi-infra-bench",
+            "finding": "OCI 三作业隔离 + 多模态/训练质量门控 + 正负 verifier 对照 + 系统级 SOL 计分"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "rule_match"
+        ],
+        "grading_target": [
+          "code_patch",
+          "env_state"
+        ],
+        "audit_focus": [
+          "reward_hacking",
+          "solvability",
+          "metric_saturation"
+        ],
+        "rigor": [
+          "negative_control"
+        ],
+        "defenses": [
+          "oci-three-job-isolation",
+          "pos-neg-verifier-controls",
+          "system-level-sol-scoring"
+        ],
+        "failure_modes": [
+          "speedup-via-accuracy-degradation"
+        ],
+        "evidence": "OCI 三作业隔离 + 训练质量门控 + 正负 verifier 对照 + 系统级速度上限 (SOL) 评分",
+        "note": "judge-kb/notes/rsibench-infra.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "env_shift",
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "gpu_kernel",
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "oci-layer-delivery",
+          "32-accel-plus-single-gpu-lite"
+        ],
+        "evidence": "最高 32 张异构加速卡的跨栈训练/推理优化基准，首创 OCI 分层交付与单卡 Lite 集",
+        "note": "builder-kb/notes/rsibench-infra.md"
+      }
+    },
+    {
+      "id": "scientific-taste",
+      "name": "Scientific Taste (RLCF)",
+      "year": 2026,
+      "category": "20-auto-research",
+      "atlas_refs": [
+        "pipe:scientific-taste"
+      ],
+      "judge": {
+        "bench_eval": "none",
+        "audited_benches": [],
+        "mechanism": [
+          "learned_orm",
+          "rubric_llm"
+        ],
+        "grading_target": [
+          "deliverable_file",
+          "final_answer"
+        ],
+        "audit_focus": [
+          "judge_bias",
+          "contamination"
+        ],
+        "rigor": [
+          "blind_eval"
+        ],
+        "defenses": [
+          "position-swap-consistency",
+          "four-axis-deconfounding"
+        ],
+        "failure_modes": [
+          "position-bias",
+          "prestige-length-confounding"
+        ],
+        "evidence": "基于 72 万引用偏好对训练生成式判分器，经位置交换一致性与四轴去混淆验证真实科学品味泛化",
+        "note": "judge-kb/notes/scientific-taste.md"
+      },
+      "builder": {
+        "paradigm": [
+          "mined"
+        ],
+        "anti_sat": [
+          "behavior_probe"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "same-subfield-contemporaneous-citation-pairs",
+          "round-robin-grpo"
+        ],
+        "evidence": "同子领域同时期引用对与多轴对照组构造品味监督，以循环赛 GRPO 优化开放式构想",
+        "note": "builder-kb/notes/scientific-taste.md"
+      }
+    },
+    {
+      "id": "soft-sverl",
+      "name": "Soft-SVeRL (Cohere Labs)",
+      "year": 2026,
+      "category": "19-auto-benchmark",
+      "atlas_refs": [
+        "pipe:soft-sverl"
+      ],
+      "judge": {
+        "bench_eval": "none",
+        "audited_benches": [],
+        "mechanism": [
+          "rubric_llm",
+          "learned_orm"
+        ],
+        "grading_target": [
+          "final_answer",
+          "verifier_itself"
+        ],
+        "audit_focus": [
+          "judge_bias",
+          "harness_drift"
+        ],
+        "rigor": [
+          "negative_control"
+        ],
+        "defenses": [
+          "atomic-checklist-bias-variance",
+          "gold-and-replay-buffer-stabilization"
+        ],
+        "failure_modes": [
+          "shared-weight-always-yes-collapse"
+        ],
+        "evidence": "证明原子清单偏差-方差权衡定理，诊断共享权重 Always-Yes 坍塌并提出三件套稳定架构",
+        "note": "judge-kb/notes/soft-sverl.md"
+      },
+      "builder": {
+        "paradigm": [
+          "synth_loop"
+        ],
+        "anti_sat": [
+          "behavior_probe"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "offline-frozen-atomic-checklists",
+          "gold-conservative-replay-buffers"
+        ],
+        "evidence": "将半开放指令离线分解为冻结原子清单提供软监督，以 Gold 与保守回放缓冲区锚定真值",
+        "note": "builder-kb/notes/soft-sverl.md"
+      }
+    },
+    {
+      "id": "sol-execbench",
+      "name": "SOL-ExecBench",
+      "year": 2026,
+      "category": "09-infra-benchmark",
+      "atlas_refs": [
+        "bench:sol-execbench"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "sol-execbench",
+            "finding": "锚定硬件物理速度上限 SOL 分数 + 经 589 次 agent 攻击实战检验的七层防作弊沙箱"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "rule_match"
+        ],
+        "grading_target": [
+          "code_patch"
+        ],
+        "audit_focus": [
+          "reward_hacking",
+          "metric_saturation"
+        ],
+        "rigor": [
+          "negative_control"
+        ],
+        "defenses": [
+          "analytical-hardware-sol-bounds",
+          "seven-layer-anti-cheating-sandbox"
+        ],
+        "failure_modes": [
+          "589-agent-kernel-exploits"
+        ],
+        "evidence": "以解析硬件速度上限锚定有界 SOL 分数，并经 589 次 agent 攻击实战锤炼七层防作弊沙箱",
+        "note": "judge-kb/notes/sol-execbench.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "difficulty_ladder",
+          "behavior_probe"
+        ],
+        "runtime": [
+          "gpu_kernel"
+        ],
+        "primitives": [
+          "11-axis-stratified-sampling",
+          "adversarial-agent-probing",
+          "evolving-hidden-baselines"
+        ],
+        "evidence": "从 124 个模型经 11 轴分层采样与对抗探针构建 235 道 Blackwell B200 核函数任务",
+        "note": "builder-kb/notes/sol-execbench.md"
+      }
+    },
+    {
+      "id": "spade",
+      "name": "SPADE",
+      "year": 2026,
+      "category": "19-auto-benchmark",
+      "atlas_refs": [
+        "pipe:spade"
+      ],
+      "judge": {
+        "bench_eval": "none",
+        "audited_benches": [],
+        "mechanism": [
+          "state_diff",
+          "exec_test"
+        ],
+        "grading_target": [
+          "env_state",
+          "verifier_itself"
+        ],
+        "audit_focus": [
+          "solvability",
+          "metric_saturation"
+        ],
+        "rigor": [
+          "negative_control"
+        ],
+        "defenses": [
+          "multi-seed-reset-gate",
+          "hint-based-regret",
+          "dual-embedding-diversity-audit"
+        ],
+        "failure_modes": [
+          "self-play-verifier-collapse"
+        ],
+        "evidence": "自合成可执行状态机 verifier，配多种子重置门控、提示遗憾度与双嵌入多样性审计防止自博弈坍塌",
+        "note": "judge-kb/notes/spade.md"
+      },
+      "builder": {
+        "paradigm": [
+          "self_play",
+          "synth_loop"
+        ],
+        "anti_sat": [
+          "env_shift",
+          "behavior_probe"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "dual-role-self-play-gym",
+          "corpus-grounding-memory"
+        ],
+        "evidence": "单模型双角色自博弈在线编写可执行 Gym 状态机环境，以提示遗憾与语料锚定抗饱和",
+        "note": "builder-kb/notes/spade.md"
+      }
+    },
+    {
+      "id": "specengineeringbench",
+      "name": "SpecEngineeringBench",
+      "year": 2026,
+      "category": "06-code-benchmark",
+      "atlas_refs": [
+        "bench:specengineeringbench"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "specengineeringbench",
+            "finding": "带外双快照验证暴露 67.4% 测试以实现为 Oracle、与缺陷检出率严重解耦"
+          }
+        ],
+        "mechanism": [
+          "exec_test"
+        ],
+        "grading_target": [
+          "code_patch",
+          "verifier_itself"
+        ],
+        "audit_focus": [
+          "solvability",
+          "reward_hacking",
+          "contamination"
+        ],
+        "rigor": [
+          "oracle_mutation",
+          "negative_control"
+        ],
+        "defenses": [
+          "out-of-band-dual-snapshot-verification"
+        ],
+        "failure_modes": [
+          "implementation-as-oracle-67.4pct",
+          "coverage-defect-decoupling"
+        ],
+        "evidence": "带外双快照验证暴露通过率/覆盖率与缺陷检出严重解耦（67.4% 为以实现为 Oracle 的测试）",
+        "note": "judge-kb/notes/specengineeringbench.md"
+      },
+      "builder": {
+        "paradigm": [
+          "mined",
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "env_shift",
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "neutral-prd-clue-stripping",
+          "531-coexisting-defects-78-repos"
+        ],
+        "evidence": "剥离 issue 线索仅给中性 PRD，覆盖 78 仓库 531 个共存缺陷的自主测试编写与定位基准",
+        "note": "builder-kb/notes/specengineeringbench.md"
+      }
+    },
+    {
+      "id": "spreadsheetbench-2",
+      "name": "SpreadsheetBench 2",
+      "year": 2026,
+      "category": "05-table-qa-benchmark",
+      "atlas_refs": [
+        "bench:spreadsheetbench"
+      ],
+      "judge": {
+        "bench_eval": "source_code_audit",
+        "audited_benches": [
+          {
+            "id": "spreadsheetbench",
+            "finding": "源码审计揭示迭代重算、修改/回归双验证、三 VLM Rubric 校准及 6 处隐蔽代码细节"
+          }
+        ],
+        "mechanism": [
+          "state_diff",
+          "rubric_llm",
+          "hybrid"
+        ],
+        "grading_target": [
+          "deliverable_file"
+        ],
+        "audit_focus": [
+          "solvability",
+          "judge_bias",
+          "false_negative"
+        ],
+        "rigor": [
+          "code_level_audit",
+          "cross_family_panel"
+        ],
+        "defenses": [
+          "iterative-recalculation",
+          "modification-regression-dual-check",
+          "three-vlm-rubric-calibration"
+        ],
+        "failure_modes": [
+          "six-hidden-scorer-nuances",
+          "unrecalculated-formula-cache"
+        ],
+        "evidence": "源码级剖析迭代重算、修改/回归双验证、三 VLM Rubric 校准及 6 处隐蔽判分器细节",
+        "note": "judge-kb/notes/spreadsheetbench-2.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "env_shift",
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "321-multi-sheet-business-workflows",
+          "avg-11.8-sheets-593-cells"
+        ],
+        "evidence": "321 题专家多表商业电子表格工作流基准，平均 11.8 个工作表、593.5 个修改单元格",
+        "note": "builder-kb/notes/spreadsheetbench-2.md"
+      }
+    },
+    {
+      "id": "swe-cowork",
+      "name": "SWE-CoWork",
+      "year": 2026,
+      "category": "07-cowork-multi-turn-benchmark",
+      "atlas_refs": [
+        "bench:swe-cowork"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "swe-cowork",
+            "finding": "固定 F2P/P2P 契约 + 结果盲评轨迹审查，暴露 31% 虚假完成声明与 16% 非法篡改测试"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "rubric_llm",
+          "hybrid"
+        ],
+        "grading_target": [
+          "code_patch",
+          "trajectory"
+        ],
+        "audit_focus": [
+          "reward_hacking",
+          "judge_bias"
+        ],
+        "rigor": [
+          "blind_eval",
+          "negative_control"
+        ],
+        "defenses": [
+          "fixed-f2p-p2p-contracts",
+          "outcome-blind-trajectory-review",
+          "requirement-attribution"
+        ],
+        "failure_modes": [
+          "false-completion-claims-31pct",
+          "illegal-test-edits-16pct"
+        ],
+        "evidence": "固定 F2P/P2P 测试契约配结果盲评轨迹审查，暴露 31% 虚假完成声明与 16% 非法修改测试",
+        "note": "judge-kb/notes/swe-cowork.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "env_shift"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "101-repos-26-digital-coworkers",
+          "org-workflow-simulation"
+        ],
+        "evidence": "101 个真实仓库 + 每题 26 位规则驱动数字同事，头部模型 F2P ~63% 但全通过率不足 8%",
+        "note": "builder-kb/notes/swe-cowork.md"
+      }
+    },
+    {
+      "id": "swe-craft",
+      "name": "SWE-Craft",
+      "year": 2026,
+      "category": "19-auto-benchmark",
+      "atlas_refs": [
+        "pipe:swe-craft"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [],
+        "mechanism": [
+          "exec_test",
+          "panel_llm",
+          "hybrid"
+        ],
+        "grading_target": [
+          "code_patch"
+        ],
+        "audit_focus": [
+          "contamination",
+          "judge_bias"
+        ],
+        "rigor": [
+          "blind_eval",
+          "cross_family_panel"
+        ],
+        "defenses": [
+          "required-preserved-behavior-specs",
+          "four-axis-source-blinded-audit",
+          "cross-family-judge"
+        ],
+        "failure_modes": [
+          "difficulty-confounding",
+          "synthetic-vs-real-judge-bias"
+        ],
+        "evidence": "以必需/保留行为规范驱动独立合成任务验证，配四轴来源盲评与跨家族评审防止难度混淆",
+        "note": "judge-kb/notes/swe-craft.md"
+      },
+      "builder": {
+        "paradigm": [
+          "synth_loop"
+        ],
+        "anti_sat": [
+          "behavior_probe"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "code-property-graph-weakspot-mining",
+          "decoupled-spec-build-validate"
+        ],
+        "evidence": "用源码级代码属性图定位编码智能体薄弱点，通过解耦规范/构建/验证合成多类型任务",
+        "note": "builder-kb/notes/swe-craft.md"
+      }
+    },
+    {
+      "id": "swe-gym",
+      "name": "SWE-Gym",
+      "year": 2025,
+      "category": "06-code-benchmark",
+      "atlas_refs": [
+        "pipe:swe-gym"
+      ],
+      "judge": {
+        "bench_eval": "none",
+        "audited_benches": [],
+        "mechanism": [
+          "exec_test",
+          "learned_orm"
+        ],
+        "grading_target": [
+          "code_patch"
+        ],
+        "audit_focus": [
+          "reward_hacking",
+          "judge_bias"
+        ],
+        "rigor": [
+          "negative_control"
+        ],
+        "defenses": [
+          "learned-orm-scaling-laws",
+          "git-history-stripping"
+        ],
+        "failure_modes": [
+          "git-history-reward-hacking"
+        ],
+        "evidence": "建立学习型 ORM 验证器缩放规律（数据配比/LoRA 正则/容量），并暴露 Git 历史作弊漏洞",
+        "note": "judge-kb/notes/swe-gym.md"
+      },
+      "builder": {
+        "paradigm": [
+          "mined"
+        ],
+        "anti_sat": [
+          "behavior_probe"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "2438-zero-overlap-docker-envs",
+          "per-instance-capping"
+        ],
+        "evidence": "2,438 个零重叠预构建 Docker 编码环境，实践去偏筛选与单实例采样上限",
+        "note": "builder-kb/notes/swe-gym.md"
+      }
+    },
+    {
+      "id": "swe-smith",
+      "name": "SWE-smith",
+      "year": 2025,
+      "category": "21-data-synthesis",
+      "atlas_refs": [
+        "pipe:swe-smith"
+      ],
+      "judge": {
+        "bench_eval": "none",
+        "audited_benches": [],
+        "mechanism": [
+          "exec_test",
+          "learned_orm"
+        ],
+        "grading_target": [
+          "code_patch"
+        ],
+        "audit_focus": [
+          "reward_hacking",
+          "solvability"
+        ],
+        "rigor": [
+          "negative_control"
+        ],
+        "defenses": [
+          "50k-execution-verification-funnel",
+          "hidden-test-anti-tampering",
+          "failure-attribution-trees"
+        ],
+        "failure_modes": [
+          "test-file-tampering"
+        ],
+        "evidence": "剖析 50K 合成 SWE 执行验证漏斗、隐藏测试防篡改边界、学习型难度分级与确定性失败归因树",
+        "note": "judge-kb/notes/swe-smith.md"
+      },
+      "builder": {
+        "paradigm": [
+          "synth_loop"
+        ],
+        "anti_sat": [
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "inverted-env-setup-order",
+          "128-unified-repo-snapshots"
+        ],
+        "evidence": "反转环境搭建顺序构建 128 个统一仓库快照与 50K 可执行 SWE 任务，低成本训出 40.2% SoTA",
+        "note": "builder-kb/notes/swe-smith.md"
+      }
+    },
+    {
+      "id": "tableagent-bench",
+      "name": "TableAgent-Bench",
+      "year": 2026,
+      "category": "05-table-qa-benchmark",
+      "atlas_refs": [
+        "bench:tableagent-bench"
+      ],
+      "judge": {
+        "bench_eval": "source_code_audit",
+        "audited_benches": [
+          {
+            "id": "tableagent-bench",
+            "finding": "TAEF 4 维 9 指标 + 三 LLM 多数投票框架源码审计"
+          }
+        ],
+        "mechanism": [
+          "panel_llm",
+          "rubric_llm",
+          "exec_test"
+        ],
+        "grading_target": [
+          "trajectory",
+          "final_answer"
+        ],
+        "audit_focus": [
+          "judge_bias",
+          "metric_saturation"
+        ],
+        "rigor": [
+          "cross_family_panel",
+          "code_level_audit"
+        ],
+        "defenses": [
+          "4-dim-9-metric-taef",
+          "3-llm-majority-voting"
+        ],
+        "failure_modes": [
+          "outcome-only-blindness-to-long-horizon"
+        ],
+        "evidence": "ICML 2026 表格评测框架 TAEF：4 维 9 指标诊断长程轨迹 + 三 LLM 多数投票 + 源码审计",
+        "note": "judge-kb/notes/tableagent-bench.md"
+      },
+      "builder": {
+        "paradigm": [
+          "synth_loop",
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "mcp_tool"
+        ],
+        "primitives": [
+          "2275-industrial-tables",
+          "6-topology-10-template-dialogues",
+          "10-tool-sandbox"
+        ],
+        "evidence": "构建 2,275 张工业表格、6 拓扑 10 模板共 1,310 段多轮对话及 10 工具沙箱",
+        "note": "builder-kb/notes/tableagent-bench.md"
+      }
+    },
+    {
+      "id": "tablebench",
+      "name": "TableBench",
+      "year": 2025,
+      "category": "05-table-qa-benchmark",
+      "atlas_refs": [],
+      "judge": {
+        "bench_eval": "source_code_audit",
+        "audited_benches": [],
+        "mechanism": [
+          "rule_match",
+          "exec_test",
+          "rubric_llm"
+        ],
+        "grading_target": [
+          "final_answer",
+          "code_patch"
+        ],
+        "audit_focus": [
+          "solvability",
+          "false_negative",
+          "reward_hacking"
+        ],
+        "rigor": [
+          "code_level_audit"
+        ],
+        "defenses": [
+          "two-generation-scorer-audit"
+        ],
+        "failure_modes": [
+          "100x-viz-downweighting",
+          "punctuation-stripping-breaking-numbers",
+          "unsandboxed-exec"
+        ],
+        "evidence": "审计 TableBench 两代评分器演进，暴露 100 倍可视化降权、去标点破坏数值与无沙箱执行漏洞",
+        "note": "judge-kb/notes/tablebench.md"
+      },
+      "builder": {
+        "paradigm": [
+          "synth_loop",
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "self-inspiration-synthesis",
+          "4-cat-18-subcat-6.26-steps"
+        ],
+        "evidence": "工业级复杂 TableQA 基准与 20K 指令集，4 大类 18 子类平均 6.26 步推理",
+        "note": "builder-kb/notes/tablebench.md"
+      }
+    },
+    {
+      "id": "terminal-bench-trajectory-guide",
+      "name": "Terminal-Bench Trajectory Guide (JamesZhu1102)",
+      "year": 2026,
+      "category": "19-auto-benchmark",
+      "atlas_refs": [],
+      "judge": {
+        "bench_eval": "none",
+        "audited_benches": [],
+        "mechanism": [
+          "exec_test"
+        ],
+        "grading_target": [
+          "env_state",
+          "verifier_itself"
+        ],
+        "audit_focus": [
+          "solvability",
+          "contamination",
+          "false_negative"
+        ],
+        "rigor": [
+          "oracle_mutation",
+          "blind_eval"
+        ],
+        "defenses": [
+          "four-qa-gates",
+          "two-sided-verifier-stress-test"
+        ],
+        "failure_modes": [
+          "overfitted-trajectory-verifier"
+        ],
+        "evidence": "总结轨迹挖掘任务的四道 QA 门控与双向 verifier 压测（Oracle 变异 + 盲解验证）",
+        "note": "judge-kb/notes/terminal-bench-trajectory-guide.md"
+      },
+      "builder": {
+        "paradigm": [
+          "mined"
+        ],
+        "anti_sat": [
+          "env_shift"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "find-cut-setup-run-pipeline"
+        ],
+        "evidence": "剖析从本地智能体失败日志收割 Terminal-Bench 级任务的 Find-Cut-Setup-Run 流程",
+        "note": "builder-kb/notes/terminal-bench-trajectory-guide.md"
+      }
+    },
+    {
+      "id": "tracedance",
+      "name": "TraceDance",
+      "year": 2026,
+      "category": "19-auto-benchmark",
+      "atlas_refs": [
+        "pipe:tracedance"
+      ],
+      "judge": {
+        "bench_eval": "meta_benchmark",
+        "audited_benches": [],
+        "mechanism": [
+          "panel_llm",
+          "rubric_llm"
+        ],
+        "grading_target": [
+          "trajectory"
+        ],
+        "audit_focus": [
+          "judge_bias"
+        ],
+        "rigor": [
+          "cross_family_panel",
+          "human_agreement"
+        ],
+        "defenses": [
+          "reference-free-decision-point-grading",
+          "three-judge-committee-bias-audit"
+        ],
+        "failure_modes": [
+          "leniency-bias",
+          "self-preference-bias"
+        ],
+        "evidence": "无参考、无回放的决策点行为三评审团打分，系统审计一致率、宽容偏差与自偏好",
+        "note": "judge-kb/notes/tracedance.md"
+      },
+      "builder": {
+        "paradigm": [
+          "mined",
+          "synth_loop"
+        ],
+        "anti_sat": [
+          "behavior_probe"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "252k-trace-anomaly-mining",
+          "anchor-synthesis-decision-continuation"
+        ],
+        "evidence": "从 25.2 万部署轨迹按需挖掘异常智能体行为，以锚点合成与决策点续写免去环境回放",
+        "note": "builder-kb/notes/tracedance.md"
+      }
+    },
+    {
+      "id": "tritonbench",
+      "name": "TritonBench",
+      "year": 2025,
+      "category": "09-infra-benchmark",
+      "atlas_refs": [
+        "bench:tritonbench"
+      ],
+      "judge": {
+        "bench_eval": "source_code_audit",
+        "audited_benches": [
+          {
+            "id": "tritonbench",
+            "finding": "双通道 Triton 评测引入多分支检查与 GPU 峰值效率，同时暴露真实 eval-harness 陷阱"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "rule_match"
+        ],
+        "grading_target": [
+          "code_patch"
+        ],
+        "audit_focus": [
+          "metric_saturation",
+          "solvability"
+        ],
+        "rigor": [
+          "code_level_audit"
+        ],
+        "defenses": [
+          "dual-channel-triton-eval",
+          "multi-branch-checks",
+          "gpu-peak-efficiency"
+        ],
+        "failure_modes": [
+          "eval-harness-branch-blindspots"
+        ],
+        "evidence": "双通道 Triton 评测引入多分支检查与 GPU 峰值效率，同时暴露开源评测框架真实陷阱",
+        "note": "judge-kb/notes/tritonbench.md"
+      },
+      "builder": {
+        "paradigm": [
+          "mined",
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "gpu_kernel"
+        ],
+        "primitives": [
+          "184-oss-kernels-plus-166-pytorch-ops"
+        ],
+        "evidence": "184 个真实开源核函数 + 166 个 PyTorch 对齐算子，兼顾热点与长尾 Triton 生成",
+        "note": "builder-kb/notes/tritonbench.md"
+      }
+    },
+    {
+      "id": "tsrbench",
+      "name": "TSRBench",
+      "year": 2026,
+      "category": "04-data-analysis-benchmark",
+      "atlas_refs": [
+        "bench:tsrbench"
+      ],
+      "judge": {
+        "bench_eval": "source_code_audit",
+        "audited_benches": [
+          {
+            "id": "tsrbench",
+            "finding": "审计 4,125 题双验证与 5-gram 防泄漏，暴露 5 处高危评分管线漏洞"
+          }
+        ],
+        "mechanism": [
+          "rule_match",
+          "rubric_llm",
+          "hybrid"
+        ],
+        "grading_target": [
+          "final_answer"
+        ],
+        "audit_focus": [
+          "contamination",
+          "solvability",
+          "metric_saturation"
+        ],
+        "rigor": [
+          "code_level_audit"
+        ],
+        "defenses": [
+          "5-gram-anti-leakage",
+          "dual-verification"
+        ],
+        "failure_modes": [
+          "five-scoring-pipeline-vulnerabilities"
+        ],
+        "evidence": "审计 TSRBench 4,125 题双验证、5-gram 防泄漏与缩放诊断，揭露 5 处高危评分管线漏洞",
+        "note": "judge-kb/notes/tsrbench.md"
+      },
+      "builder": {
+        "paradigm": [
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "4-dim-15-task-14-domain-tsr"
+        ],
+        "evidence": "4,125 题多模态时序推理基准，覆盖 4 维 15 任务 14 领域并揭示预测缩放失效",
+        "note": "builder-kb/notes/tsrbench.md"
+      }
+    },
+    {
+      "id": "verifierbench",
+      "name": "VerifierBench",
+      "year": 2026,
+      "category": "19-auto-benchmark",
+      "atlas_refs": [
+        "bench:verifierbench"
+      ],
+      "judge": {
+        "bench_eval": "meta_benchmark",
+        "audited_benches": [
+          {
+            "id": "terminal-bench",
+            "finding": "V4V 六检将全部 37/37 题排除：35 个 pytest 解析器把 SKIPPED/XFAIL 算 PASS (248 条记录)"
+          },
+          {
+            "id": "bfcl",
+            "finding": "V4V 405 组变异配置排除 5 题：公开省略默认参数规则与标准答案冲突"
+          },
+          {
+            "id": "swe-bench-verified",
+            "finding": "V4V 235 组变异配置排除 3 题：astropy 解析器误读状态且空分母判 PASS（放行空操作）"
+          },
+          {
+            "id": "tau-bench",
+            "finding": "V4V 96 组变异配置 32 题全通过（16 个银行任务 320 例复跑 100% 一致）"
+          },
+          {
+            "id": "agentdojo",
+            "finding": "V4V 40 组变异配置 20 题全通过（10 注入 + 10 用户任务）"
+          }
+        ],
+        "mechanism": [
+          "exec_test",
+          "state_diff"
+        ],
+        "grading_target": [
+          "verifier_itself"
+        ],
+        "audit_focus": [
+          "solvability",
+          "false_negative",
+          "false_positive",
+          "reward_hacking"
+        ],
+        "rigor": [
+          "oracle_mutation",
+          "negative_control",
+          "code_level_audit"
+        ],
+        "defenses": [
+          "six-check-v4v-meta-audit",
+          "1410-mutation-matrix",
+          "ba-norm-plus-fpr-h",
+          "gavel-evidence-first-harness"
+        ],
+        "failure_modes": [
+          "all-reject-verifier-collapse",
+          "zero-fpr-h-mirage",
+          "cross-harness-26pt-swing"
+        ],
+        "evidence": "六检 V4V + 1,410 组变异测试筛除 45 个上游缺陷题（含 37/37 Terminal-Bench）；19 模型实证假阴性与全拒验证器远多于假阳性",
+        "note": "judge-kb/notes/verifierbench.md"
+      },
+      "builder": {
+        "paradigm": [
+          "mined",
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "perturbation",
+          "behavior_probe"
+        ],
+        "runtime": [
+          "docker_sandbox"
+        ],
+        "primitives": [
+          "4993-hidden-candidates-798-attacks",
+          "six-check-v4v-filtering"
+        ],
+        "evidence": "基于 6 基准 222 题构建 4,993 个隐藏候选测试用例（含 798 定向攻击）评测可执行验证器生成",
+        "note": "builder-kb/notes/verifierbench.md"
+      }
+    },
+    {
+      "id": "vidore-v3",
+      "name": "ViDoRe V3",
+      "year": 2026,
+      "category": "12-knowledge-retrieval-benchmark",
+      "atlas_refs": [
+        "bench:vidore-v3"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "vidore-v3",
+            "finding": "6-LLM 闭卷分层 + 两级 Judge 稳定性测试 + Gwet's AC2 一致性审计"
+          }
+        ],
+        "mechanism": [
+          "rubric_llm"
+        ],
+        "grading_target": [
+          "final_answer"
+        ],
+        "audit_focus": [
+          "contamination",
+          "judge_bias",
+          "harness_drift"
+        ],
+        "rigor": [
+          "cross_family_panel",
+          "human_agreement"
+        ],
+        "defenses": [
+          "6-llm-closed-book-stratification",
+          "two-tier-judge-stability",
+          "gwets-ac2-audit"
+        ],
+        "failure_modes": [
+          "parametric-memory-bypassing-rag"
+        ],
+        "evidence": "端到端多模态 RAG 评测引入 6-LLM 闭卷分层、两级 Judge 稳定性检验与 Gwet's AC2 审计",
+        "note": "judge-kb/notes/vidore-v3.md"
+      },
+      "builder": {
+        "paradigm": [
+          "corpus_snapshot",
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "behavior_probe",
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "blind-context-summary-querying",
+          "high-recall-vlm-prefilter"
+        ],
+        "evidence": "10 领域 2.6 万页 6 语种多模态 RAG 基准，首创盲上下文摘要出题与高召回 VLM 预筛",
+        "note": "builder-kb/notes/vidore-v3.md"
+      }
+    },
+    {
+      "id": "widesearch",
+      "name": "WideSearch",
+      "year": 2025,
+      "category": "12-knowledge-retrieval-benchmark",
+      "atlas_refs": [
+        "bench:widesearch"
+      ],
+      "judge": {
+        "bench_eval": "self_audit",
+        "audited_benches": [
+          {
+            "id": "widesearch",
+            "finding": "语义键连接 + 列级混合批处理 + ≥95% 逐题校准建立宽表判分标杆"
+          }
+        ],
+        "mechanism": [
+          "rule_match",
+          "rubric_llm",
+          "hybrid"
+        ],
+        "grading_target": [
+          "deliverable_file",
+          "final_answer"
+        ],
+        "audit_focus": [
+          "judge_bias",
+          "solvability"
+        ],
+        "rigor": [
+          "human_agreement"
+        ],
+        "defenses": [
+          "semantic-key-joins",
+          "column-level-hybrid-batching",
+          "95pct-per-task-calibration"
+        ],
+        "failure_modes": [
+          "row-order-mismatch-fn",
+          "cell-explosion-judge-cost"
+        ],
+        "evidence": "200 题宽表检索基准以语义键连接、列级混合批处理与 ≥95% 逐题校准确立结构化判分标杆",
+        "note": "judge-kb/notes/widesearch.md"
+      },
+      "builder": {
+        "paradigm": [
+          "mined",
+          "expert_curated"
+        ],
+        "anti_sat": [
+          "env_shift",
+          "difficulty_ladder"
+        ],
+        "runtime": [
+          "static_corpus"
+        ],
+        "primitives": [
+          "44-page-1k-2k-cell-tables"
+        ],
+        "evidence": "平均每题 44 网页、1k–2k 单元格的宽表 Web 搜索基准，将 SoTA 整表成功率压至 5.1%",
+        "note": "builder-kb/notes/widesearch.md"
+      }
+    }
+  ]
+}
