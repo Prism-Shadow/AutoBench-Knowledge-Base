@@ -89,7 +89,7 @@ eval:
 
 `audits` 只收能查到来源的条目，和 `cited_by` 一样遵循“查过才写，不推断”的原则。
 
-## 5. 对 Auto-Bench-Bench 本身的想法与开放问题
+## 5. 对 AutoBench Atlas 本身的想法与开放问题
 
 1. **有效天花板。** 若 grader 的假阴性率为 f，那么实际能拿到的满分是 1 − f。判断 `saturated` 应以有效天花板为准，而不是 100%。Terminal Bench 重建题目后分数从 63% 升到 89%，说明一部分“难度”其实是 grader 噪声。
 2. **厂商表里的数字不能横向比较。** harness、版本、子集都不同（Terminal-Bench 2.x 与 4.x、AutomationBench 公开集与私有集、GDPval 与 GDPval-AA）。现在 `cited_by` 只记“引用了没有”。如果以后要收录分数，必须同时记下（版本, harness, 试验次数）。

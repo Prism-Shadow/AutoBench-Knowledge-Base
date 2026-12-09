@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""abk: read-only, agent-facing CLI over Auto-Bench-Bench's benchmark and data-pipeline trees.
+"""abk: read-only, agent-facing CLI over AutoBench Atlas's benchmark and data-pipeline trees.
 
 Reads the two JSON files build.py already produces (../taxonomy.json, ../pipelines.json), builds the
 benchmark -> pipeline reverse index in memory, and answers task-shaped queries: show, pipes, gaps,
@@ -654,7 +654,7 @@ def cmd_overview(ctx):
     st = Counter(b["status"] for b in kb.bench.values())
     n_edges = sum(len(x["edges"]) for x in kb.pipe.values())
     gaps = [b for b in kb.bench if not kb.users.get(b)]
-    out = Out(f"abk  Auto-Bench-Bench knowledge CLI (read-only)  {ctx.as_of()}", paged=False)
+    out = Out(f"abk  AutoBench Atlas knowledge CLI (read-only)  {ctx.as_of()}", paged=False)
     out.pre = [
         f"  {len(kb.bench)} benchmarks ({counts_str(st, STATUS_RANK, by_order=True)}) · {len(kb.pipe)} pipelines · "
         f"{n_edges} pipeline→benchmark edges · {len(gaps)} benchmarks without pipelines · "
@@ -1319,7 +1319,7 @@ def build_parser():
         g.add_argument("--via", metavar="V", help="provenance, e.g. abkb (merged from AutoBench-Knowledge-Base)")
 
     fmt = argparse.RawDescriptionHelpFormatter
-    p = Parser(prog="abk", description="Read-only knowledge CLI over Auto-Bench-Bench: 189 benchmarks, 547 data "
+    p = Parser(prog="abk", description="Read-only knowledge CLI over AutoBench Atlas: 189 benchmarks, 547 data "
                                        "pipelines and the edges between them. Run with no command for an overview.",
                epilog=EPILOG, formatter_class=fmt)
     p.add_argument("--version", action="version", version=f"abk {SCHEMA}")

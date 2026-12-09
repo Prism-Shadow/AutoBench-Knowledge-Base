@@ -1,6 +1,6 @@
 $ abk 
 # exit 0
-abk  Auto-Bench-Bench knowledge CLI (read-only)  as_of 2026-12-08
+abk  AutoBench Atlas knowledge CLI (read-only)  as_of 2026-12-08
   189 benchmarks (frontier 137 candidate 14 active 37 saturated 1) · 547 pipelines · 589 pipeline→benchmark edges · 56 benchmarks without pipelines · archived 20 benchmarks, 2 pipelines
   assets: 189/189 benchmarks have a paper/code/data entry (open 107 partial 48 gated 12 private 22) · mirror campus-jump:/new_data/yifei/abb: 8/597 links stored, 0.1 GB
   commands:

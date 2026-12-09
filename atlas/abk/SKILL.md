@@ -1,6 +1,6 @@
 ---
 name: abk
-description: Queries the Auto-Bench-Bench knowledge base of LLM benchmarks (status, which late-2026 flagship launch tables cite them, what replaced retired ones) and of the data pipelines (environments, trajectories, RL task sets, generators) that can produce training data for them. Use when choosing evals, finding open training data or environments for a benchmark, or finding benchmarks that still lack pipelines.
+description: Queries the AutoBench Atlas knowledge base of LLM benchmarks (status, which late-2026 flagship launch tables cite them, what replaced retired ones) and of the data pipelines (environments, trajectories, RL task sets, generators) that can produce training data for them. Use when choosing evals, finding open training data or environments for a benchmark, or finding benchmarks that still lack pipelines.
 ---
 
 # abk

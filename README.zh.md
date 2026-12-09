@@ -21,7 +21,7 @@ AutoBench-Knowledge-Base/
 │   ├── experiences/               # 历次评测经验记录
 │   └── notes/                     # 文献阅读笔记目录
 ├── Material-Collection/           # 原始资料链接汇总（论文、仓库、博客等）
-├── auto-bench-bench/              # Benchmark 与数据管线图谱、abk CLI、资源登记表
+├── atlas/                         # Benchmark 与数据管线图谱、abk CLI、资源登记表
 ├── scripts/
 │   ├── build_index.py             # 自动更新各级 README 索引与引用排行
 │   └── lint_kb.py                 # 检查链接和格式规范
@@ -29,7 +29,7 @@ AutoBench-Knowledge-Base/
 └── AGENTS.md                      # 供 Agent 使用的查阅与维护说明
 ```
 
-快速入口：[`builder-kb/`](./builder-kb/README.zh.md) · [`judge-kb/`](./judge-kb/README.zh.md) · [`Material-Collection/`](./Material-Collection/README.zh.md) · [`auto-bench-bench/`](./auto-bench-bench/README.zh.md)
+快速入口：[`builder-kb/`](./builder-kb/README.zh.md) · [`judge-kb/`](./judge-kb/README.zh.md) · [`Material-Collection/`](./Material-Collection/README.zh.md) · [`atlas/`](./atlas/README.zh.md)
 
 ## 索引结构
 

@@ -1,4 +1,4 @@
-# Data-pipeline tree: the second tree of Auto-Bench-Bench.
+# Data-pipeline tree: the second tree of AutoBench Atlas.
 #
 # It hangs off the benchmark tree (taxonomy.yaml): every group below names a subdomain id from
 # taxonomy.yaml, so both trees share one skeleton (root -> domain -> subdomain). The extra domain

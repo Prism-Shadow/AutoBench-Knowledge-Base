@@ -1,4 +1,4 @@
-# Auto-Bench-Bench
+# AutoBench Atlas
 
 [English](./README.md) | **中文**
 
@@ -17,12 +17,12 @@
 `abk` 只需要 Python 3.9+ 和标准库。
 
 ```bash
-python3 auto-bench-bench/abk/abk.py
-python3 auto-bench-bench/abk/abk.py show osworld swe-bench-verified
-python3 auto-bench-bench/abk/abk.py pipes osworld --open full --verifier exec,state
-python3 auto-bench-bench/abk/abk.py gaps --status frontier --min-cited 2
-python3 auto-bench-bench/abk/abk.py find "computer use" --kind pipe --since 2026-07
-python3 auto-bench-bench/abk/abk.py find --access open --status frontier
+python3 atlas/abk/abk.py
+python3 atlas/abk/abk.py show osworld swe-bench-verified
+python3 atlas/abk/abk.py pipes osworld --open full --verifier exec,state
+python3 atlas/abk/abk.py gaps --status frontier --min-cited 2
+python3 atlas/abk/abk.py find "computer use" --kind pipe --since 2026-07
+python3 atlas/abk/abk.py find --access open --status frontier
 ```
 
 不带命令运行 `abk` 会给出总览，列出全部命令和分面取值。每条输出的第一行是标题，带 `as_of`；最后是 `next:`，给出可以原样运行的后续命令。加 `--json` 可得到结构化输出。给 agent 用的说明见 [`abk/SKILL.md`](./abk/SKILL.md)。

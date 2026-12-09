@@ -1,4 +1,4 @@
-# Auto-Bench-Bench
+# AutoBench Atlas
 
 **English** | [中文](./README.zh.md)
 
@@ -17,12 +17,12 @@ Snapshot of 2026-12-08:
 `abk` needs only Python 3.9+ and the standard library.
 
 ```bash
-python3 auto-bench-bench/abk/abk.py
-python3 auto-bench-bench/abk/abk.py show osworld swe-bench-verified
-python3 auto-bench-bench/abk/abk.py pipes osworld --open full --verifier exec,state
-python3 auto-bench-bench/abk/abk.py gaps --status frontier --min-cited 2
-python3 auto-bench-bench/abk/abk.py find "computer use" --kind pipe --since 2026-07
-python3 auto-bench-bench/abk/abk.py find --access open --status frontier
+python3 atlas/abk/abk.py
+python3 atlas/abk/abk.py show osworld swe-bench-verified
+python3 atlas/abk/abk.py pipes osworld --open full --verifier exec,state
+python3 atlas/abk/abk.py gaps --status frontier --min-cited 2
+python3 atlas/abk/abk.py find "computer use" --kind pipe --since 2026-07
+python3 atlas/abk/abk.py find --access open --status frontier
 ```
 
 Running `abk` with no command prints an overview with every command and facet value. Every output starts with a title line that carries `as_of` and ends with `next:` commands that run as they are. Add `--json` for structured output. The agent-facing reference is [`abk/SKILL.md`](./abk/SKILL.md).

@@ -21,7 +21,7 @@ AutoBench-Knowledge-Base/
 │   ├── experiences/               # Evaluation & auditing experience logs
 │   └── notes/                     # Paper & system reading notes
 ├── Material-Collection/           # Raw source links (papers, repos, blogs, etc.)
-├── auto-bench-bench/              # Benchmark & data-pipeline atlas, abk CLI, asset registry
+├── atlas/                         # Benchmark & data-pipeline atlas, abk CLI, asset registry
 ├── scripts/
 │   ├── build_index.py             # Auto-generates KB README indexes and rankings
 │   └── lint_kb.py                 # Validates schema, links, isolation, and naming
@@ -29,7 +29,7 @@ AutoBench-Knowledge-Base/
 └── AGENTS.md                      # Agent lookup & maintenance guidelines
 ```
 
-Quick links: [`builder-kb/`](./builder-kb/) · [`judge-kb/`](./judge-kb/) · [`Material-Collection/`](./Material-Collection/) · [`auto-bench-bench/`](./auto-bench-bench/README.md)
+Quick links: [`builder-kb/`](./builder-kb/) · [`judge-kb/`](./judge-kb/) · [`Material-Collection/`](./Material-Collection/) · [`atlas/`](./atlas/README.md)
 
 ## Index Hierarchy
 

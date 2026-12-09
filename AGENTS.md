@@ -17,9 +17,9 @@
   - [`judge-kb/experiences/`](judge-kb/experiences/README.md): experience logs from evaluation and judge calibration runs.
   - [`judge-kb/notes/`](judge-kb/notes/README.md): directory storing deep reading notes from the evaluation and auditing perspective.
 - **`Material-Collection/`** — Domain tables ([`Material-Collection/README.md`](Material-Collection/README.md)) listing raw source links (papers, code repos, datasets, blogs).
-- **`auto-bench-bench/`** — Machine-readable atlas of 189 benchmarks and 547 data pipelines (status, launch-table citations, coverage gaps, paper/code/data links), queried with the read-only CLI `abk` ([`auto-bench-bench/README.md`](auto-bench-bench/README.md)):
-  - Before building data or tasks for a benchmark, run `python3 auto-bench-bench/abk/abk.py show <id>` for its card and links, `abk pipes <id>` for pipelines that already produce data for it, and `abk gaps` for benchmarks that have none.
-  - [`auto-bench-bench/abk/SKILL.md`](auto-bench-bench/abk/SKILL.md): every command, filter and facet value; run `abk` with no command for the same overview.
+- **`atlas/`** — Machine-readable atlas of 189 benchmarks and 547 data pipelines (status, launch-table citations, coverage gaps, paper/code/data links), queried with the read-only CLI `abk` ([`atlas/README.md`](atlas/README.md)):
+  - Before building data or tasks for a benchmark, run `python3 atlas/abk/abk.py show <id>` for its card and links, `abk pipes <id>` for pipelines that already produce data for it, and `abk gaps` for benchmarks that have none.
+  - [`atlas/abk/SKILL.md`](atlas/abk/SKILL.md): every command, filter and facet value; run `abk` with no command for the same overview.
 
 ## Maintenance Workflow
 

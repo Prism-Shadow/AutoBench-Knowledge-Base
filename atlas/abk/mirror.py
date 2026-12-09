@@ -37,7 +37,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
-UA = "abk-mirror (Auto-Bench-Bench lab mirror)"
+UA = "abk-mirror (AutoBench Atlas lab mirror)"
 KINDS = ("paper", "code", "data")
 ACCESS = ("open", "partial", "gated", "private")
 # Which ref schemes each field accepts.
@@ -620,7 +620,7 @@ def remote_views(a):
                                      encoding="utf-8")
         ok = sum(1 for r in refs.values() if r["status"] == "ok")
         rows.append(f"| {e['id']} | {e['access']} | {ok}/{len(refs)} |")
-    readme = ["# Auto-Bench-Bench mirror", "",
+    readme = ["# AutoBench Atlas mirror", "",
               f"Built by abk/mirror.py from assets.json; views rebuilt {now()}.", "",
               "- `store/paper/arxiv/<id>.pdf`, `store/code/github/<owner>/<repo>/` (shallow git checkout),",
               "  `store/data/hf/<owner>/<name>/` (snapshot at the revision in the manifest), `store/*/url/`.",
