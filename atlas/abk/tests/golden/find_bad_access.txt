@@ -1,0 +1,4 @@
+$ abk find --access opn
+# exit 2
+# stderr
+error: --access must be one of open, partial, gated, private, none; got 'opn' (did you mean open?)

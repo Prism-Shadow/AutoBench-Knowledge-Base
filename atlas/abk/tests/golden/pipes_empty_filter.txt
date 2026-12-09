@@ -1,0 +1,6 @@
+$ abk pipes osworld --artifact gen
+# exit 0
+pipes osworld  0 of 31 match --artifact gen  sort: open, then newest  as_of 2026-12-08
+  without --artifact: 31
+! no edge cites a source yet; 'mirrors' is curated per pipeline, not verified per edge
+next: abk pipes osworld

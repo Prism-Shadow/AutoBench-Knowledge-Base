@@ -1,0 +1,5 @@
+$ abk pipes osworld --json --limit 2
+# exit 0
+{"schema": "abk/1", "as_of": "2026-12-08", "cmd": "pipes osworld --json --limit 2", "total": 31, "shown": 2, "offset": 0, "truncated": true, "next": ["abk pipes osworld --json --limit 2 --offset 2", "abk show mai-gym hybridcua scalecua-verigen", "abk pipes osworld --open full"], "warnings": ["no edge cites a source yet; 'mirrors' is curated per pipeline, not verified per edge"],
+ "data": [{"kind": "pipe", "id": "mai-gym", "name": "MAI-Gym", "date": "2026-10", "artifact": "env", "source": "synth", "verifier": "state", "open": "full", "sub": "agents.computer", "mirrors": ["mobileworld", "osworld"]},
+  {"kind": "pipe", "id": "hybridcua", "name": "HybridCUA", "date": "2026-09", "artifact": "traj", "source": "synth", "verifier": "state", "open": "full", "sub": "agents.computer", "mirrors": ["osworld"]}]}

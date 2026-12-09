@@ -1,0 +1,12 @@
+$ abk gaps --access open --limit 5
+# exit 0
+gaps --access open  30 of 107 benchmarks have no pipeline (frontier 3 candidate 12 active 15)  sort: status, most cited  as_of 2026-12-08
+  wandr                     frontier  2/9  agents.search          WANDR
+  worldvqa                  frontier  2/9  multimodal.perception  WorldVQA
+  epoch-eci                 frontier  1/9  composite.index        Epoch Capabilities Index (ECI)
+  agenticrl-bench           candidate 0/9  airnd.training         AgenticRL-Bench
+  dacomp                    candidate 0/9  work.data              DAComp
+  … 25 more: abk gaps --access open --limit 5 --offset 5
+! no search ledger yet, so a gap means 'none found so far', not 'none exists'
+! 7 benchmarks in scope carry open kb_align questions (shown on their abk show cards)
+next: abk show wandr worldvqa epoch-eci | abk gaps agents --access open | abk find --sub agents.search --kind pipe

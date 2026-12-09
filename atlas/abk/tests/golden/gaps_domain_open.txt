@@ -1,0 +1,11 @@
+$ abk gaps agents --open full
+# exit 0
+gaps agents  5 of 19 benchmarks have no pipeline matching --open full (frontier 3 active 2); 3 have none at all  sort: status, most cited  as_of 2026-12-08
+  agent-arena frontier  3/9  agents.general         Agent Arena  (3 non-matching pipelines)
+  wandr       frontier  2/9  agents.search          WANDR
+  mcpmark     frontier  1/9  agents.tool            MCPMark  (3 non-matching pipelines)
+  agencybench active    0/9  agents.general         AgencyBench
+  claw-eval   active    0/9  agents.general         Claw-Eval
+! no search ledger yet, so a gap means 'none found so far', not 'none exists'
+! 2 benchmarks in scope carry open kb_align questions (shown on their abk show cards)
+next: abk show agent-arena wandr mcpmark | abk find --sub agents.general --kind pipe

@@ -1,0 +1,6 @@
+$ abk find 'swe verified'
+# exit 0
+find "swe verified"  2 matches  sort: score, then benchmarks first (status, most cited), then pipelines (newest)  as_of 2026-12-08
+  swe-bench-verified archived  → swe-bench-pro coding.swe             SWE-bench Verified
+  sera               2026-01 traj/synth/match/full coding.swe             SERA / Soft-Verified Generation (SVG)
+next: abk show swe-bench-verified sera

@@ -1,0 +1,6 @@
+$ abk pipes mai-gym
+# exit 3
+# stderr
+error: 'mai-gym' is a pipeline; pipes takes benchmark ids
+its benchmarks: mobileworld | osworld
+card: abk show mai-gym

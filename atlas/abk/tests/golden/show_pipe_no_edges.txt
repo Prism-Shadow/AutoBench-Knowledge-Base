@@ -1,0 +1,9 @@
+$ abk show metabench-irt
+# exit 0
+metabench-irt  metabench  [pipe · eval/mined/match/full · infra.autobench]  2024-07  as_of 2026-12-08
+  在 6,875 个模型的作答上用一维 IRT 的 Fisher 信息挑选稀疏题集，A/B 不相交划分并置换选项防记忆
+  https://arxiv.org/abs/2407.12844
+  mirrors: none (not tied to a specific benchmark; cross-domain infrastructure)
+  ! caveat: 与 metabench-harness（arXiv 2609.33411）同名不同作
+  ! open question (kb_align): 与我们的 pipe:metabench-harness（arXiv 2609.33411）同名不同作，匹配时不要合并
+next: abk find --sub infra.autobench --kind pipe

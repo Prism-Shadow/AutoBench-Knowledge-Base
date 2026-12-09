@@ -1,0 +1,45 @@
+$ abk show osworld hle harbor
+# exit 0
+osworld  OSWorld  [bench · frontier · agents.computer]  as_of 2026-12-08
+  在真实桌面操作系统中通过 GUI 完成跨应用长程工作流（2.1 含无网 Offline 子集）
+  version: 2.0 / 2.1（Full Set / Offline Set）；OSWorld-Verified
+  cited_by: anthropic google minimax kimi qwen (5/9 launch tables)
+  url: https://os-world.github.io
+  assets [gated]: paper arxiv:2404.07972 arxiv:2606.29537 · code github:xlang-ai/OSWorld github:xlang-ai/OSWorld-V2 · data github:xlang-ai/OSWorld hf:xlangai/osworld_v2_tasks hf:xlangai/osworld_v2_assets_gated
+    note: v1 / OSWorld-Verified tasks in repo evaluation_examples (Verified is a 2025-07 blog report, no paper); 2.0/2.1 tasks and assets HF gated (auto), pin tag osworld-v2.1, mocked sites from Task-Web/OSWorld-web; VM images (Docker/AWS AMI) and file caches pulled at run time; v2 site osworld-v2.xlang.ai
+  mirror: mirror-host:/data/atlas-mirror/bench/osworld  (ok 4 gated 2; 88.1 MB; as of 2026-12-08)
+    gated: hf:xlangai/osworld_v2_tasks  gated (auto); needs a token with accepted terms
+    gated: hf:xlangai/osworld_v2_assets_gated  gated (manual); needs a token with accepted terms
+  pipelines: 31 (0/31 edges cite a source)
+    artifact: traj 17 env 9 rl 3 eval 1 tool 1
+    verifier: rubric 15 state 10 exec 2 match 2 human 1 sim 1
+    open: paper 10 full 8 code 8 data 5
+  top 3 (open, then newest):
+    mai-gym          2026-10 env/synth/state/full  MAI-Gym
+    hybridcua        2026-09 traj/synth/state/full HybridCUA
+    scalecua-verigen 2026-07 rl/synth/state/full   SCALECUA / VeriGen
+
+hle  Humanity's Last Exam (HLE)  [bench · frontier · reasoning.expert]  as_of 2026-12-08
+  各学科前沿专家出的闭卷难题，是 2026 年引用最广的推理基准
+  version: HLE-Full（2500 题）/ HLE-Diamond（2026-09，1000 题清洗子集）/ with tools / HLE-VL
+  cited_by: anthropic google kimi deepseek glm qwen (6/9 launch tables)
+  url: https://lastexam.ai
+  assets [partial]: paper arxiv:2501.14249 · code github:centerforaisafety/hle · data hf:cais/hle hf:cais/hle-diamond
+    note: HF sets are gated (auto-approve; HLE-Diamond card asks not to redistribute); CAIS keeps a private held-out set for overfitting checks. HLE-Diamond (1000 Qs, 2026-09) has no separate paper. HLE-Verified (arxiv:2602.13964, hf:skylenage-ai/HLE-Verified) is a third-party revision, not official
+  mirror: mirror-host:/data/atlas-mirror/bench/hle  (pending 4; 0.0 MB; as of 2026-12-08)
+  pipelines: 3 (0/3 edges cite a source)
+    artifact: eval 2 tool 1
+    verifier: match 2 exec 1
+    open: data 2 full 1
+  all (open, then newest):
+    harbor           2025-08 tool/procedural/exec/full Harbor (+ Harbor Hub, adapters, registr…
+    hle-verified     2026-02 eval/human/match/data     HLE-Verified
+    hle-construction 2025-01 eval/human/match/data     Humanity's Last Exam (HLE)
+
+harbor  Harbor (+ Harbor Hub, adapters, registry)  [pipe · tool/procedural/exec/full · infra.env]  2025-08  as_of 2026-12-08
+  容器化任务格式与评测/RL rollout 框架（指令+Docker+测试，执行判分）；TB2.0 官方 harness，含 adapter 与 Hub
+  Laude Institute / Terminal-Bench team · https://github.com/harbor-framework/harbor
+  mirrors: terminal-bench (frontier 8/9), swe-bench-pro (frontier 1/9), osworld (frontier 5/9), hle (frontier 6/9), tau-bench (frontier 1/9), bfcl (active 0/9), cybergym (frontier 3/9), livecodebench (active 0/9), aa-lcr (frontier 2/9)  [0/9 edges cite a source]
+  mirrors (archived benchmarks): gaia (archived → browsecomp)
+  ! caveat: Hub 数据集总数未公开，registry.json 可能滞后于 Hub；许多 parity 记录为单次运行；date 为 GitHub 仓库创建时间（笔记未载，补查）
+next: abk pipes osworld --open full | abk find --sub agents.computer --status frontier | abk pipes hle

@@ -1,0 +1,20 @@
+$ abk show 'SWE-bench Pro'
+# exit 0
+swe-bench-pro  SWE-bench Pro  [bench · frontier · coding.swe]  as_of 2026-12-08
+  Scale AI 发布的去污染、更难的 SWE-bench 后继版本
+  cited_by: qwen (1/9 launch tables)
+  url: https://scale.com/leaderboard/swe_bench_pro_public (from assets.yaml)
+  assets [partial]: paper arxiv:2509.16941 arxiv:2610.24206 · code github:scaleapi/SWE-bench_Pro-os · data hf:ScaleAI/SWE-bench_Pro github:scaleapi/SWE-bench_Pro-os
+    note: Public split only: HF default config = V2 (642 tasks), config hard = HARD-51, config v1 = original 731; commercial/held-out sets private (labs.scale.com). V2 images ghcr.io/scaleapi/swe-bench_pro-v2, v1 images Docker Hub jefzda/sweap-images. SWE-Bench Pro Verified (2609.08149) is a third-party variant, not included
+  mirror: mirror-host:/data/atlas-mirror/bench/swe-bench-pro  (pending 4; 0.0 MB; as of 2026-12-08)
+  replaces (archived): swe-bench-verified, swe-bench-multilingual
+  pipelines: 29 (0/29 edges cite a source)
+    artifact: env 20 traj 5 eval 3 tool 1
+    verifier: exec 27 match 1 rubric 1
+    open: paper 11 full 9 data 6 code 3
+  top 3 (open, then newest):
+    programgen     2026-12 env/mined/exec/full  ProgramGen
+    longtail-swe   2026-11 eval/mined/exec/full Longtail-SWE
+    swe-rebench-v2 2026-02 env/mined/exec/full  SWE-rebench V2
+! resolved 'SWE-bench Pro' to swe-bench-pro
+next: abk pipes swe-bench-pro --open full | abk find --sub coding.swe --status frontier

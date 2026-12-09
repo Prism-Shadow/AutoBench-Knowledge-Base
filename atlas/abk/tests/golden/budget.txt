@@ -1,0 +1,15 @@
+$ abk gaps --budget 300
+# exit 0
+gaps  56 of 189 benchmarks have no pipeline (frontier 24 candidate 14 active 18)  sort: status, most cited  as_of 2026-12-08
+  agents-last-exam          frontier  6/9  work.general           Agents' Last Exam
+  frontiercode              frontier  5/9  coding.swe             FrontierCode
+  aa-coding-agent-index     frontier  2/9  composite.index        Artificial Analysis Coding Agent Index
+  aa-index                  frontier  2/9  composite.index        Artificial Analysis Intelligence Index
+  tax-agent-bench           frontier  2/9  work.finance           Tax Agent Bench
+  vals-index                frontier  2/9  composite.index        Vals Index
+  vct                       frontier  2/9  safety.cbrn            Virology Capabilities Test (VCT)
+  … 49 more: abk gaps --budget 300 --offset 7
+  32 pipelines mirror only archived benchmarks: abk gaps --orphans
+! no search ledger yet, so a gap means 'none found so far', not 'none exists'
+! 8 benchmarks in scope carry open kb_align questions (shown on their abk show cards)
+next: abk show agents-last-exam frontiercode aa-coding-agent-index | abk gaps work | abk find --sub work.general --kind pipe

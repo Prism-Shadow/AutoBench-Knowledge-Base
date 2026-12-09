@@ -1,0 +1,8 @@
+$ abk show longctx
+# exit 0
+longctx  Long Context  bench 4 · pipes 11 · gaps 0  as_of 2026-12-08
+  longctx.synthetic        Retrieval & Tracking               bench 2   pipes 5   gaps 0
+    graphwalks mrcr
+  longctx.doc              Long Document Reasoning            bench 2   pipes 6   gaps 0
+    longbench-v2 aa-lcr
+next: abk tree longctx | abk gaps longctx

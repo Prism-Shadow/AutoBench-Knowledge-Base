@@ -1,0 +1,32 @@
+$ abk tree
+# exit 0
+tree  14 domains · 55 subdomains · 189 benchmarks · 547 pipelines · 56 gaps  (per subdomain: bench/pipes/gaps)  as_of 2026-12-08
+  coding       Coding & Software Engineering            bench 19  pipes 68  gaps 5
+    swe 9/28/3 · terminal 1/13/0 · build 3/7/0 · web 3/9/1 · competitive 2/7/0 · function 1/4/1
+  agents       Agents & Tool Use                        bench 19  pipes 219 gaps 3
+    tool 6/68/0 · computer 4/85/0 · search 6/57/1 · general 3/9/2
+  work         Knowledge Work & Professional Domains    bench 38  pipes 37  gaps 19
+    general 10/11/6 · automation 1/2/0 · office 6/6/3 · data 4/0/4 · finance 10/7/5 · legal 2/3/0 · health 3/7/1 · business-sim 2/1/0
+  reasoning    Reasoning & Knowledge                    bench 10  pipes 16  gaps 1
+    expert 3/4/0 · knowledge 2/4/0 · logic 2/6/0 · factuality 3/2/1
+  science      Science & Mathematics                    bench 14  pipes 23  gaps 2
+    math 5/16/0 · agentic 4/2/2 · life 5/5/0
+  airnd        AI R&D & Systems Engineering             bench 18  pipes 20  gaps 6
+    training 6/4/1 · mle 5/9/1 · systems 7/7/4
+  engineering  Engineering & Embodiment                 bench 9   pipes 16  gaps 1
+    cad 3/6/0 · chip 3/5/0 · robotics 3/5/1
+  multimodal   Multimodal Understanding                 bench 21  pipes 43  gaps 6
+    chart 6/9/2 · reasoning 5/12/1 · perception 4/10/2 · video 5/7/1 · gui 1/5/0
+  longctx      Long Context                             bench 4   pipes 11  gaps 0
+    synthetic 2/5/0 · doc 2/6/0
+  language     Core Language Abilities                  bench 6   pipes 19  gaps 0
+    if 2/9/0 · multilingual 3/5/0 · preference 1/5/0
+  cyber        Cybersecurity                            bench 13  pipes 17  gaps 2
+    vuln 4/7/1 · exploit 4/4/0 · range 3/4/1 · secure 2/2/0
+  safety       Safety & Alignment                       bench 14  pipes 8   gaps 7
+    alignment 6/2/3 · robustness 5/5/2 · cbrn 3/1/2
+  composite    Composite Indices                        bench 4   pipes 0   gaps 4
+    index 4/0/4
+  infra        Cross-domain infrastructure              bench 0   pipes 50  gaps 0
+    autobench 0/16/0 · env 0/7/0 · flywheel 0/2/0 · recipe 0/10/0 · framework 0/6/0 · pretrain 0/9/0
+next: abk tree coding | abk gaps --status frontier

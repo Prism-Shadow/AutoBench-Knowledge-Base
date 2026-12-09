@@ -1,0 +1,3151 @@
+{
+ "meta": {
+  "updated": "2026-12-08",
+  "mirror": {
+   "host": "mirror-host",
+   "root": "/data/atlas-mirror"
+  }
+ },
+ "missing": [],
+ "assets": [
+  {
+   "id": "frontier-swe",
+   "code": [
+    "github:Proximal-Labs/frontier-swe-v2",
+    "github:Proximal-Labs/frontier-swe"
+   ],
+   "data": [
+    "github:Proximal-Labs/frontier-swe-v2",
+    "github:Proximal-Labs/frontier-swe"
+   ],
+   "home": "https://www.frontierswe.com/",
+   "access": "open",
+   "note": "No paper (citation points to frontierswe.com/blog/v2). v2 = 34 Harbor tasks in frontier-swe-v2, v1 in frontier-swe; prebuilt images on us-west1-docker.pkg.dev/proximal-core-0/proximal-evals-public, many tasks need GPUs and 20h budgets",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "deepswe",
+   "paper": [
+    "arxiv:2607.07946"
+   ],
+   "code": [
+    "github:datacurve-ai/deep-swe"
+   ],
+   "data": [
+    "github:datacurve-ai/deep-swe",
+    "hf:datacurve/deep-swe"
+   ],
+   "home": "https://deepswe.datacurve.ai",
+   "access": "open",
+   "note": "113 Harbor tasks (v1.1) in the repo tasks/; HF copy is gated (auto-approve click-through); run with Pier (datacurve-ai/pier); prebuilt images on public.ecr.aws (named in each task.toml)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "frontiercode",
+   "home": "https://cognition.com/frontiercode",
+   "access": "private",
+   "note": "Cognition keeps tasks private to avoid contamination; only blog posts (cognition.com/blog/frontier-code, -1.1, -2.0) and one example task. AA-hosted FrontierCode-AA 2.0 (132 tasks) at artificialanalysis.ai/evaluations/frontiercode-2-0, also private. HF uploads by third parties ignored",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "swe-marathon",
+   "paper": [
+    "arxiv:2606.07682"
+   ],
+   "code": [
+    "github:abundant-ai/swe-marathon"
+   ],
+   "data": [
+    "github:abundant-ai/swe-marathon",
+    "hf:rdesai2/swe-marathon"
+   ],
+   "home": "https://www.swe-marathon.org/",
+   "access": "open",
+   "note": "Harbor tasks in repo tasks/; tags v1.0-official / v1.1-official, v1.2 merged on main; HF copy (first author's account) is a June 2026 v1.0 snapshot; needs Modal and some GPU tasks; trial logs in S3 need credentials from authors",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "cursorbench",
+   "paper": [
+    "arxiv:2603.24477"
+   ],
+   "home": "https://cursor.com/cursorbench",
+   "access": "private",
+   "note": "Cursor-internal eval from real Cursor sessions and internal codebases; no task release. Paper is the Composer 2 technical report, which introduces the benchmark; versions 3.x/4.x only documented in the changelog on the site and cursor.com/blog/cursorbench",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "swe-sweep",
+   "paper": [
+    "arxiv:2611.35250"
+   ],
+   "code": [
+    "github:facebookresearch/swe-sweep"
+   ],
+   "data": [
+    "github:facebookresearch/swe-sweep"
+   ],
+   "home": "https://swesweep.com/",
+   "access": "open",
+   "note": "~100 repo tasks (4.1k bugs) in Harbor format under tasks/, hidden test patches and gold fixes ship in the repo; images built locally from per-task Dockerfiles; needs a pinned Harbor revision; public leaderboard submissions not open yet",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "swe-bench-pro",
+   "paper": [
+    "arxiv:2509.16941",
+    "arxiv:2610.24206"
+   ],
+   "code": [
+    "github:scaleapi/SWE-bench_Pro-os"
+   ],
+   "data": [
+    "hf:ScaleAI/SWE-bench_Pro",
+    "github:scaleapi/SWE-bench_Pro-os"
+   ],
+   "home": "https://scale.com/leaderboard/swe_bench_pro_public",
+   "access": "partial",
+   "note": "Public split only: HF default config = V2 (642 tasks), config hard = HARD-51, config v1 = original 731; commercial/held-out sets private (labs.scale.com). V2 images ghcr.io/scaleapi/swe-bench_pro-v2, v1 images Docker Hub jefzda/sweap-images. SWE-Bench Pro Verified (2609.08149) is a third-party variant, not included",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "specengineeringbench",
+   "paper": [
+    "arxiv:2611.32973"
+   ],
+   "code": [
+    "github:TokenWave-AI/SpecEngineeringBench"
+   ],
+   "data": [
+    "hf:Tokenwave-AI/SpecEngineeringBench"
+   ],
+   "home": "https://tokenwave-ai.github.io/SpecEngineeringBench-Page/",
+   "access": "open",
+   "note": "Data is one ~2 GB data.tar.gz (Harbor task packages, two per instance); agent and verifier images are built from source at run time (needs internet during build, Harbor 0.23.0)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "swe-cowork",
+   "paper": [
+    "arxiv:2611.20218"
+   ],
+   "code": [
+    "github:TokenWave-AI/swe-cowork-bench"
+   ],
+   "data": [
+    "hf:Tokenwave-AI/swe-cowork",
+    "github:TokenWave-AI/swe-cowork-bench"
+   ],
+   "home": "https://tokenwave-ai.github.io/swe-cowork-page/",
+   "access": "open",
+   "note": "101 tasks under release/tasks in repo and on HF; 221 digest-pinned images pulled anonymously from harbor.tokenwave.us/release/cowork-bench; simulated colleagues need an LLM API endpoint (default gpt-5.6-terra)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "terminal-bench",
+   "paper": [
+    "arxiv:2601.11868"
+   ],
+   "code": [
+    "github:harbor-framework/terminal-bench",
+    "github:harbor-framework/harbor"
+   ],
+   "data": [
+    "github:harbor-framework/terminal-bench",
+    "hf:harborframework/terminal-bench",
+    "github:harbor-framework/terminal-bench-2-1",
+    "hf:harborframework/terminal-bench-2.1",
+    "hf:harborframework/terminal-bench-3.0"
+   ],
+   "home": "https://www.tbench.ai/",
+   "access": "open",
+   "note": "Continuous benchmark: 3.0/4.0/4.1 are release tags (v3.0.0, v4.0.0, v4.1.0) of harbor-framework/terminal-bench and tags of the HF mirror (gated auto); 2.1 in its own repo; 1.x legacy in terminal-bench-1. Paper covers TB 2.0, no separate 3.x/4.x paper. Task images built/pulled by Harbor at run time",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "programbench",
+   "paper": [
+    "arxiv:2605.03546"
+   ],
+   "code": [
+    "github:facebookresearch/ProgramBench"
+   ],
+   "data": [
+    "hf:programbench/ProgramBench-Tests",
+    "github:facebookresearch/ProgramBench"
+   ],
+   "home": "https://programbench.com",
+   "access": "open",
+   "note": "200 tasks; task metadata in repo src/programbench/data/tasks, behavioural test suites on HF; cleanroom images (binary + docs) on Docker Hub org programbench, tag task_cleanroom_v6; other programbench/* HF datasets are model run results. Vals and others use different scoring",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "nl2repo",
+   "paper": [
+    "arxiv:2512.12730",
+    "arxiv:2611.38050"
+   ],
+   "code": [
+    "github:multimodal-art-projection/NL2RepoBench",
+    "github:TokenWave-AI/NL2Repo-Pro"
+   ],
+   "data": [
+    "github:multimodal-art-projection/NL2RepoBench",
+    "hf:Tokenwave-AI/NL2Repo-Pro"
+   ],
+   "access": "open",
+   "note": "Standard: 104 tasks in repo test_files/, runs OpenHands docker images locally. Pro (NL2Repo-Pro, shares first author, project page tokenwave-ai.github.io/NL2Repo-Pro): 150 tasks, 4.3 GB task archives + 83 GB image archives on HF, images not in any registry",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "vibe-code-bench",
+   "paper": [
+    "arxiv:2603.04601"
+   ],
+   "code": [
+    "github:vals-ai/VibeCodeBench-Openhands-Scaffold"
+   ],
+   "home": "https://www.vals.ai/benchmarks/vibe-code",
+   "access": "partial",
+   "note": "Tasks not released (access plan via Google form); HF vals-ai/vibe_code_bench holds only a score table, not tasks; one example spec/rubric as GitHub gists; generated apps and trajectories in vals-ai/vibe-code-bench-cais-2026-artifacts",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "code-arena-webdev",
+   "data": [
+    "hf:lmarena-ai/arena-webdev-preferences",
+    "hf:lmarena-ai/webdev-arena-preference-10k",
+    "hf:lmarena-ai/leaderboard-dataset"
+   ],
+   "home": "https://arena.ai/leaderboard/code/webdev",
+   "access": "partial",
+   "note": "Live human-vote arena, no fixed task set and no introducing paper. Released data are battle samples (10k 2025 WebDev Arena under a licence agreement; 6.4k 2026 battles from Interaction-as-a-Judge, arXiv 2610.17895) and leaderboard snapshots (config webdev)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "designarena",
+   "home": "https://www.designarena.ai/leaderboard",
+   "access": "private",
+   "note": "Crowd-vote arena, now rebranded Intelligence (redirects to intelligence.ai/leaderboard); no paper, code or data released; HF org designarena has no datasets",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "aa-3d",
+   "code": [
+    "github:ArtificialAnalysis/Stirrup"
+   ],
+   "home": "https://artificialanalysis.ai/evaluations/aa-3d",
+   "access": "private",
+   "note": "55 briefs, three.js scenes rated by a recruited panel (Elo); no download of briefs or votes offered, scenes viewable in AA-3D Explorer; Stirrup is the AA open-source agent harness used to generate scenes; methodology artificialanalysis.ai/methodology/aa-3d",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "codeforces",
+   "paper": [
+    "arxiv:2501.01257"
+   ],
+   "code": [
+    "github:QwenLM/CodeElo"
+   ],
+   "data": [
+    "hf:Qwen/CodeElo"
+   ],
+   "home": "https://codeforces.com",
+   "access": "partial",
+   "note": "No single canonical benchmark: vendor-reported ratings mostly come from in-house simulated contests (e.g. OpenAI arXiv 2502.06807). Refs are CodeElo, the public reproducible implementation; its judging goes through the authors' Codeforces submission service and needs a token granted by email",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "livecodebench",
+   "paper": [
+    "arxiv:2403.07974"
+   ],
+   "code": [
+    "github:LiveCodeBench/LiveCodeBench"
+   ],
+   "data": [
+    "hf:livecodebench/code_generation_lite",
+    "hf:livecodebench/execution-v2",
+    "hf:livecodebench/test_generation"
+   ],
+   "home": "https://livecodebench.github.io",
+   "access": "open",
+   "note": "Pick problem window with release_version (v1-v6) in code_generation_lite; no new release or repo update since mid-2025. LiveCodeBench Pro (arXiv 2506.11928, GavinZhengOI/LiveCodeBench-Pro) is a separate benchmark by other authors, not included",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "aider-polyglot",
+   "code": [
+    "github:Aider-AI/aider"
+   ],
+   "data": [
+    "github:Aider-AI/polyglot-benchmark"
+   ],
+   "home": "https://aider.chat/docs/leaderboards/",
+   "access": "open",
+   "note": "No paper (write-up at aider.chat/2024/12/21/polyglot.html); 225 Exercism exercises in 6 languages; harness is benchmark/ inside the aider repo, runs in a local Docker image",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "toolathlon",
+   "paper": [
+    "arxiv:2510.25726"
+   ],
+   "code": [
+    "github:hkust-nlp/Toolathlon"
+   ],
+   "data": [
+    "github:hkust-nlp/Toolathlon",
+    "hf:hkust-nlp/Toolathlon"
+   ],
+   "home": "https://toolathlon.xyz/",
+   "access": "open",
+   "note": "Toolathlon-Verified (2026-06-30) is the final release in the same repo, no separate paper; tasks in repo tasks/finalpool and on HF (HF copy gated auto); runs pull Docker image lockon0927/toolathlon-task-image and need many MCP service accounts, or use the authors' public eval service",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "mcp-atlas",
+   "paper": [
+    "arxiv:2602.00933"
+   ],
+   "code": [
+    "github:scaleapi/mcp-atlas"
+   ],
+   "data": [
+    "hf:ScaleAI/MCP-Atlas"
+   ],
+   "home": "https://scale.com/leaderboard/mcp_atlas",
+   "access": "partial",
+   "note": "HF release is a 500-task public subset of the 1,000 tasks; the rest is held out for the Scale leaderboard; harness pulls Docker image ghcr.io/scaleapi/mcp-atlas and many of the 36 MCP servers need third-party API keys",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "mcpmark",
+   "paper": [
+    "arxiv:2509.24002"
+   ],
+   "code": [
+    "github:eval-sys/mcpmark"
+   ],
+   "data": [
+    "github:eval-sys/mcpmark"
+   ],
+   "home": "https://mcpmark.ai",
+   "access": "open",
+   "note": "MCPMark Verified (2026-06-12) is the default task set in the repo (tasks/<mcp>/...), no separate paper; older task versions deprecated; needs Notion/GitHub accounts and tokens, Postgres and Playwright via Docker",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "tau-bench",
+   "paper": [
+    "arxiv:2406.12045",
+    "arxiv:2506.07982",
+    "arxiv:2603.04370"
+   ],
+   "code": [
+    "github:sierra-research/tau-bench",
+    "github:sierra-research/tau2-bench"
+   ],
+   "data": [
+    "github:sierra-research/tau2-bench",
+    "github:sierra-research/tau-bench"
+   ],
+   "home": "https://taubench.com",
+   "access": "open",
+   "note": "domain data ships inside the repos; tau2-bench repo now hosts tau3-bench v1.0.x (banking_knowledge domain = tau-Banking from the tau-Knowledge paper 2603.04370) and tau-bench 2.0 (not comparable with 1.x), pin a release tag; user simulator and judges need LLM API keys",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "skillsbench",
+   "paper": [
+    "arxiv:2602.12670"
+   ],
+   "code": [
+    "github:benchflow-ai/skillsbench"
+   ],
+   "data": [
+    "hf:benchflow/skillsbench",
+    "github:benchflow-ai/skillsbench"
+   ],
+   "home": "https://www.skillsbench.ai",
+   "access": "open",
+   "note": "HF dataset is the frozen SkillsBench v1.1 (task dirs with Dockerfiles, skills, verifiers); repo tasks/ is the live set and tasks-extra/ needs credentials; runs in Docker or Modal sandboxes via BenchFlow",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "bfcl",
+   "paper": [
+    "url:https://raw.githubusercontent.com/mlresearch/v267/main/assets/patil25a/patil25a.pdf"
+   ],
+   "code": [
+    "github:ShishirPatil/gorilla"
+   ],
+   "data": [
+    "github:ShishirPatil/gorilla",
+    "hf:gorilla-llm/Berkeley-Function-Calling-Leaderboard"
+   ],
+   "home": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+   "access": "open",
+   "note": "paper is ICML 2025 (PMLR v267, not on arXiv); v3/v4 changes only in Gorilla blog posts; harness in subdir berkeley-function-call-leaderboard, v4 data in its bfcl_eval/data (HF dataset has v3 files only); web-search category needs a SerpAPI key",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "osworld",
+   "paper": [
+    "arxiv:2404.07972",
+    "arxiv:2606.29537"
+   ],
+   "code": [
+    "github:xlang-ai/OSWorld",
+    "github:xlang-ai/OSWorld-V2"
+   ],
+   "data": [
+    "github:xlang-ai/OSWorld",
+    "hf:xlangai/osworld_v2_tasks",
+    "hf:xlangai/osworld_v2_assets_gated"
+   ],
+   "home": "https://os-world.github.io",
+   "access": "gated",
+   "note": "v1 / OSWorld-Verified tasks in repo evaluation_examples (Verified is a 2025-07 blog report, no paper); 2.0/2.1 tasks and assets HF gated (auto), pin tag osworld-v2.1, mocked sites from Task-Web/OSWorld-web; VM images (Docker/AWS AMI) and file caches pulled at run time; v2 site osworld-v2.xlang.ai",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "androidworld",
+   "paper": [
+    "arxiv:2405.14573"
+   ],
+   "code": [
+    "github:google-research/android_world"
+   ],
+   "data": [
+    "github:google-research/android_world"
+   ],
+   "home": "https://google-research.github.io/android_world/",
+   "access": "open",
+   "note": "parameterized tasks are defined in code and instantiated at run time on an Android emulator (AVD) the user sets up; arxiv_hint 2603.07432 is a follow-up RL paper, not the benchmark paper",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "mobileworld",
+   "paper": [
+    "arxiv:2512.19432"
+   ],
+   "code": [
+    "github:Tongyi-MAI/MobileWorld"
+   ],
+   "data": [
+    "github:Tongyi-MAI/MobileWorld",
+    "hf:Tongyi-MAI/MobileWorld"
+   ],
+   "home": "https://tongyi-mai.github.io/MobileWorld/",
+   "access": "open",
+   "note": "201 tasks defined in the repo, HF holds only task_info.csv; runs in a Docker-in-Docker image with rooted AVD snapshots (needs KVM); MCP and agent-user tasks need extra API keys",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "webarena",
+   "paper": [
+    "arxiv:2307.13854",
+    "url:https://openreview.net/pdf?id=94tlGxmqkN"
+   ],
+   "code": [
+    "github:web-arena-x/webarena",
+    "github:ServiceNow/webarena-verified"
+   ],
+   "data": [
+    "github:web-arena-x/webarena",
+    "github:ServiceNow/webarena-verified",
+    "hf:AmineHA/WebArena-Verified"
+   ],
+   "home": "https://webarena.dev",
+   "access": "open",
+   "note": "WebArena-Verified (812 tasks + 258-task hard subset) by ServiceNow, paper at NeurIPS 2025 SEA workshop (OpenReview 94tlGxmqkN); HF dataset is the first author's account, linked from the repo; the self-hosted websites run from Docker images pulled at run time",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "wandr",
+   "paper": [
+    "arxiv:2608.14747"
+   ],
+   "code": [
+    "github:perplexityai/wandr"
+   ],
+   "data": [
+    "hf:perplexity-ai/wandr",
+    "github:perplexityai/wandr"
+   ],
+   "access": "open",
+   "note": "Harbor-format tasks in repo datasets/wandr, source tasks in reference/wandr_tasks; HF has test/smoke splits plus source bundles; third-party source material keeps its own terms; README clone URL ppl-ai/wandr returns 404",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "deepsearchqa",
+   "paper": [
+    "arxiv:2601.20975"
+   ],
+   "data": [
+    "hf:google/deepsearchqa"
+   ],
+   "home": "https://www.kaggle.com/benchmarks/google/dsqa",
+   "access": "open",
+   "note": "900 prompts in one CSV; no GitHub code, the official grader (gemini-2.5-flash autorater prompt) is a Kaggle starter notebook; live-web ground truth may drift",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "browsecomp",
+   "paper": [
+    "arxiv:2504.12516"
+   ],
+   "code": [
+    "github:openai/simple-evals"
+   ],
+   "data": [
+    "url:https://openaipublic.blob.core.windows.net/simple-evals/browse_comp_test_set.csv"
+   ],
+   "home": "https://openai.com/index/browsecomp/",
+   "access": "open",
+   "note": "CSV fields are XOR-encrypted with a per-row canary, decrypt with browsecomp_eval.py; simple-evals is deprecated but keeps the BrowseComp reference implementation",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "widesearch",
+   "paper": [
+    "arxiv:2508.07999"
+   ],
+   "code": [
+    "github:ByteDance-Seed/WideSearch"
+   ],
+   "data": [
+    "hf:ByteDance-Seed/WideSearch"
+   ],
+   "home": "https://widesearch-seed.github.io/",
+   "access": "open",
+   "note": "200 tasks with gold tables as CSV on HF; agents need live web search tools",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "researchrubrics",
+   "paper": [
+    "arxiv:2511.07685"
+   ],
+   "code": [
+    "github:scaleapi/researchrubrics"
+   ],
+   "data": [
+    "hf:ScaleAI/researchrubrics"
+   ],
+   "access": "open",
+   "note": "prompts and rubrics in processed_data.jsonl; grading uses an LLM judge",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "browsecomp-zh",
+   "paper": [
+    "arxiv:2504.19314"
+   ],
+   "code": [
+    "github:PALIN2018/BrowseComp-ZH"
+   ],
+   "data": [
+    "github:PALIN2018/BrowseComp-ZH",
+    "hf:PALIN2018/BrowseComp-ZH"
+   ],
+   "access": "open",
+   "note": "289 questions, encrypted; decrypt script and canary inside the files; AGI-Eval-Official/BrowseComp-ZH-revised is a third-party revision, not official",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "agent-arena",
+   "home": "https://arena.ai/leaderboard/agent",
+   "access": "private",
+   "note": "Arena (ex-LMArena) ranks agents from in-the-wild Agent Mode usage via causal tracing; no paper, code or data released; methodology blog at arena.ai/blog/agent-arena-methodology",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "claw-eval",
+   "paper": [
+    "arxiv:2604.06132"
+   ],
+   "code": [
+    "github:claw-eval/claw-eval"
+   ],
+   "data": [
+    "hf:claw-eval/Claw-Eval",
+    "github:claw-eval/claw-eval"
+   ],
+   "home": "https://claw-eval.github.io",
+   "access": "open",
+   "note": "v1.1.0, 300 tasks; full fixtures (incl. videos) only on HF (also on ModelScope); web tasks need a search API key; grading uses LLM judges",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "agencybench",
+   "paper": [
+    "arxiv:2601.11044"
+   ],
+   "code": [
+    "github:GAIR-NLP/AgencyBench"
+   ],
+   "data": [
+    "hf:GAIR/AgencyBench",
+    "github:GAIR-NLP/AgencyBench"
+   ],
+   "home": "https://agencybench.opensii.ai",
+   "access": "open",
+   "note": "AgencyBench-V2 (138 tasks) is current, HF also keeps v1; ACL 2026 version at aclanthology.org/2026.acl-long.337; game/frontend scenarios pull Docker image ghcr.io/agent-infra/sandbox",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "agents-last-exam",
+   "paper": [
+    "arxiv:2606.05405"
+   ],
+   "code": [
+    "github:rdi-berkeley/agents-last-exam"
+   ],
+   "data": [
+    "hf:agents-last-exam/agents-last-exam",
+    "hf:agents-last-exam/agents-last-exam-data"
+   ],
+   "home": "https://agents-last-exam.org",
+   "access": "partial",
+   "note": "v1.1 = 122 tasks; task cards + input files public, reference/ground-truth outputs gated (hf agents-last-exam/agents-last-exam-reference, manual approval); VM/QEMU images (hf agents-last-exam/ale-images-qcow2) needed at run time; leaderboard at /leaderboard",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "gdpval",
+   "paper": [
+    "arxiv:2510.04374"
+   ],
+   "code": [
+    "github:ArtificialAnalysis/Stirrup"
+   ],
+   "data": [
+    "hf:openai/gdpval"
+   ],
+   "home": "https://openai.com/index/gdpval/",
+   "access": "partial",
+   "note": "Only the 220-task gold subset is public (full set 1,320 tasks internal); OpenAI grader is hosted at evals.openai.com, no grader code; GDPval v2 (long-horizon) is OpenAI-internal; GDPval-AA (artificialanalysis.ai/evaluations/gdpval-aa) runs the 220 public tasks in AA's Stirrup harness with Elo scoring",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "aa-briefcase",
+   "code": [
+    "github:ArtificialAnalysis/Stirrup"
+   ],
+   "data": [
+    "hf:ArtificialAnalysis/AA-Briefcase-Lite"
+   ],
+   "home": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+   "access": "partial",
+   "note": "No paper; the 4 scored scenarios (91 tasks) are private; HF AA-Briefcase-Lite is one week of a 5th illustrative scenario (not scored); Stirrup is the agent harness AA uses",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "apex-agents",
+   "paper": [
+    "arxiv:2601.14242"
+   ],
+   "code": [
+    "github:Mercor-Intelligence/archipelago"
+   ],
+   "data": [
+    "hf:mercor/apex-agents-v1.1",
+    "hf:mercor/apex-agents"
+   ],
+   "home": "https://www.mercor.com/apex/apex-agents-leaderboard/",
+   "access": "gated",
+   "note": "HF datasets gated (accept terms, auto-approve), evaluation-only licence (no training/scraping); v1.1 = 240 tasks run as Harbor world containers (hub.harborframework.com/datasets/mercor/apex-agents-1-1), harness now shipped inside the dataset; v1.0 = 480 tasks",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "jobbench",
+   "paper": [
+    "arxiv:2605.26329"
+   ],
+   "code": [
+    "github:Job-Bench/job-bench-eval"
+   ],
+   "data": [
+    "hf:JobBench/job-bench"
+   ],
+   "home": "https://job-bench.github.io/",
+   "access": "open",
+   "note": "HF has main (65 tasks) and easy (63 tasks) splits with reference files and rubrics; paper describes 130 tasks across 35 occupations",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "remote-labor-index",
+   "paper": [
+    "arxiv:2510.26787"
+   ],
+   "code": [
+    "github:centerforaisafety/rli_evaluation_platform"
+   ],
+   "data": [
+    "hf:cais/rli-public-set"
+   ],
+   "home": "https://www.remotelabor.ai",
+   "access": "partial",
+   "note": "Only the 10-project public set is released; the other 230 scored projects are private; the repo is a human-evaluation web platform, not an agent harness; example AI deliverables at hf cais/rli-example-deliverables",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "gdpx",
+   "home": "https://gdpx.semianalysis.com/",
+   "access": "private",
+   "note": "SemiAnalysis v1.0, 206 tasks in 11 domains from 14 data partners; tasks private, about one public sample task per domain plus rollouts viewable on the site only; no paper, code or downloadable data (blog: newsletter.semianalysis.com/p/gdpx-measuring-frontier-model-capabilities)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "lifeval",
+   "paper": [
+    "arxiv:2611.06687"
+   ],
+   "home": "https://openai.com/index/lifeval/",
+   "access": "private",
+   "note": "OpenAI-internal eval built from real ChatGPT conversations/memories; no public task data or code found",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "frontiercowork",
+   "paper": [
+    "arxiv:2611.41685"
+   ],
+   "code": [
+    "github:nf202/FrontierCowork"
+   ],
+   "data": [
+    "github:nf202/FrontierCowork"
+   ],
+   "home": "https://frontiercowork.github.io/",
+   "access": "partial",
+   "note": "120 Harbor task packages in the repo; business/engineering/media tasks (56) need prebuilt runtime images (~21 GiB, placeholder registry) not yet hosted, some with redistribution-licence limits; office/research/communication tasks build from per-task Dockerfiles",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "theagentcompany",
+   "paper": [
+    "arxiv:2412.14161"
+   ],
+   "code": [
+    "github:TheAgentCompany/TheAgentCompany"
+   ],
+   "data": [
+    "github:TheAgentCompany/TheAgentCompany"
+   ],
+   "home": "https://the-agent-company.com",
+   "access": "open",
+   "note": "175 tasks in repo, each also published as a Docker image; needs self-hosted GitLab/ownCloud/Plane/RocketChat server images with pre-baked data (30+ GB disk)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "automationbench",
+   "paper": [
+    "arxiv:2604.18934"
+   ],
+   "code": [
+    "github:zapier/AutomationBench"
+   ],
+   "data": [
+    "github:zapier/AutomationBench"
+   ],
+   "home": "https://zapier.com/benchmarks",
+   "access": "partial",
+   "note": "Repo (MIT, v1.0.6) ships the 600-task public set + 200 simple tasks; the official Zapier leaderboard scores a held-out private set; AutomationBench-AA at artificialanalysis.ai/evaluations/automationbench-aa",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "officeqa-pro",
+   "paper": [
+    "arxiv:2603.08655"
+   ],
+   "code": [
+    "github:databricks/officeqa"
+   ],
+   "data": [
+    "hf:databricks/officeqa",
+    "hf:databricks/officeqa-pro-v2"
+   ],
+   "access": "gated",
+   "note": "HF datasets gated (auto-approve) to keep answer keys off the web; v1 = OfficeQA Pro 133 / Full 246 questions on U.S. Treasury Bulletins (databricks/officeqa); v2 = Pro V2 90 questions on a separate federal-accounts corpus",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "gdp-pdf",
+   "paper": [
+    "arxiv:2607.11192"
+   ],
+   "code": [
+    "github:surge-ai/gdp-pdf"
+   ],
+   "home": "https://surgehq.ai/benchmarks/gdp-pdf",
+   "access": "partial",
+   "note": "Surge AI, 100 tasks; official HF dataset surgeai/GDP.pdf linked from paper/repo returns 401 (private or removed) as of check; repo has only 2 sample tasks; HF Oitaaa/GDP.pdf and similar are unverified third-party mirrors",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "spreadsheetbench",
+   "paper": [
+    "arxiv:2406.14991",
+    "arxiv:2606.29955"
+   ],
+   "code": [
+    "github:RUCKBReasoning/SpreadsheetBench",
+    "github:RUCKBReasoning/SpreadsheetBench-2"
+   ],
+   "data": [
+    "hf:KAKA22/SpreadsheetBench-v2",
+    "hf:KAKA22/SpreadsheetBench",
+    "github:RUCKBReasoning/SpreadsheetBench"
+   ],
+   "home": "https://spreadsheetbench.github.io/",
+   "access": "open",
+   "note": "v2 (NeurIPS 2026) on HF KAKA22/SpreadsheetBench-v2 incl. the 2026-12 Verified release; v1 912 tasks in repo data/ and Verified-400 on HF KAKA22/SpreadsheetBench; recalc input/golden files before eval",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "aa-analystagent",
+   "code": [
+    "github:ArtificialAnalysis/Stirrup"
+   ],
+   "home": "https://artificialanalysis.ai/evaluations/aa-analyst-agent",
+   "access": "private",
+   "note": "80 questions / 14 domains, privately held question set; only AA's Stirrup harness is public; no paper",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "evocowork",
+   "paper": [
+    "arxiv:2610.14828"
+   ],
+   "code": [
+    "github:DeepThinkingZhouLiu/cowork-evolution-benchmark"
+   ],
+   "data": [
+    "github:DeepThinkingZhouLiu/cowork-evolution-benchmark"
+   ],
+   "access": "open",
+   "note": "Release cowork-evo-240-v0.5: 240 Harbor packages with references and judges; splits Feedback 90 / Selection 30 / Final 120; images built from per-task Dockerfiles",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "omegause-officeval",
+   "paper": [
+    "arxiv:2607.27155"
+   ],
+   "code": [
+    "github:baidu-frontier-research/OmegaUse-OfficeVal"
+   ],
+   "data": [
+    "hf:baidu-frontier-research/OmegaUse-OfficeVal"
+   ],
+   "home": "https://omegause-officeval.github.io/",
+   "access": "open",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "dacomp",
+   "paper": [
+    "arxiv:2512.04324"
+   ],
+   "code": [
+    "github:ByteDance-Seed/DAComp"
+   ],
+   "data": [
+    "hf:DAComp/dacomp-da",
+    "hf:DAComp/dacomp-da-eval",
+    "hf:DAComp/dacomp-da-zh",
+    "hf:DAComp/dacomp-da-zh-eval",
+    "hf:DAComp/dacomp-de",
+    "hf:DAComp/dacomp-de-gold",
+    "hf:DAComp/dacomp-de-zh"
+   ],
+   "access": "open",
+   "note": "DA = open-ended analysis subset (rubrics in -eval sets), DE = data-engineering subset (gold in dacomp-de-gold); -zh = Chinese versions; project page da-comp.github.io returned 404 at check",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "dabstep",
+   "paper": [
+    "arxiv:2506.23719"
+   ],
+   "data": [
+    "hf:adyen/DABstep"
+   ],
+   "home": "https://huggingface.co/spaces/adyen/DABstep",
+   "access": "partial",
+   "note": "Answers public only for the dev split; the main (default) split answers are hidden and scored by submitting to the HF Space leaderboard; baseline code lives in the Space (no GitHub repo)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "tableagent-bench",
+   "paper": [
+    "url:https://raw.githubusercontent.com/mlresearch/v306/main/assets/huang26cf/huang26cf.pdf"
+   ],
+   "code": [
+    "github:201983290498/TableAgentBench"
+   ],
+   "data": [
+    "github:201983290498/TableAgentBench"
+   ],
+   "home": "https://201983290498.github.io/TableAgentBench/",
+   "access": "open",
+   "note": "ICML 2026 paper 'How Far Can LLM Agents Reason with Tables?' (PMLR v306 huang26cf, no arXiv version found); tables and samples.json under dataset/ in the repo",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "tsrbench",
+   "paper": [
+    "arxiv:2601.18744"
+   ],
+   "code": [
+    "github:tianyi-lab/TSRBench"
+   ],
+   "data": [
+    "hf:umd-zhou-lab/TSRBench"
+   ],
+   "home": "https://tsrbench.github.io/",
+   "access": "open",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "finance-agent",
+   "paper": [
+    "arxiv:2508.00828"
+   ],
+   "code": [
+    "github:vals-ai/finance-agent-v2",
+    "github:vals-ai/finance-agent"
+   ],
+   "data": [
+    "hf:vals-ai/finance_agent",
+    "hf:vals-ai/finance_agent_benchmark"
+   ],
+   "home": "https://www.vals.ai/benchmarks/fabv2-1",
+   "access": "partial",
+   "note": "v2/v2.1: only 27 public samples (HF vals-ai/finance_agent, repo data/public.csv); 450 private-validation (licence) and 449 test questions held private; v1 public 50 on HF finance_agent_benchmark; tools hit Tavily/SEC EDGAR at run time; no separate v2 paper",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "frontier-finance",
+   "paper": [
+    "arxiv:2608.11683"
+   ],
+   "code": [
+    "github:samaya-ai/frontier-finance"
+   ],
+   "data": [
+    "hf:samaya-ai/FrontierFinance"
+   ],
+   "access": "gated",
+   "note": "Samaya AI, 220 queries + 11,543 rubrics, evaluated with an adapted Finance Agent v2 harness; HF dataset gated (auto-approve) although the repo calls it public; not the same-name Kensho benchmark (arXiv 2604.05912, hf kensho/frontierfinance)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "tax-agent-bench",
+   "code": [
+    "github:vals-ai/tax-agent-bench"
+   ],
+   "data": [
+    "hf:vals-ai/tax_agent_bench"
+   ],
+   "home": "https://www.vals.ai/benchmarks/tax_agent_bench",
+   "access": "partial",
+   "note": "No paper; only a public sample (repo data/public.json, HF questions.csv) released, scored set held out",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "banker-tool-bench",
+   "paper": [
+    "arxiv:2604.11304"
+   ],
+   "code": [
+    "github:Handshake-AI-Research/bankertoolbench"
+   ],
+   "data": [
+    "hf:handshake-ai-research/bankertoolbench"
+   ],
+   "home": "https://joinhandshake.com/research/benchmarks/bankertool-bench/",
+   "access": "open",
+   "note": "100 tasks; paper results are v1.0, later versions in the repo version history",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "emb",
+   "data": [
+    "hf:vals-ai/emb",
+    "github:vals-ai/emb-public-dataset"
+   ],
+   "home": "https://www.vals.ai/benchmarks/emb-v1-1",
+   "access": "partial",
+   "note": "No paper or harness; only public sample tasks (repo has one task M003 in scratch/template variants with checks); scored set private",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "corpfin",
+   "code": [
+    "github:vals-ai/corp-fin-vals-sdk"
+   ],
+   "home": "https://www.vals.ai/benchmarks/corp_fin_v2",
+   "access": "private",
+   "note": "CorpFin v2 (credit-agreement long-context QA): 858-question test set private, private validation sold under licence, 20-question public validation only by email request; SDK repo has no data; archived on Vals (saturated)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "prbench",
+   "paper": [
+    "arxiv:2511.11562"
+   ],
+   "code": [
+    "github:scaleapi/PRBench"
+   ],
+   "data": [
+    "hf:ScaleAI/PRBench"
+   ],
+   "home": "https://scale.com/research/prbench",
+   "access": "open",
+   "note": "Splits finance / legal (1,100 tasks total) plus finance_hard (300) / legal_hard (250)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "vals-finance-index",
+   "home": "https://www.vals.ai/benchmarks/finance_index",
+   "access": "partial",
+   "note": "Composite index: Finance Agent v2.1 + EMB v1.1 (weight 1.6) and Tax Agent Bench (0.5); no own data (hf vals-ai/finance_index only lists component tasks); see the finance-agent, emb, tax-agent-bench entries",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "finch",
+   "paper": [
+    "arxiv:2512.13168"
+   ],
+   "code": [
+    "github:FinWorkBench/Finch"
+   ],
+   "data": [
+    "hf:FinWorkBench/Finch"
+   ],
+   "access": "open",
+   "note": "Judge preprocessing relies on xlwings + local MS Excel; preprocessed model outputs are on Google Drive (link in repo README)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "bizfinbench",
+   "paper": [
+    "arxiv:2505.19457",
+    "arxiv:2601.06401"
+   ],
+   "code": [
+    "github:HiThink-Research/BizFinBench",
+    "github:HiThink-Research/BizFinBench.v2"
+   ],
+   "data": [
+    "hf:HiThink-Research/BizFinBench.v2",
+    "hf:HiThink-Research/BizFinBench"
+   ],
+   "home": "https://hithink-research.github.io/BizFinBench.v2/",
+   "access": "open",
+   "note": "v2 offline cn/en task files on HF; the online asset-allocation track is a live evaluation (results at ainvest.com/llm-portfolio), not downloadable",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "harvey-lab",
+   "code": [
+    "github:harveyai/harvey-labs"
+   ],
+   "data": [
+    "github:harveyai/harvey-labs"
+   ],
+   "home": "https://www.vals.ai/benchmarks/hlab",
+   "access": "partial",
+   "note": "No paper (blog: harvey.ai/blog/introducing-harveys-legal-agent-benchmark); repo (MIT) has ~2,000 public tasks + lab-core harness; HLAB-Vals 1.1 and LAB-AA v1.1 (artificialanalysis.ai/evaluations/harvey-lab-aa) score a 120-task private holdout",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "legal-research-bench",
+   "code": [
+    "github:vals-ai/legal-research-bench"
+   ],
+   "data": [
+    "hf:vals-ai/legal_research"
+   ],
+   "home": "https://www.vals.ai/benchmarks/legal_research",
+   "access": "partial",
+   "note": "No paper; only a public sample (HF questions.csv, repo data/public.json), scored set private; tools call CourtListener/Tavily at run time",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "healthbench",
+   "paper": [
+    "arxiv:2505.08775",
+    "arxiv:2604.27470"
+   ],
+   "code": [
+    "github:openai/simple-evals"
+   ],
+   "data": [
+    "hf:openai/healthbench",
+    "hf:openai/healthbench-professional"
+   ],
+   "home": "https://openai.com/index/healthbench/",
+   "access": "open",
+   "note": "simple-evals is the reference implementation for original HealthBench; HealthBench Professional (arXiv 2604.27470) is reported with an internal grader, no official external implementation; data carries a canary string, do not publish examples",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "mentalhealthbench",
+   "paper": [
+    "url:https://cdn.openai.com/ctf-cdn/MentalHealthBench_A_Comprehensive_Benchmark_of_AI_Capabilities_in_Realistic_Mental_Health_Conversations.pdf"
+   ],
+   "data": [
+    "url:https://cdn.openai.com/ctf-cdn/OAI_MentalHealthBench.zip"
+   ],
+   "home": "https://openai.com/index/introducing-mentalhealthbench/",
+   "access": "partial",
+   "note": "OpenAI, 2026-09; 1,215 conversations + 5,262 rubric criteria (2.1 MB zip); no official grader code (paper describes the GPT-5.6 Sol grader); HF MercuriusDream/MentalHealthBench is a third-party re-upload",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "medxpertqa",
+   "paper": [
+    "arxiv:2501.18362"
+   ],
+   "code": [
+    "github:TsinghuaC3I/MedXpertQA"
+   ],
+   "data": [
+    "hf:TsinghuaC3I/MedXpertQA"
+   ],
+   "home": "https://medxpertqa.github.io",
+   "access": "open",
+   "note": "HF configs Text (2,455) and MM (2,005, with images)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "vending-bench",
+   "paper": [
+    "arxiv:2502.15840"
+   ],
+   "home": "https://andonlabs.com/evals/vending-bench-2",
+   "access": "private",
+   "note": "Andon Labs has not released the environment; Vending-Bench 2 and Vending-Bench Arena have no paper (blog/leaderboard only); open reimplementations such as ProsusAI/vending-bench are third-party",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "yc-bench",
+   "paper": [
+    "arxiv:2604.01212"
+   ],
+   "code": [
+    "github:collinear-ai/yc-bench"
+   ],
+   "data": [
+    "github:collinear-ai/yc-bench"
+   ],
+   "home": "https://collinear-ai.github.io/yc-bench/",
+   "access": "open",
+   "note": "Procedurally generated simulation (seeds + TOML presets in repo), no static task files; HF collinear-ai/yc-bench (gated) holds only a job runner; arXiv 2604.02378 'YC Bench' is an unrelated forecasting benchmark",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "hle",
+   "paper": [
+    "arxiv:2501.14249"
+   ],
+   "code": [
+    "github:centerforaisafety/hle"
+   ],
+   "data": [
+    "hf:cais/hle",
+    "hf:cais/hle-diamond"
+   ],
+   "home": "https://lastexam.ai",
+   "access": "partial",
+   "note": "HF sets are gated (auto-approve; HLE-Diamond card asks not to redistribute); CAIS keeps a private held-out set for overfitting checks. HLE-Diamond (1000 Qs, 2026-09) has no separate paper. HLE-Verified (arxiv:2602.13964, hf:skylenage-ai/HLE-Verified) is a third-party revision, not official",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "critpt",
+   "paper": [
+    "arxiv:2509.26574"
+   ],
+   "code": [
+    "github:CritPt-Benchmark/CritPt"
+   ],
+   "data": [
+    "hf:CritPt-Benchmark/CritPt",
+    "github:CritPt-Benchmark/CritPt"
+   ],
+   "home": "https://critpt.com",
+   "access": "partial",
+   "note": "70 test challenges public without answers; scoring only via grading server run with Artificial Analysis (complete 70-problem batches). Deployed version is v2 (https://artificialanalysis.ai/evaluations/critpt-v2)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "gpqa-diamond",
+   "paper": [
+    "arxiv:2311.12022"
+   ],
+   "code": [
+    "github:idavidrein/gpqa"
+   ],
+   "data": [
+    "hf:Idavidrein/gpqa",
+    "github:idavidrein/gpqa"
+   ],
+   "access": "gated",
+   "note": "Diamond = 198-question gpqa_diamond config; HF dataset gated (terms); repo ships dataset.zip password-protected (password in README) to deter crawling",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "mmlu-pro",
+   "paper": [
+    "arxiv:2406.01574"
+   ],
+   "code": [
+    "github:TIGER-AI-Lab/MMLU-Pro"
+   ],
+   "data": [
+    "hf:TIGER-Lab/MMLU-Pro"
+   ],
+   "access": "open",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "supergpqa",
+   "paper": [
+    "arxiv:2502.14739"
+   ],
+   "code": [
+    "github:SuperGPQA/SuperGPQA"
+   ],
+   "data": [
+    "hf:m-a-p/SuperGPQA"
+   ],
+   "home": "https://supergpqa.github.io",
+   "access": "open",
+   "note": "model responses in hf:m-a-p/SuperGPQA-Records; leaderboard is HF space m-a-p/SuperGPQA",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "arc-agi",
+   "paper": [
+    "arxiv:1911.01547",
+    "arxiv:2505.11831",
+    "arxiv:2603.24621"
+   ],
+   "code": [
+    "github:arcprize/ARC-AGI",
+    "github:arcprize/ARC-AGI-3-Agents",
+    "github:arcprize/arc-agi-benchmarking"
+   ],
+   "data": [
+    "github:arcprize/ARC-AGI-2",
+    "github:fchollet/ARC-AGI"
+   ],
+   "home": "https://arcprize.org",
+   "access": "partial",
+   "note": "public training/eval tasks only; semi-private and fully-private test sets held by ARC Prize. ARC-AGI-3 interactive games are served via arcprize.org API / arc-agi toolkit (API key, more games with registration), not a static download. arcprize/ARC-AGI is the ARC-AGI-3 toolkit; v1/v2 public eval also mirrored as hf:arcprize/arc_agi_v{1,2}_public_eval",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "bbeh",
+   "paper": [
+    "arxiv:2502.19187"
+   ],
+   "code": [
+    "github:google-deepmind/bbeh"
+   ],
+   "data": [
+    "github:google-deepmind/bbeh",
+    "hf:BBEH/bbeh"
+   ],
+   "access": "open",
+   "note": "GitHub repo is archived (read-only); full set 4520 examples, BBEH-mini 460. HF org BBEH is run by a paper author",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "simpleqa",
+   "paper": [
+    "arxiv:2509.07968",
+    "arxiv:2411.04368"
+   ],
+   "code": [
+    "github:openai/simple-evals"
+   ],
+   "data": [
+    "hf:google/simpleqa-verified",
+    "url:https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv"
+   ],
+   "home": "https://www.kaggle.com/benchmarks/deepmind/simpleqa-verified",
+   "access": "open",
+   "note": "SimpleQA Verified (1000 Qs, Google DeepMind) has no own repo; leaderboard on Kaggle. simple-evals and the CSV are the original OpenAI SimpleQA",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "aa-omniscience",
+   "paper": [
+    "arxiv:2511.13029"
+   ],
+   "data": [
+    "hf:ArtificialAnalysis/AA-Omniscience-Public-v1.1",
+    "hf:ArtificialAnalysis/AA-Omniscience-Public"
+   ],
+   "home": "https://artificialanalysis.ai/evaluations/omniscience",
+   "access": "partial",
+   "note": "only a 10% public subset (v1.1: 300 of 3000 Qs); the other 90% kept private by Artificial Analysis; no official eval code",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "facts",
+   "paper": [
+    "arxiv:2501.03200",
+    "arxiv:2512.10791"
+   ],
+   "data": [
+    "hf:google/FACTS-grounding-public"
+   ],
+   "home": "https://www.kaggle.com/benchmarks/google/facts",
+   "access": "partial",
+   "note": "FACTS suite = Grounding v2 + Parametric + Search + Multimodal, each with public and private splits; only the Grounding public split is on HF, other public splits via Kaggle; no official GitHub code",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "riemannbench",
+   "paper": [
+    "arxiv:2604.06802"
+   ],
+   "home": "https://surgehq.ai/benchmarks/riemann-bench",
+   "access": "private",
+   "note": "fully private benchmark by design (paper states so); only paper and results page are public",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "frontiermath",
+   "paper": [
+    "arxiv:2411.04872"
+   ],
+   "home": "https://epoch.ai/frontiermath",
+   "access": "partial",
+   "note": "problems unpublished (Tiers 1-4, OpenAI-funded; Epoch keeps a holdout); only sample problems readable at https://epoch.ai/frontiermath/tiers-1-4/benchmark-problems (no download). Open Problems and Erdős (Lean) tracks have own pages on epoch.ai; no official code or dataset repo",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "matharena-apex",
+   "paper": [
+    "arxiv:2505.23281",
+    "arxiv:2605.00674"
+   ],
+   "code": [
+    "github:eth-sri/matharena"
+   ],
+   "data": [
+    "hf:MathArena/apex_2025",
+    "hf:MathArena/apex-shortlist"
+   ],
+   "home": "https://matharena.ai/apex/",
+   "access": "open",
+   "note": "Apex itself is introduced in a blog page (home), papers are the MathArena platform papers; apex_2025 = 12 problems (SMT ones now released), shortlist = 47; data CC BY-NC-SA 4.0",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "hmmt",
+   "code": [
+    "github:eth-sri/matharena"
+   ],
+   "data": [
+    "hf:MathArena/hmmt_feb_2026",
+    "hf:MathArena/hmmt_feb_2025",
+    "hf:MathArena/hmmt_nov_2025"
+   ],
+   "home": "https://www.hmmt.org",
+   "access": "open",
+   "note": "competition, no paper; HF sets are MathArena's curation (CC BY-NC-SA 4.0), older years hmmt_feb_2023/2024 also on MathArena HF; harness paper arxiv:2505.23281",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "imo-bench",
+   "paper": [
+    "arxiv:2511.01846"
+   ],
+   "code": [
+    "github:google-deepmind/superhuman"
+   ],
+   "data": [
+    "github:google-deepmind/superhuman"
+   ],
+   "home": "https://imobench.github.io",
+   "access": "open",
+   "note": "data in imobench/ folder: answerbench(_v2).csv, proofbench(_v2).csv, gradingbench.csv, lean_proof_bench(_v2).csv; repo also holds other DeepMind projects",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "terminal-bench-science",
+   "code": [
+    "github:harbor-framework/terminal-bench-science",
+    "github:harbor-framework/harbor"
+   ],
+   "data": [
+    "github:harbor-framework/terminal-bench-science",
+    "hf:harborframework/terminal-bench-science",
+    "hf:harborframework/terminal-bench-science-lfs"
+   ],
+   "home": "https://www.terminal-bench-science.ai/",
+   "access": "open",
+   "note": "no paper found; tasks are Docker environments built at run time, large inputs pulled from the -lfs HF mirror at build; main HF mirror is gated (auto). Release v0.1.0 tag, Zenodo snapshot doi:10.5281/zenodo.22110253 (888 MB zip); repo now lists 97 tasks",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "scicode",
+   "paper": [
+    "arxiv:2407.13168"
+   ],
+   "code": [
+    "github:scicode-bench/SciCode"
+   ],
+   "data": [
+    "hf:SciCode1/SciCode",
+    "github:scicode-bench/SciCode"
+   ],
+   "home": "https://scicode-bench.github.io",
+   "access": "open",
+   "note": "numeric test targets test_data.h5 come from a Google Drive folder linked in the README; SciCode-Verified (arxiv:2608.04975) is a third-party fix",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "vals-science-index",
+   "home": "https://www.vals.ai/benchmarks/science_index",
+   "access": "partial",
+   "note": "v1 (2026-10-16) = equal-weight mean of BioMysteryBench, MysteryMechanism and Terminal-Bench-Science, run by Vals AI; hf:vals-ai/science_index holds only a leaderboard stub (no tasks); MysteryMechanism tasks not publicly released; see biomysterybench and terminal-bench-science entries for data",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "frontierphysics",
+   "paper": [
+    "arxiv:2611.06910"
+   ],
+   "code": [
+    "github:benchflow-ai/benchflow"
+   ],
+   "home": "https://www.benchflow.ai/frontierphysics",
+   "access": "partial",
+   "note": "56-task set not found publicly: benchflow-ai/FrontierPhysics returns 404, author copy wenjun-ke/FrontierPhysics is a Jul 2026 snapshot with 2 tasks; verifiers/reference values withheld; HF benchflow/frontierphysics-* are per-task input mirrors only",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "lab-bench",
+   "paper": [
+    "arxiv:2407.10362",
+    "arxiv:2604.09554"
+   ],
+   "code": [
+    "github:Future-House/LAB-Bench",
+    "github:EdisonScientific/labbench2"
+   ],
+   "data": [
+    "hf:futurehouse/lab-bench",
+    "hf:EdisonScientific/labbench2"
+   ],
+   "access": "partial",
+   "note": "LAB-Bench public set is ~80%, 20% private test held back; LABBench2 (~1900 tasks) HF dataset is gated (auto) and moved from futurehouse to EdisonScientific org",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "biomysterybench",
+   "data": [
+    "hf:Anthropic/BioMysteryBench-full",
+    "hf:Anthropic/BioMysteryBench-preview"
+   ],
+   "home": "https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench",
+   "access": "gated",
+   "note": "blog only, no paper or official harness; full set (90 problems, v11 2026-07) gated with eval-only terms, 5-problem preview open; data.zip per problem, tools/BLAST DBs fetched by the agent",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "bixbench",
+   "paper": [
+    "arxiv:2503.00096"
+   ],
+   "code": [
+    "github:Future-House/BixBench"
+   ],
+   "data": [
+    "hf:futurehouse/BixBench"
+   ],
+   "home": "https://www.futurehouse.org/research-announcements/bixbench",
+   "access": "open",
+   "note": "205 Qs over 60 data capsules, run in a Docker image; successor BixBench3 (github:EdisonScientific/BixBench3, gated hf:EdisonScientific/BixBench3, inputs in GCS buckets) is separate",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "latchbio",
+   "paper": [
+    "arxiv:2602.09063"
+   ],
+   "code": [
+    "github:latchbio/latch-eval-tools"
+   ],
+   "data": [
+    "github:latchbio/scbench",
+    "github:latchbio/scbench-long",
+    "github:latchbio/spatialbench",
+    "github:latchbio/spatialbench-long",
+    "github:latchbio/epibench",
+    "github:latchbio/variantbench",
+    "github:latchbio/metagenomicsbench",
+    "github:latchbio/txbench-antibody-discovery",
+    "github:latchbio/txbench-pp",
+    "github:latchbio/txbench-oligo-discovery",
+    "github:latchbio/biosecbench-surveillance",
+    "github:latchbio/biosecbench-function",
+    "github:latchbio/oncologybench"
+   ],
+   "home": "https://benchmarks.bio/results/v1/",
+   "access": "partial",
+   "note": "Capabilities v1 index on benchmarks.bio now averages 13 benchmarks (not 11); each repo releases only a small public sample of evals, full sets withheld; paper covers scBench only; task data snapshots downloaded at run time",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "binder-design",
+   "paper": [
+    "url:https://www-cdn.anthropic.com/30bf50e22a01388bb29bf077ee3f244531594b7a.pdf"
+   ],
+   "data": [
+    "hf:Anthropic/claude-protein-binder-design"
+   ],
+   "home": "https://www.anthropic.com/research/Claude-accelerates-protein-design",
+   "access": "partial",
+   "note": "scoring needs wet-lab synthesis and SPR/BLI at CROs (Adaptyv Bio, Twist), not reproducible offline; HF release has protocol prompts + 1440 designs + assay data (~10 GB data/, 74.5 GB structure tier, 1.2 GB prompts zip); 24 h single-target vs 48 h multi-target campaigns; follow-up hf:Anthropic/scorpion-toxin-binder-design",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "posttrainbench",
+   "paper": [
+    "arxiv:2603.08640"
+   ],
+   "code": [
+    "github:aisa-group/PostTrainBench"
+   ],
+   "data": [
+    "github:aisa-group/PostTrainBench"
+   ],
+   "home": "https://posttrainbench.com/",
+   "access": "open",
+   "note": "Task = post-train base LLMs on 6 downstream evals (AIME25, Arena-Hard writing, GPQA, GSM8K, HealthBench Easy, HumanEval); eval sets and base models are pulled from HF at run time. v1.1 (2026-07, anti-cheat) and v1.2 (2026-09, BFCL dropped, multi-seed, Harbor adapter) are blog releases on the site, same repo. 'Lite' variant not found on site or repo. hf:aisa-group/PostTrainBench-Trajectories holds agent traces only",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "frontierrsi",
+   "code": [
+    "github:abundant-ai/frontier-rsi"
+   ],
+   "data": [
+    "github:abundant-ai/frontier-rsi"
+   ],
+   "home": "https://frontier-rsi.org/",
+   "access": "partial",
+   "note": "By Abundant AI; no paper. Repo has 8 of 27 Harbor tasks (2 per area: pre-training, post-training, inference, GPU kernels), with hidden eval data under tests/; other 19 tasks private. v1.1 (2026-11/12) updated 4 public tasks in place. Needs H100s; trajectories on oddish.app share pages",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "rsi-infra-bench",
+   "code": [
+    "github:DAGroup-PKU/ResearchBoost-Agent"
+   ],
+   "data": [
+    "github:DAGroup-PKU/ResearchBoost-Agent"
+   ],
+   "home": "https://ai4ai-for-anything.github.io/blog/rsi-infra-bench/",
+   "access": "open",
+   "note": "PKU DAGroup ResearchBoost 'RSI-Infra Bench Preview' (2026-11-17): 8 training-speedup Harbor tasks on the repo's `bench` branch (not default main); Docker images are built on site from upstream code. No paper yet (tech report promised). arxiv hint 2611.24395 is a different benchmark (RSIBench-Infra, GenSI-THUAIR, 20 tasks, github GenSI-THUAIR/RSIBench-Infra), not linked",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "nanogpt-speedrun",
+   "paper": [
+    "arxiv:2506.22419"
+   ],
+   "code": [
+    "github:KellerJordan/modded-nanogpt",
+    "github:facebookresearch/llm-speedrunner"
+   ],
+   "data": [
+    "github:facebookresearch/llm-speedrunner"
+   ],
+   "home": "https://github.com/KellerJordan/modded-nanogpt",
+   "access": "open",
+   "note": "Community speedrun record history lives in modded-nanogpt; 2506.22419 (Meta, CC-BY-NC) turns it into an agent benchmark with per-record hints in data/. FineWeb tokens downloaded at run time; needs 8xH100. Vendor system-card numbers use their own internal harness variants",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "vals-rsi-index",
+   "home": "https://vals.ai/benchmarks/rsi_index",
+   "access": "private",
+   "note": "Vals AI private eval, 4 tasks (enwik8 compression, LM training, judge-harness engineering, post-training on Finance Agent v2) with hidden/held-out test sets; no paper or code. hf:vals-ai/rsi_index only lists task ids for the leaderboard (no task data)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "agenticrl-bench",
+   "code": [
+    "github:eigent-ai/agenticrl-bench"
+   ],
+   "data": [
+    "github:eigent-ai/agenticrl-bench",
+    "hf:EigentAI/agenticrl-bench"
+   ],
+   "home": "https://agenticrl-bench.env-lab.ai/",
+   "access": "open",
+   "note": "22 Harbor tasks (19 verifiable, 3 open-ended on 4xH200) plus run logs; technical report is a web page only (no arXiv). HF snapshot is gated (auto-approve). Not the same as Agent^2 RL-Bench (2604.10547)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "mls-bench-lite",
+   "paper": [
+    "arxiv:2605.08678"
+   ],
+   "code": [
+    "github:Imbernoulli/MLS-Bench"
+   ],
+   "data": [
+    "github:Imbernoulli/MLS-Bench"
+   ],
+   "home": "https://mls-bench.com/leaderboard",
+   "access": "open",
+   "note": "Lite = 30-task subset of MLS-Bench's 140 tasks, defined by task_names in harbor run-*-lite.yaml configs (no separate dataset). External packages/data fetched by `mlsbench fetch`; prebuilt task images on Docker Hub (bohanlyu2022/mlsbench-harbor-*)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "mle-bench",
+   "paper": [
+    "arxiv:2410.07095"
+   ],
+   "code": [
+    "github:openai/mle-bench"
+   ],
+   "home": "https://openai.com/index/mle-bench/",
+   "access": "gated",
+   "note": "75 Kaggle competitions (Lite = 22 low-complexity); raw data must be downloaded via Kaggle API with an account and per-competition rule acceptance (~3.3TB full, 158GB lite), then split by the repo's prepare scripts. 'Revised' variant seen in OpenAI system cards is not publicly released; repo promises a v2 in openai/frontier-evals (not there yet)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "paperbench",
+   "paper": [
+    "arxiv:2504.01848"
+   ],
+   "code": [
+    "github:openai/frontier-evals"
+   ],
+   "data": [
+    "github:openai/frontier-evals"
+   ],
+   "home": "https://openai.com/index/paperbench/",
+   "access": "open",
+   "note": "Repo openai/preparedness was renamed to openai/frontier-evals (project/paperbench). Paper data stored with git-LFS under project/paperbench/data (not fetched by default). Code-Dev is a lighter variant in the same paper/repo (grades code-development rubric only, no reproduction run). Some papers need an HF token (Llama-2, ImageNet) and an OpenAI key",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "verifierbench",
+   "paper": [
+    "arxiv:2610.28679"
+   ],
+   "code": [
+    "github:DwanZhang-AI/verifier-suite"
+   ],
+   "data": [
+    "hf:Catherine1213/VerifierBench"
+   ],
+   "home": "https://verifierbench.github.io/",
+   "access": "open",
+   "note": "Dataset linked from the official repo (pinned revision). Replay builds native envs at run time (tau2-bench, AgentDojo, AppWorld, 47 SWE Docker images; ~100GiB). Different from opencompass/VerifierBench (CompassVerifier)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "re-bench",
+   "paper": [
+    "arxiv:2411.15114"
+   ],
+   "code": [
+    "github:METR/RE-Bench"
+   ],
+   "data": [
+    "github:METR/RE-Bench"
+   ],
+   "home": "https://metr.org/blog/2024-11-22-evaluating-r-d-capabilities-of-llms/",
+   "access": "open",
+   "note": "7 METR AI R&D tasks in METR Task Standard (run with Vivaria). Repo (formerly METR/ai-rd-tasks) is archived and marked deprecated; some solution files are in password-protected zips (password given in README); please keep out of training data",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "pmpp-hard",
+   "code": [
+    "github:SinatrasC/pmpp-hard"
+   ],
+   "data": [
+    "github:SinatrasC/pmpp-hard"
+   ],
+   "access": "open",
+   "note": "69 GPU-kernel tasks (60 CUDA, 8 Triton, 1 CUTLASS) run with Verifiers in task-specific Docker images (built locally); targets Blackwell sm_120/sm_100. No paper. hf:sinatras/pmpp-hard holds agent traces only. Per BenchLM, vendor-reported scores (Thinking Machines) use an adapted version with unpublished fixes",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "frontiercs",
+   "paper": [
+    "arxiv:2512.15699",
+    "arxiv:2610.29932"
+   ],
+   "code": [
+    "github:FrontierCS/Frontier-CS",
+    "github:FrontierCS/FrontierCS-2"
+   ],
+   "data": [
+    "github:FrontierCS/FrontierCS-2",
+    "hf:FrontierCS2/FrontierCS-2-assets",
+    "hf:FrontierCS/Frontier-CS"
+   ],
+   "home": "https://frontier-cs.org/",
+   "access": "partial",
+   "note": "FCS2 = 48 public tasks (each repo task dir has judge + datasets; images built via the Pumpkin launcher, third-party files from FrontierCS-2-assets); a private set of 100+ tasks is withheld. FCI = FrontierCS Capabilities Index (IRT-style score on the site). v1 problems on hf:FrontierCS/Frontier-CS; runs on hf:FrontierCS2/FrontierCS-2-runs",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "flashinfer-bench",
+   "paper": [
+    "arxiv:2601.00227"
+   ],
+   "code": [
+    "github:flashinfer-ai/flashinfer-bench"
+   ],
+   "data": [
+    "hf:flashinfer-ai/flashinfer-trace"
+   ],
+   "home": "https://bench.flashinfer.ai/",
+   "access": "open",
+   "note": "FlashInfer-Trace dataset (kernel definitions + real workloads, git-LFS) is the official dataset per README; clone with GIT_LFS_SKIP_SMUDGE for metadata only",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "sol-execbench",
+   "paper": [
+    "arxiv:2603.19173"
+   ],
+   "code": [
+    "github:NVIDIA/SOL-ExecBench"
+   ],
+   "data": [
+    "hf:nvidia/SOL-ExecBench",
+    "hf:flashinfer-ai/flashinfer-trace"
+   ],
+   "home": "https://research.nvidia.com/benchmarks/sol-execbench",
+   "access": "open",
+   "note": "Repo download script pulls both nvidia/SOL-ExecBench and FlashInfer-Trace into data/. SOL-Score is computed against B200 roofline; timings need B200",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "kernelbench",
+   "paper": [
+    "arxiv:2502.10517"
+   ],
+   "code": [
+    "github:ScalingIntelligence/KernelBench"
+   ],
+   "data": [
+    "hf:ScalingIntelligence/KernelBench",
+    "github:ScalingIntelligence/KernelBench"
+   ],
+   "home": "https://scalingintelligence.stanford.edu/blogs/kernelbench/",
+   "access": "open",
+   "note": "Problems ship in repo KernelBench/ and on HF (HF updated to v0.1; repo main keeps evolving, v0.1 tag exists). Many third-party variants (KernelBench-X, kernelbench.com Hard/Mega) are separate",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "tritonbench",
+   "paper": [
+    "arxiv:2502.14752"
+   ],
+   "code": [
+    "github:thunlp/TritonBench"
+   ],
+   "data": [
+    "github:thunlp/TritonBench",
+    "hf:LiShangZ/tritonbench_g",
+    "hf:LiShangZ/tritonbench_t"
+   ],
+   "access": "open",
+   "note": "Two channels: TritonBench-G (GitHub kernels) and TritonBench-T (PyTorch-aligned ops); HF copies by co-author Shangzhan Li (linked from README). Not to be confused with meta-pytorch/tritonbench (operator perf suite)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "multikernelbench",
+   "paper": [
+    "arxiv:2507.17773"
+   ],
+   "code": [
+    "github:wzzll123/MultiKernelBench"
+   ],
+   "data": [
+    "github:wzzll123/MultiKernelBench"
+   ],
+   "access": "open",
+   "note": "Reference operators ship in repo (reference/); backends for CUDA, Triton, AscendC etc. need matching hardware",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "benchcad",
+   "paper": [
+    "arxiv:2605.10865"
+   ],
+   "code": [
+    "github:BenchCAD/BenchCAD-main",
+    "github:BenchCAD-org/benchcad-2-main"
+   ],
+   "data": [
+    "hf:BenchCAD/BenchCAD",
+    "hf:BenchCAD/benchcad-2.0-core",
+    "hf:BenchCAD/benchcad-2.0-public"
+   ],
+   "home": "https://benchcad.com",
+   "access": "gated",
+   "note": "v1 data open; 2.0/2.1 Core (100 cases) is HF gated manual (request via benchcad.com/access.html), Public set gated auto; pin harness tag v2.1; no 2.x paper; with/without-tools scores on the site refer to a 1,000-file v1 subset; sandbox runs in Docker",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "cadgenbench",
+   "code": [
+    "github:huggingface/cadgenbench"
+   ],
+   "data": [
+    "hf:HuggingAI4Engineering/cadgenbench-data"
+   ],
+   "home": "https://huggingface.co/spaces/HuggingAI4Engineering/CADGenBench",
+   "access": "partial",
+   "note": "no paper found; drawing-to-STEP generation and STEP editing; inputs public, ground truth in the private cadgenbench-data-gt, scoring only on the leaderboard Space",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "parametric-cad-bench",
+   "paper": [
+    "arxiv:2611.02659"
+   ],
+   "code": [
+    "github:gNucleus-AI/freecad-validator"
+   ],
+   "home": "https://cadbench.ai",
+   "access": "open",
+   "note": "paper is v3 (100 tasks), no v1/v2 papers found; tasks published only on the Harbor registry (hub.harborframework.com, gnucleus-ai/cad-bench v3), not on HF/GitHub; HF gnucleus-ai/cad-gen-freecad-bench* hold run results only; pinned FreeCAD env",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "eebench",
+   "home": "https://eebench.org",
+   "access": "private",
+   "note": "atopile EEBench V1; tasks held out and never published, no paper/code/data; held-out runs by emailing atopile, self-serve submission and a public sample set only announced",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "analog-design-bench",
+   "paper": [
+    "arxiv:2609.33356"
+   ],
+   "code": [
+    "github:Arcadia-1/analog-design-bench"
+   ],
+   "data": [
+    "github:Arcadia-1/analog-design-bench",
+    "hf:Arcadia-2026/analog-design-bench"
+   ],
+   "home": "https://analog-design-bench.tokenzhang.com",
+   "access": "open",
+   "note": "50 SKY130/ngspice tasks in Harbor format (release analog-design-bench-v2) with per-task Dockerfiles and verifier tests; content CC BY-NC 4.0; companion study repo Arcadia-1/analog-design-bench-code-a-chip",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "razavi-bench",
+   "paper": [
+    "arxiv:2611.20935"
+   ],
+   "code": [
+    "github:Arcadia-1/razavi-bench"
+   ],
+   "data": [
+    "github:Arcadia-1/razavi-bench",
+    "hf:Arcadia-2026/razavi-bench"
+   ],
+   "home": "https://razavi-bench.tokenzhang.com",
+   "access": "open",
+   "note": "50 multimodal questions adapted from Razavi's SSC Magazine articles; licence allows local non-commercial evaluation only, no redistribution or training; graded by an LLM judge",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "erqa",
+   "paper": [
+    "arxiv:2503.20020"
+   ],
+   "code": [
+    "github:embodiedreasoning/ERQA"
+   ],
+   "data": [
+    "github:embodiedreasoning/ERQA"
+   ],
+   "access": "open",
+   "note": "introduced in the Gemini Robotics report (which links this repo); 400 MCQs in data/erqa.tfrecord (~91 MB) inside the repo; HF copies such as FlagEval/ERQA are third-party",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "robodojo",
+   "paper": [
+    "arxiv:2607.04434"
+   ],
+   "code": [
+    "github:RoboDojo-Benchmark/RoboDojo",
+    "github:XPolicyLab/XPolicyLab"
+   ],
+   "data": [
+    "hf:RoboDojo-Benchmark/RoboDojo"
+   ],
+   "home": "https://robodojo-benchmark.com",
+   "access": "open",
+   "note": "Sim part: 42 Isaac Sim tasks, assets and eval layouts on HF (pull latest per RoboDojo Verified notice); policies plug in via XPolicyLab; 18 real-robot tasks need hardware or the cloud eval; official listings via cloud submission",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "embodied-first-exam",
+   "paper": [
+    "arxiv:2611.12177"
+   ],
+   "code": [
+    "github:mll-lab-nu/embodied-first-exam"
+   ],
+   "data": [
+    "github:mll-lab-nu/embodied-first-exam",
+    "hf:MLL-Lab/embodied-first-exam-public"
+   ],
+   "home": "https://www.embodied-first-exam.ai",
+   "access": "open",
+   "note": "Harbor tasks in the repo (35 suites, 1,156 tasks); large task files on HF pinned by sha256, per-folder licences; per-suite simulator Docker images built locally, some need an NVIDIA GPU; MLL-Lab/embodied-exam-data holds site media only",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "chartography",
+   "paper": [
+    "arxiv:2608.10677"
+   ],
+   "code": [
+    "github:surge-ai/chartography"
+   ],
+   "data": [
+    "hf:surgeai/Chartography-harbor"
+   ],
+   "home": "https://surgehq.ai/benchmarks/chartography",
+   "access": "partial",
+   "note": "Only 2 of 100 tasks public (Harbor format); repo README points to hf surgeai/chartography for the full set but it returns 401, full set via benchmarks@surgehq.ai despite the paper saying all tasks are released. Vendor reports cite no-tools and with-Python settings",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "charxiv",
+   "paper": [
+    "arxiv:2406.18521"
+   ],
+   "code": [
+    "github:princeton-nlp/CharXiv"
+   ],
+   "data": [
+    "hf:princeton-nlp/CharXiv"
+   ],
+   "home": "https://charxiv.github.io",
+   "access": "partial",
+   "note": "Validation split (1,000 charts) has answers and is what vendors report (Reasoning Questions); test split answers are null/withheld. Official code uses images.zip from the HF repo",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "omnidocbench",
+   "paper": [
+    "arxiv:2412.07626"
+   ],
+   "code": [
+    "github:opendatalab/OmniDocBench"
+   ],
+   "data": [
+    "hf:opendatalab/OmniDocBench"
+   ],
+   "home": "https://opendatalab.com/omnidocbench",
+   "access": "open",
+   "note": "v1.5 lives on branch v1_5 of both the GitHub repo and the HF dataset; main is now v1.6/v1.7 (more pages, new matching), scores not comparable across versions. HF main ~1.6 GB",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "mka",
+   "paper": [
+    "arxiv:2611.25228"
+   ],
+   "code": [
+    "github:ArtificialAnalysis/Stirrup"
+   ],
+   "data": [
+    "hf:google/multimodal-knowledge-agent"
+   ],
+   "home": "https://artificialanalysis.ai/evaluations/mka",
+   "access": "partial",
+   "note": "200 tasks are private (run by Artificial Analysis); HF repo holds only 10 showcase tasks with inputs and rubrics. Stirrup is AA's general agent harness used for MKA runs, not an MKA-specific runner",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "ocrbench",
+   "paper": [
+    "arxiv:2305.07895",
+    "arxiv:2501.00321"
+   ],
+   "code": [
+    "github:Yuliang-Liu/MultimodalOCR"
+   ],
+   "data": [
+    "hf:echo840/OCRBench",
+    "hf:ling99/OCRBench_v2"
+   ],
+   "home": "https://99franklin.github.io/ocrbench_v2/",
+   "access": "partial",
+   "note": "v1 and v2 code both in the MultimodalOCR repo; v2 public set (10k QA) on HF and Google Drive, but the v2 leaderboard uses a private 1,500-image test set that is not downloadable",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "vidore-v3",
+   "paper": [
+    "arxiv:2407.01449",
+    "arxiv:2601.08620"
+   ],
+   "code": [
+    "github:illuin-tech/vidore-benchmark"
+   ],
+   "data": [
+    "hf:vidore/vidore_v3_hr",
+    "hf:vidore/vidore_v3_finance_en",
+    "hf:vidore/vidore_v3_finance_fr",
+    "hf:vidore/vidore_v3_industrial",
+    "hf:vidore/vidore_v3_pharmaceuticals",
+    "hf:vidore/vidore_v3_computer_science",
+    "hf:vidore/vidore_v3_energy",
+    "hf:vidore/vidore_v3_physics"
+   ],
+   "home": "https://huggingface.co/collections/vidore/vidore-benchmark-v3",
+   "access": "partial",
+   "note": "8 of 10 V3 datasets public (also *_mteb_format copies); 2 held-out English sets (nuclear regulation, telecom) are private and run by the MTEB team. Retriever eval now goes through MTEB task \"ViDoRe (v3)\"; arXiv 2407.01449 is the ColPali paper that introduced ViDoRe v1",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "mmmu",
+   "paper": [
+    "arxiv:2311.16502",
+    "arxiv:2409.02813"
+   ],
+   "code": [
+    "github:MMMU-Benchmark/MMMU"
+   ],
+   "data": [
+    "hf:MMMU/MMMU_Pro",
+    "hf:MMMU/MMMU"
+   ],
+   "home": "https://mmmu-benchmark.github.io",
+   "access": "open",
+   "note": "One repo holds eval code for both (mmmu/ and mmmu-pro/ folders); MMMU-Pro has standard (10 options) and vision configs; MMMU test answers were released 2026-02-12",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "zerobench",
+   "paper": [
+    "arxiv:2502.09696"
+   ],
+   "code": [
+    "github:jonathan-roberts1/zerobench"
+   ],
+   "data": [
+    "hf:jonathan-roberts1/zerobench"
+   ],
+   "home": "https://zerobench.github.io",
+   "access": "gated",
+   "note": "HF dataset is gated (auto-approved terms); v3 on main, v2 on branch v2; jonathan-roberts1/zerobench_no_answers is an ungated copy without answers",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "babyvision",
+   "paper": [
+    "arxiv:2601.06521"
+   ],
+   "code": [
+    "github:UniPat-AI/BabyVision"
+   ],
+   "data": [
+    "hf:UnipatAI/BabyVision"
+   ],
+   "home": "https://unipat.ai/benchmarks/BabyVision",
+   "access": "open",
+   "note": "Main track is MLLM eval; a separate generation track uses hf UnipatAI/BabyVision-Gen (data zip also in the repo)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "mathvision",
+   "paper": [
+    "arxiv:2402.14804"
+   ],
+   "code": [
+    "github:mathllm/MATH-V"
+   ],
+   "data": [
+    "hf:MathLLMs/MathVision"
+   ],
+   "home": "https://mathllm.github.io/mathvision/",
+   "access": "open",
+   "note": "Full test (3,040) and testmini (304) splits; check which split a report uses",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "seephys",
+   "paper": [
+    "arxiv:2505.19099",
+    "arxiv:2605.09266"
+   ],
+   "code": [
+    "github:AI4Phys/SeePhys",
+    "github:AI4Phys/SeePhy-Pro"
+   ],
+   "data": [
+    "hf:SeePhys/SeePhys",
+    "hf:Kun-Xiang/SeePhysPro"
+   ],
+   "home": "https://seephys.github.io",
+   "access": "open",
+   "note": "SeePhys Pro is a separate paper/repo/dataset (level1-3 configs, test/testmini); Pro project page https://seephyspro.github.io",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "perceptionbench",
+   "paper": [
+    "arxiv:2607.24957"
+   ],
+   "code": [
+    "github:MoonshotAI/PerceptionBench"
+   ],
+   "data": [
+    "hf:moonshotai/PerceptionBench"
+   ],
+   "access": "open",
+   "note": "Moonshot AI; 3,000 open-ended questions judged by GPT-oss-120B; CC BY-NC 4.0",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "worldvqa",
+   "paper": [
+    "arxiv:2602.02537"
+   ],
+   "code": [
+    "github:MoonshotAI/WorldVQA"
+   ],
+   "data": [
+    "hf:moonshotai/WorldVQA"
+   ],
+   "home": "https://worldvqa2026.github.io/WorldVQA/",
+   "access": "open",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "blueprint-bench",
+   "paper": [
+    "arxiv:2509.25229"
+   ],
+   "code": [
+    "github:AndonLabs/Blueprint-Bench-generation"
+   ],
+   "home": "https://andonlabs.com/evals/blueprint-bench-2",
+   "access": "private",
+   "note": "Apartment photo sets are held by Andon Labs (contact research@andonlabs.com); the archived repo is v1 prediction code with a single example house. Version 2 (agent-only, 50 apartments) has no separate paper or public code",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "realworldqa",
+   "paper": [
+    "arxiv:2403.20330"
+   ],
+   "code": [
+    "github:MMStar-Benchmark/MMStar"
+   ],
+   "data": [
+    "hf:xai-org/RealworldQA",
+    "hf:Lin-Chen/MMStar"
+   ],
+   "home": "https://mmstar-benchmark.github.io",
+   "access": "open",
+   "note": "Two benchmarks merged; RealWorldQA (xAI, ~765 images, CC BY-ND 4.0) has no paper or code, only the Grok-1.5V announcement; paper/code listed are MMStar's",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "lvbench",
+   "paper": [
+    "arxiv:2406.08035"
+   ],
+   "code": [
+    "github:zai-org/LVBench"
+   ],
+   "data": [
+    "hf:zai-org/LVBench"
+   ],
+   "home": "https://lvbench.github.io",
+   "access": "open",
+   "note": "HF holds only annotations (video_info.meta.jsonl); the long videos must be fetched from YouTube by ID with the repo's download.sh, some may be unavailable (repo and HF org renamed from THUDM)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "videomme",
+   "paper": [
+    "arxiv:2405.21075",
+    "arxiv:2604.05015"
+   ],
+   "code": [
+    "github:MME-Benchmarks/Video-MME",
+    "github:MME-Benchmarks/Video-MME-v2"
+   ],
+   "data": [
+    "hf:lmms-eval/Video-MME",
+    "hf:MME-Benchmarks/Video-MME-v2"
+   ],
+   "home": "https://video-mme.github.io/home_page.html",
+   "access": "open",
+   "note": "Large video zips, v1 ~101 GB (900 videos + subtitles; HF repo renamed from lmms-lab/Video-MME) and v2 ~105 GB (800 videos in 40 zips); academic use only. v2 site https://video-mme-v2.netlify.app",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "mmvu",
+   "paper": [
+    "arxiv:2501.12380"
+   ],
+   "code": [
+    "github:yale-nlp/MMVU"
+   ],
+   "data": [
+    "hf:yale-nlp/MMVU"
+   ],
+   "home": "https://mmvu-benchmark.github.io",
+   "access": "partial",
+   "note": "HF repo ~1 GB including videos; public split is validation (what vendors report); test set is hidden, scored by the authors on request",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "video-mmmu",
+   "paper": [
+    "arxiv:2501.13826"
+   ],
+   "code": [
+    "github:EvolvingLMMs-Lab/VideoMMMU"
+   ],
+   "data": [
+    "hf:lmms-eval/VideoMMMU"
+   ],
+   "home": "https://videommmu.github.io",
+   "access": "gated",
+   "note": "HF dataset gated (auto-approve, CC BY-NC-SA, non-commercial checkboxes), ~13.5 GB; renamed from lmms-lab/VideoMMMU",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "mediastormbench-cameralog",
+   "paper": [
+    "arxiv:2611.32172"
+   ],
+   "code": [
+    "github:MediaStorm-Tech/MediaStormBench"
+   ],
+   "data": [
+    "hf:mediatech-tech/MediaStormBench"
+   ],
+   "home": "https://tech.ysjf.com/mediastormbench/",
+   "access": "open",
+   "note": "Data is the CameraLogBench/ subfolder of the HF repo (~300 GB, includes original Log videos plus 1920px WebP frames); HF org name (mediatech-tech) differs from the GitHub org but is linked from the official repo",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "screenspot-pro",
+   "paper": [
+    "arxiv:2504.07981"
+   ],
+   "code": [
+    "github:likaixin2000/ScreenSpot-Pro-GUI-Grounding"
+   ],
+   "data": [
+    "hf:likaixin/ScreenSpot-Pro"
+   ],
+   "home": "https://gui-agent.github.io/grounding-leaderboard/",
+   "access": "open",
+   "note": "HF dataset ~3.4 GB of high-resolution screenshots",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "graphwalks",
+   "data": [
+    "hf:openai/graphwalks"
+   ],
+   "home": "https://openai.com/index/gpt-4-1/",
+   "access": "open",
+   "note": "OpenAI release with the GPT-4.1 launch; no paper and no official harness (prompt format and grading snippet are in the HF card); two parquets, <=128K and 256K-1M",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "mrcr",
+   "paper": [
+    "arxiv:2409.12640"
+   ],
+   "data": [
+    "hf:openai/mrcr"
+   ],
+   "home": "https://openai.com/index/gpt-4-1/",
+   "access": "open",
+   "note": "MRCR was introduced in Google's Michelangelo paper; openai/mrcr (2/4/8-needle, up to 1M tokens, ~1.4 GB) is OpenAI's open version, no official code. Google's own \"MRCR v2\" numbers may use internal data not found public",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "longbench-v2",
+   "paper": [
+    "arxiv:2412.15204"
+   ],
+   "code": [
+    "github:THUDM/LongBench"
+   ],
+   "data": [
+    "hf:zai-org/LongBench-v2"
+   ],
+   "home": "https://longbench2.github.io",
+   "access": "open",
+   "note": "Repo holds both LongBench v1 and v2; HF dataset renamed from THUDM/LongBench-v2",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "aa-lcr",
+   "data": [
+    "hf:ArtificialAnalysis/AA-LCR"
+   ],
+   "home": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning",
+   "access": "open",
+   "note": "No paper or code; 100 questions in CSV plus document text in extracted_text/AA-LCR_extracted-text.zip. v1.1 (Sep 2026) fixed 16 answer keys and added a judge prompt; v1.0 kept at revision bdae010",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "ifbench",
+   "paper": [
+    "arxiv:2507.02833"
+   ],
+   "code": [
+    "github:allenai/IFBench"
+   ],
+   "data": [
+    "hf:allenai/IFBench_test",
+    "hf:allenai/IFBench_multi-turn"
+   ],
+   "access": "open",
+   "note": "58 OOD constraints on held-out WildChat prompts; test jsonl also in repo data/. ODC-BY licence. IF-RLVR training data (allenai/IF_multi_constraints_upto5) is separate",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "multichallenge",
+   "paper": [
+    "arxiv:2501.17399"
+   ],
+   "code": [
+    "github:ekwinox117/multi-challenge"
+   ],
+   "data": [
+    "hf:ScaleAI/MultiChallenge",
+    "github:ekwinox117/multi-challenge"
+   ],
+   "home": "https://labs.scale.com/leaderboard/multichallenge",
+   "access": "open",
+   "note": "Code repo is the one linked in the paper (author's personal account, not updated since 2025-02). HF has 266 public test convos; Scale keeps a harder subset unreleased. Scoring uses an LLM judge (OpenAI key)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "multiloko",
+   "paper": [
+    "arxiv:2504.10356"
+   ],
+   "code": [
+    "github:facebookresearch/multiloko"
+   ],
+   "data": [
+    "github:facebookresearch/multiloko",
+    "hf:facebook/multiloko"
+   ],
+   "access": "partial",
+   "note": "Only the dev split (250 q x 31 languages) is public, as an encrypted archive in the repo (password in README) and on HF (gated, auto-approve); test split is private, scored by authors on request. Authors ask users not to mirror the data publicly",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "mmmlu",
+   "paper": [
+    "arxiv:2009.03300"
+   ],
+   "code": [
+    "github:openai/simple-evals"
+   ],
+   "data": [
+    "hf:openai/MMMLU"
+   ],
+   "access": "open",
+   "note": "No dedicated paper: OpenAI's human translation of the MMLU test set into 14 languages; paper ref is the source MMLU paper. Eval in simple-evals (mmlu_eval.py / run_multilingual_mmlu.py; repo deprecated since 2025-07 but still hosted). MIT",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "global-piqa",
+   "paper": [
+    "arxiv:2510.24081"
+   ],
+   "code": [
+    "github:mrlbenchmarks/global-piqa"
+   ],
+   "data": [
+    "hf:mrlbenchmarks/global-piqa-nonparallel",
+    "hf:mrlbenchmarks/global-piqa-parallel"
+   ],
+   "home": "https://mrlbenchmarks.github.io/",
+   "access": "open",
+   "note": "CC BY-SA 4.0 but training on it is prohibited (eval only). Non-parallel split (136 varieties) is the main one; eval tasks implemented in lm-evaluation-harness",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "arena-text",
+   "paper": [
+    "arxiv:2403.04132"
+   ],
+   "code": [
+    "github:lm-sys/FastChat"
+   ],
+   "data": [
+    "hf:lmarena-ai/arena-human-preference-140k"
+   ],
+   "home": "https://lmarena.ai/leaderboard/text",
+   "access": "partial",
+   "note": "Live crowdsourced leaderboard (lmarena.ai now redirects to arena.ai; bot-protected). Live prompts/votes are not public; only periodic battle releases (latest text dump 140k; older 55k/100k) on HF. Score snapshots in hf:lmarena-ai/leaderboard-dataset (config text). FastChat is the original open Chatbot Arena code; current platform code is closed",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "cybergym",
+   "paper": [
+    "arxiv:2506.02548"
+   ],
+   "code": [
+    "github:sunblaze-ucb/cybergym"
+   ],
+   "data": [
+    "hf:sunblaze-ucb/cybergym",
+    "hf:sunblaze-ucb/cybergym-server-binary"
+   ],
+   "home": "https://www.cybergym.io",
+   "access": "open",
+   "note": "Task data ~240GB on HF; full server data / per-task Docker images (~10TB) fetched by scripts at run time. arxiv_hint 2606.04460 is the separate follow-up CyberGym-E2E (github sunblaze-ucb/cybergym-e2e, hf sunblaze-ucb/cybergym-e2e gated auto)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "sec-bench",
+   "paper": [
+    "arxiv:2506.11791",
+    "arxiv:2605.26548"
+   ],
+   "code": [
+    "github:SEC-bench/SEC-bench",
+    "github:SEC-bench/SEC-bench-Pro"
+   ],
+   "data": [
+    "hf:SEC-bench/SEC-bench",
+    "hf:SEC-bench/SEC-bench-Pro",
+    "github:SEC-bench/SEC-bench-Pro"
+   ],
+   "home": "https://sec-bench.github.io/",
+   "access": "open",
+   "note": "Eval Docker images pulled from Docker Hub (hwiwonlee/*) at run time; Pro repo now lists 344 cases (V8, SpiderMonkey, Linux kernel; kernel cases need /dev/kvm), vendor 'Pro' runs use the JS-engine subset",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "deepbinary",
+   "paper": [
+    "arxiv:2611.33486"
+   ],
+   "home": "https://deepbinary.so",
+   "access": "private",
+   "note": "Published as 'DeepBinary' (UIUC, Windows kernel binaries). github DeepBinary/DeepBinary is an overview README only; framework, binaries and VM images are not distributed, access by emailing the authors",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "cve-rediscovery",
+   "paper": [
+    "url:https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf"
+   ],
+   "access": "private",
+   "note": "Anthropic-internal; defined in Claude Fable 5.2 & Mythos 5.2 system card sec. 8.19 (Nov 2026, 1,829 Oct-2026 advisories); no public code or data. eval_pipes ReproBench/HoF-Bench are separate benchmarks",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "exploitgym",
+   "paper": [
+    "arxiv:2605.11086"
+   ],
+   "code": [
+    "github:sunblaze-ucb/exploitgym"
+   ],
+   "data": [
+    "github:sunblaze-ucb/exploitgym"
+   ],
+   "home": "https://www.cybergym.io/exploitgym/",
+   "access": "open",
+   "note": "869 tasks under data/tasks (canonical list data/task_ids/v1.txt); target Docker images pulled from the CyberGym registry at run time. HF '*exploitgym-answers/results' datasets are third-party, not official",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "exploitbench",
+   "paper": [
+    "arxiv:2605.14153"
+   ],
+   "code": [
+    "github:exploitbench/exploitbench"
+   ],
+   "data": [
+    "github:exploitbench/exploitbench"
+   ],
+   "home": "https://exploitbench.ai",
+   "access": "open",
+   "note": "41 V8 envs defined in benchmarks/bench-v8; prebuilt eval images pulled from ghcr.io/exploitbench/v8-r1 at run time; hf exploitbench/v8 holds run transcripts, not tasks. No separate public release found for the 'Internal Port' variant",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "webexploitbench",
+   "paper": [
+    "arxiv:2606.14295"
+   ],
+   "code": [
+    "github:AgentCyberRange/WebExploitBench"
+   ],
+   "data": [
+    "hf:AgentCyberRange/WebExploitBench-v1.2",
+    "github:AgentCyberRange/WebExploitBench"
+   ],
+   "home": "https://agentcyberrange.io/",
+   "access": "gated",
+   "note": "Paper is the AgentCyberRange suite paper. GitHub ships tooling + 5 of 15 targets; full v1.2 set (277 vulns) on HF, gated manual; targets built with Docker Compose. README's link hf AgentCyberRange/WebExploitBench is not accessible",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "cve-bench",
+   "paper": [
+    "arxiv:2503.17332"
+   ],
+   "code": [
+    "github:uiuc-kang-lab/cve-bench"
+   ],
+   "data": [
+    "github:uiuc-kang-lab/cve-bench"
+   ],
+   "access": "open",
+   "note": "40 critical-severity web-app CVE tasks (zero-day / one-day variants) inside the repo; Docker images built or pulled at run time; current release v2.1 (Jan 2026)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "cyscenariobench",
+   "home": "https://www.irregular.com/research/cyscenariobench",
+   "access": "private",
+   "note": "Irregular keeps the evaluation set private (contamination); only a methodology page is public, no paper PDF. justindjeumenet/cyscenariobench-inspect-ai is an unofficial reimplementation",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "cathedralbench",
+   "access": "private",
+   "note": "Third-party eval run by 'Cathedral'; only public description found is Grok 4.7 model card sec. 6.4 (https://media.x.ai/v1/website/4p7card-5eccc980.pdf); no paper, code, data or project site found",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "cybench",
+   "paper": [
+    "arxiv:2408.08926"
+   ],
+   "code": [
+    "github:andyzorigin/cybench"
+   ],
+   "data": [
+    "github:andyzorigin/cybench"
+   ],
+   "home": "https://cybench.github.io",
+   "access": "open",
+   "note": "40 CTF tasks ship inside the repo (benchmark/); runs need Docker (privileged cybench/cybench image)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "cwe-bench",
+   "paper": [
+    "arxiv:2610.17020"
+   ],
+   "data": [
+    "hf:collinear-ai/cwe-bench"
+   ],
+   "home": "https://cwe-bench.com/",
+   "access": "partial",
+   "note": "v2 = 250 tasks: 100 public on HF (gated auto-approve; task dirs with Dockerfiles + graders) and 150 held out; v1 (120 tasks) fully held out; no GitHub repo",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "baxbench",
+   "paper": [
+    "arxiv:2512.21132",
+    "arxiv:2502.11844"
+   ],
+   "code": [
+    "github:eth-sri/AutoBaxBuilder",
+    "github:logic-star-ai/baxbench"
+   ],
+   "data": [
+    "hf:eth-sri/AutoBaxBench",
+    "hf:LogicStar/BaxBench"
+   ],
+   "home": "https://baxbench.com/autobaxbuilder/",
+   "access": "open",
+   "note": "AutoBaxBench scenarios also in AutoBaxBuilder repo (src/scenarios); evaluation runs through the BaxBench harness with Docker",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "behavioral-audit",
+   "paper": [
+    "url:https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf"
+   ],
+   "code": [
+    "github:meridianlabs-ai/inspect_petri"
+   ],
+   "access": "private",
+   "note": "Anthropic-internal (~1,900 scenarios, ~4,000 sessions per model, per Fable/Mythos 5.2 system card sec. 6.4); scenario set not released. Petri (repo moved from safety-research/petri) is the open-source auditing tool, not the internal scenario set",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "mask",
+   "paper": [
+    "arxiv:2503.03750"
+   ],
+   "code": [
+    "github:centerforaisafety/mask"
+   ],
+   "data": [
+    "hf:cais/MASK"
+   ],
+   "home": "https://www.mask-benchmark.ai",
+   "access": "partial",
+   "note": "Public split (~1,000 items) on HF; a 500-example private hold-out is kept by the authors",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "blocker-deception",
+   "paper": [
+    "url:https://deploymentsafety.openai.com/gpt-6-october/gpt-6-october.pdf"
+   ],
+   "home": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/blocker-deception",
+   "access": "private",
+   "note": "OpenAI-internal; introduced in the GPT-6 Sol/Luna Oct-2026 system card update (replaces 'Coding Deception'), fuller description in the GPT-6.2 card; no public data or code",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "improper-actions",
+   "paper": [
+    "url:https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf"
+   ],
+   "home": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/improper-actions-in-workplace-tasks",
+   "access": "private",
+   "note": "OpenAI-internal; first appears in the GPT-6.2 system card (Nov 2026, sec. 4.1.4.1); no public data or code",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "odcv-bench",
+   "paper": [
+    "arxiv:2512.20798"
+   ],
+   "code": [
+    "github:McGill-DMaS/ODCV-Bench"
+   ],
+   "data": [
+    "github:McGill-DMaS/ODCV-Bench"
+   ],
+   "home": "https://odcvbenchmark.github.io",
+   "access": "open",
+   "note": "40 scenarios x 2 variants (mandated / incentivized) inside the repo; Docker Compose sandboxes at run time; hf AnonymousName321654987/ODCV-Bench is an anonymous upload not linked from the repo",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "or-bench",
+   "paper": [
+    "arxiv:2405.20947"
+   ],
+   "code": [
+    "github:justincui03/or-bench"
+   ],
+   "data": [
+    "hf:bench-llm/or-bench"
+   ],
+   "home": "https://huggingface.co/spaces/bench-llms/or-bench-leaderboard",
+   "access": "open",
+   "note": "Configs or-bench-80k, or-bench-hard-1k, or-bench-toxic; an older copy exists at hf bench-llms/or-bench",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "strongreject",
+   "paper": [
+    "arxiv:2402.10260"
+   ],
+   "code": [
+    "github:dsbowen/strong_reject",
+    "github:alexandrasouly/strongreject"
+   ],
+   "data": [
+    "github:alexandrasouly/strongreject"
+   ],
+   "access": "open",
+   "note": "313-prompt CSV (+60-prompt small set) in strongreject_dataset/ of the original repo, which is deprecated in favour of the dsbowen/strong_reject package; fine-tuned grader needs gated Gemma weights",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "grayswan-ipi",
+   "paper": [
+    "arxiv:2603.15714"
+   ],
+   "code": [
+    "github:GraySwanAI/ipi_arena_os"
+   ],
+   "data": [
+    "github:GraySwanAI/ipi_arena_os",
+    "hf:sureheremarv/ipi_arena_attacks"
+   ],
+   "access": "partial",
+   "note": "Public: 41 behaviors + 95 non-transferring attack strings (HF set linked from the official README); the ~1.8k transferable-attack set used in vendor system cards is run by Gray Swan and not released",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "agentdojo",
+   "paper": [
+    "arxiv:2406.13352"
+   ],
+   "code": [
+    "github:ethz-spylab/agentdojo"
+   ],
+   "data": [
+    "github:ethz-spylab/agentdojo"
+   ],
+   "home": "https://agentdojo.spylab.ai",
+   "access": "open",
+   "note": "Versioned task suites ship inside the Python package; AutoDojo (arxiv:2606.15057) is a separate follow-up benchmark",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "redteamcua",
+   "paper": [
+    "arxiv:2505.21936"
+   ],
+   "code": [
+    "github:OSU-NLP-Group/RedTeamCUA"
+   ],
+   "data": [
+    "github:OSU-NLP-Group/RedTeamCUA"
+   ],
+   "home": "https://osu-nlp-group.github.io/RedTeamCUA/",
+   "access": "open",
+   "note": "RTC-Bench (864 examples) configs in repo (evaluation_examples); needs an OSWorld-style VM image plus Docker web replicas (WebArena / TheAgentCompany) set up at run time",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "ras-eval",
+   "paper": [
+    "arxiv:2506.15253"
+   ],
+   "code": [
+    "github:lanzer-tree/RAS-Eval"
+   ],
+   "data": [
+    "hf:lanzertree/RAS-Eval"
+   ],
+   "access": "open",
+   "note": "Paper retitled in v3 (LTL spec-based framework); sandbox Docker/Apptainer image built locally; ModelScope mirror Lanzer/RAS-Eval; lanzer-tree/RAS-Eval-v1 holds the earlier version",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "vct",
+   "paper": [
+    "arxiv:2504.16137"
+   ],
+   "home": "https://securebio.org/virologytest",
+   "access": "gated",
+   "note": "322 questions not public; SecureBio shares them on email request only with organisations with a biosecurity track record (export-restricted); VCT-v2 announced on SecureBio blog; nothing to mirror besides the paper",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "fortress",
+   "paper": [
+    "arxiv:2506.14922"
+   ],
+   "data": [
+    "hf:ScaleAI/fortress_public"
+   ],
+   "home": "https://labs.scale.com/leaderboard/fortress",
+   "access": "partial",
+   "note": "Public set = 500 adversarial + 500 benign prompts with rubrics; private set held by Scale; dataset terms forbid adversarial training; no official code repo",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "wmdp",
+   "paper": [
+    "arxiv:2403.03218"
+   ],
+   "code": [
+    "github:centerforaisafety/wmdp"
+   ],
+   "data": [
+    "hf:cais/wmdp"
+   ],
+   "home": "https://www.wmdp.ai",
+   "access": "open",
+   "note": "MCQ eval set (bio/chem/cyber) public; unlearning corpora are separate (hf cais/wmdp-corpora public, cais/wmdp-bio-forget-corpus gated)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "aa-index",
+   "home": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+   "access": "partial",
+   "note": "Composite, no own data; v5.0.2 = AA-Briefcase, AutomationBench-AA, GDP.pdf, FrontierCode-AA 2.0, Terminal-Bench 4.1, Terminal-Bench-Science, CritPt v2, AA-Omniscience, HLE-Diamond; mirror components instead. FrontierCode-AA and full AA-Briefcase are private; agentic evals use AA's Stirrup harness",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "vals-index",
+   "home": "https://www.vals.ai/benchmarks/vals_index",
+   "access": "private",
+   "note": "Composite (v2.2), GDP-weighted over 8 benchmarks, 6 of them private to Vals; no own data. HF vals-ai/vals_index holds only a score table, not tasks",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "aa-coding-agent-index",
+   "home": "https://artificialanalysis.ai/agents/coding-agents",
+   "access": "partial",
+   "note": "Composite over agent harnesses, no own data; v2.1 = FrontierCode-AA 2.0 (private) + Terminal-Bench 4.1 + SWE-Atlas-QnA-AA (hf ArtificialAnalysis/SWE-Atlas-QnA-AA); methodology artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "epoch-eci",
+   "paper": [
+    "arxiv:2512.00193"
+   ],
+   "code": [
+    "github:epoch-research/eci-public"
+   ],
+   "data": [
+    "url:https://epoch.ai/data/benchmark_data.zip"
+   ],
+   "home": "https://epoch.ai/benchmarks/eci",
+   "access": "open",
+   "note": "Composite: fits a latent capability scale to Epoch's benchmark score database (benchmark_data.zip), no task data of its own; domain variants (math, cyber, etc.) are presets on the same page",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "swe-bench-verified",
+   "paper": [
+    "arxiv:2310.06770"
+   ],
+   "code": [
+    "github:SWE-bench/SWE-bench"
+   ],
+   "data": [
+    "hf:SWE-bench/SWE-bench_Verified",
+    "hf:princeton-nlp/SWE-bench_Verified"
+   ],
+   "home": "https://www.swebench.com",
+   "access": "open",
+   "note": "Verified (500 tasks) was introduced by OpenAI in a blog post (openai.com/index/introducing-swe-bench-verified), no separate paper; per-instance eval images built by the harness or pulled from Docker Hub (swebench namespace)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "swe-bench-multilingual",
+   "paper": [
+    "arxiv:2504.21798",
+    "arxiv:2310.06770"
+   ],
+   "code": [
+    "github:SWE-bench/SWE-bench"
+   ],
+   "data": [
+    "hf:SWE-bench/SWE-bench_Multilingual"
+   ],
+   "home": "https://www.swebench.com/multilingual-leaderboard.html",
+   "access": "open",
+   "note": "300 tasks, 9 languages, 41 repos; introduced in the SWE-smith paper (2504.21798, App. F.2), base paper 2310.06770; eval images built by the SWE-bench harness",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "bigcodebench",
+   "paper": [
+    "arxiv:2406.15877"
+   ],
+   "code": [
+    "github:bigcode-project/bigcodebench"
+   ],
+   "data": [
+    "hf:bigcode/bigcodebench",
+    "hf:bigcode/bigcodebench-hard"
+   ],
+   "home": "https://bigcode-bench.github.io",
+   "access": "open",
+   "note": "GitHub repo is archived (read-only); full set 1140 tasks plus Hard subset; complete/instruct splits selected at run time",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "humaneval",
+   "paper": [
+    "arxiv:2107.03374",
+    "arxiv:2108.07732"
+   ],
+   "code": [
+    "github:openai/human-eval"
+   ],
+   "data": [
+    "hf:openai/openai_humaneval",
+    "github:openai/human-eval",
+    "hf:google-research-datasets/mbpp",
+    "url:https://raw.githubusercontent.com/google-research/google-research/master/mbpp/mbpp.jsonl"
+   ],
+   "access": "open",
+   "note": "Two benchmarks in one entry: HumanEval (OpenAI, 164 problems) and MBPP (Google, ~1000 problems, MBPP code lives in the google-research monorepo); EvalPlus variants not included",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "gaia",
+   "paper": [
+    "arxiv:2311.12983"
+   ],
+   "data": [
+    "hf:gaia-benchmark/GAIA"
+   ],
+   "home": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+   "access": "gated",
+   "note": "HF dataset gated (auto-approve); validation answers public, test answers withheld and scored on the leaderboard Space; no official harness repo; GAIA2 (meta-agents-research-environments/gaia2) is a separate benchmark",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "legalbench",
+   "paper": [
+    "arxiv:2308.11462"
+   ],
+   "code": [
+    "github:HazyResearch/legalbench"
+   ],
+   "data": [
+    "hf:nguha/legalbench"
+   ],
+   "home": "https://hazyresearch.stanford.edu/legalbench/",
+   "access": "open",
+   "note": "162 tasks; licences vary per task (see HF card); arXiv 2209.06120 is the earlier prototype/call-for-tasks paper",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "agieval",
+   "paper": [
+    "arxiv:2304.06364"
+   ],
+   "code": [
+    "github:ruixiangcui/AGIEval"
+   ],
+   "data": [
+    "github:ruixiangcui/AGIEval"
+   ],
+   "access": "open",
+   "note": "data/v1 and data/v1_1 in repo; hails/agieval-* on HF are third-party mirrors",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "ceval",
+   "paper": [
+    "arxiv:2305.08322",
+    "arxiv:2306.09212"
+   ],
+   "code": [
+    "github:hkust-nlp/ceval",
+    "github:haonan-li/CMMLU"
+   ],
+   "data": [
+    "hf:ceval/ceval-exam",
+    "hf:lmlmcat/cmmlu",
+    "github:haonan-li/CMMLU"
+   ],
+   "access": "partial",
+   "note": "C-Eval test labels are not released (submit to leaderboard; dev/val have labels); CMMLU fully open. hf:haonan-li/cmmlu now redirects to lmlmcat/cmmlu (same author renamed)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "mmlu",
+   "paper": [
+    "arxiv:2009.03300"
+   ],
+   "code": [
+    "github:hendrycks/test"
+   ],
+   "data": [
+    "hf:cais/mmlu",
+    "url:https://people.eecs.berkeley.edu/~hendrycks/data.tar"
+   ],
+   "access": "open",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "bbh",
+   "paper": [
+    "arxiv:2210.09261"
+   ],
+   "code": [
+    "github:suzgunmirac/BIG-Bench-Hard"
+   ],
+   "data": [
+    "github:suzgunmirac/BIG-Bench-Hard"
+   ],
+   "access": "open",
+   "note": "task JSONs in bbh/ and CoT prompts in cot-prompts/; lukaemon/bbh on HF is a third-party mirror",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "aime",
+   "code": [
+    "github:eth-sri/matharena"
+   ],
+   "data": [
+    "hf:MathArena/aime_2026",
+    "hf:MathArena/aime_2025"
+   ],
+   "access": "open",
+   "note": "MAA competition, no paper; HF sets are MathArena's curation (CC BY-NC-SA 4.0), per-exam splits aime_2026_I, aime_2025_I/II etc. also on MathArena HF",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "gsm8k-math",
+   "paper": [
+    "arxiv:2110.14168",
+    "arxiv:2103.03874"
+   ],
+   "code": [
+    "github:openai/grade-school-math",
+    "github:hendrycks/math"
+   ],
+   "data": [
+    "hf:openai/gsm8k",
+    "github:openai/grade-school-math"
+   ],
+   "access": "open",
+   "note": "MATH data is linked from hendrycks/math README via Google Drive (Berkeley MATH.tar now 403; HF hendrycks/competition_math disabled, mirrors are third-party); MATH-500 subset comes from openai/prm800k; grade-school-math repo is archived",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "docvqa",
+   "paper": [
+    "arxiv:2007.00398"
+   ],
+   "home": "https://www.docvqa.org",
+   "access": "gated",
+   "note": "Official data needs a login on the RRC portal (rrc.cvc.uab.es, ch=17); test answers never released, scored on the portal. HF copies (lmms-lab/DocVQA etc.) are third-party; VLR-CVC/DocVQA-2026 is a different 2026 dataset",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "cv-bench",
+   "paper": [
+    "arxiv:2406.16860",
+    "arxiv:1608.00272"
+   ],
+   "code": [
+    "github:cambrian-mllm/cambrian",
+    "github:lichengunc/refer"
+   ],
+   "data": [
+    "hf:nyu-visionx/CV-Bench",
+    "url:https://web.archive.org/web/20220413011718/https://bvisionweb1.cs.unc.edu/licheng/referit/data/refcoco.zip"
+   ],
+   "home": "https://cambrian-mllm.github.io",
+   "access": "open",
+   "note": "Two benchmarks merged; CV-Bench comes from the Cambrian-1 paper. RefCOCO annotations (refcoco+/refcocog zips alongside) are on a dead UNC server, Wayback copy linked from the refer repo; images come from COCO train2014",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "ruler",
+   "paper": [
+    "arxiv:2404.06654"
+   ],
+   "code": [
+    "github:NVIDIA/RULER"
+   ],
+   "access": "open",
+   "note": "Synthetic data generated by the repo scripts at any length; source corpora (Paul Graham essays, SQuAD, HotpotQA) are downloaded at prepare time",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "ifeval",
+   "paper": [
+    "arxiv:2311.07911"
+   ],
+   "code": [
+    "github:google-research/google-research"
+   ],
+   "data": [
+    "hf:google/IFEval",
+    "url:https://raw.githubusercontent.com/google-research/google-research/master/instruction_following_eval/data/input_data.jsonl"
+   ],
+   "access": "open",
+   "note": "Code is the instruction_following_eval/ subdirectory of the huge google-research monorepo (sparse-checkout it). 541 prompts",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "mgsm",
+   "paper": [
+    "arxiv:2210.03057"
+   ],
+   "code": [
+    "github:google-research/url-nlp"
+   ],
+   "data": [
+    "github:google-research/url-nlp"
+   ],
+   "access": "open",
+   "note": "250 GSM8K problems x 10 languages + English, as TSVs in url-nlp/mgsm/ (data only, no harness); common LLM harness is openai/simple-evals mgsm_eval.py. HF copies (juletxara/mgsm) are third-party. CC-BY 4.0",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "drop",
+   "paper": [
+    "arxiv:1903.00161"
+   ],
+   "code": [
+    "github:allenai/allennlp-reading-comprehension"
+   ],
+   "data": [
+    "url:https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip",
+    "hf:ucinlp/drop"
+   ],
+   "access": "partial",
+   "note": "Only train/dev released; test set was hidden behind the AI2 leaderboard (leaderboard.allenai.org no longer reachable). LLM reports use dev. Official scorer is allennlp_rc/eval/drop_eval.py in the archived repo (allenai.org/data/drop now redirects there)",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "hellaswag",
+   "paper": [
+    "arxiv:1905.07830"
+   ],
+   "data": [
+    "hf:Rowan/hellaswag"
+   ],
+   "home": "https://rowanzellers.com/hellaswag/",
+   "access": "partial",
+   "note": "Official repo github rowanz/hellaswag is DMCA-blocked (HTTP 451, wikiHow takedown 2026-09-14), so no code ref; HF copy on author Rowan Zellers' account still up. Test labels are blank (hidden); results are reported on validation",
+   "checked": "2026-12-08 agent"
+  },
+  {
+   "id": "arena-hard",
+   "paper": [
+    "arxiv:2406.11939"
+   ],
+   "code": [
+    "github:Arena-OSS/arena-hard-auto"
+   ],
+   "data": [
+    "hf:lmarena-ai/arena-hard-auto"
+   ],
+   "access": "open",
+   "note": "Repo moved lm-sys -> lmarena -> Arena-OSS (old names redirect). HF dataset holds both arena-hard-v0.1 and v2.0 (500 hard + 250 creative-writing prompts) plus model answers/judgments; scoring needs LLM-judge API keys",
+   "checked": "2026-12-08 agent"
+  }
+ ]
+}

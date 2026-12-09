@@ -1,0 +1,70 @@
+{
+ "host": "mirror-host",
+ "root": "/data/atlas-mirror",
+ "pulled": "2026-12-08T18:00:00Z",
+ "refs": {
+  "arxiv:2404.07972": {
+   "status": "ok",
+   "bytes": 36863784,
+   "at": "2026-12-08T18:00:00Z"
+  },
+  "arxiv:2606.29537": {
+   "status": "ok",
+   "bytes": 5211000,
+   "at": "2026-12-08T18:00:00Z"
+  },
+  "github:xlang-ai/OSWorld": {
+   "status": "ok",
+   "bytes": 33553238,
+   "at": "2026-12-08T18:00:00Z",
+   "rev": "98c0c70"
+  },
+  "github:xlang-ai/OSWorld-V2": {
+   "status": "ok",
+   "bytes": 12500000,
+   "at": "2026-12-08T18:00:00Z",
+   "rev": "1a2b3c4"
+  },
+  "hf:xlangai/osworld_v2_tasks": {
+   "status": "gated",
+   "bytes": 9800000,
+   "error": "gated (auto); needs a token with accepted terms"
+  },
+  "hf:xlangai/osworld_v2_assets_gated": {
+   "status": "gated",
+   "bytes": 120000000000,
+   "error": "gated (manual); needs a token with accepted terms"
+  },
+  "arxiv:2405.21075": {
+   "status": "ok",
+   "bytes": 10400000,
+   "at": "2026-12-08T18:00:00Z"
+  },
+  "github:MME-Benchmarks/Video-MME": {
+   "status": "ok",
+   "bytes": 4100000,
+   "at": "2026-12-08T18:00:00Z",
+   "rev": "5d6e7f8"
+  },
+  "hf:lmms-eval/Video-MME": {
+   "status": "deferred",
+   "bytes": 101000000000,
+   "error": "101.0 GB > 20.0 GB cap"
+  },
+  "hf:MME-Benchmarks/Video-MME-v2": {
+   "status": "failed",
+   "error": "403 Forbidden"
+  },
+  "arxiv:2310.06770": {
+   "status": "ok",
+   "bytes": 2900000,
+   "at": "2026-12-08T18:00:00Z"
+  },
+  "hf:SWE-bench/SWE-bench_Verified": {
+   "status": "ok",
+   "bytes": 2100000,
+   "at": "2026-12-08T18:00:00Z",
+   "rev": "aa11bb2"
+  }
+ }
+}

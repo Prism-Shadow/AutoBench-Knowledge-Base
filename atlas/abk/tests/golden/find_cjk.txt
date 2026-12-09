@@ -1,0 +1,10 @@
+$ abk find '金融' --limit 5
+# exit 0
+find "金融"  21 matches  sort: score, then benchmarks first (status, most cited), then pipelines (newest)  as_of 2026-12-08
+  finance-agent            frontier  3/9  work.finance           Finance Agent  pipes 2
+  frontier-finance         frontier  2/9  work.finance           Frontier Finance  pipes 2
+  tax-agent-bench          frontier  2/9  work.finance           Tax Agent Bench  pipes 0
+  vals-index               frontier  2/9  composite.index        Vals Index  pipes 0
+  banker-tool-bench        frontier  1/9  work.finance           BankerToolBench  pipes 2
+  … 16 more: abk find '金融' --limit 5 --offset 5
+next: abk show finance-agent frontier-finance tax-agent-bench

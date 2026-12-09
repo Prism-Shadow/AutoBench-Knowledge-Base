@@ -1,0 +1,7 @@
+$ abk find 'tau bench'
+# exit 0
+find "tau bench"  3 matches  sort: score, then benchmarks first (status, most cited), then pipelines (newest)  as_of 2026-12-08
+  tau-bench       frontier  1/9  agents.tool            τ-bench 系列  pipes 35
+  agent-autobench 2026    env/mined/rubric/code   infra.autobench        Agent-AutoBench
+  personaforge    2026-08 tool/mined/rubric/paper agents.tool            PersonaForge
+next: abk show tau-bench agent-autobench personaforge

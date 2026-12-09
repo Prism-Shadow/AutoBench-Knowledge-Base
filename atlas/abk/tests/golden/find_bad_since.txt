@@ -1,0 +1,4 @@
+$ abk find --since 2026-13
+# exit 2
+# stderr
+error: --since must be YYYY or YYYY-MM, got '2026-13'

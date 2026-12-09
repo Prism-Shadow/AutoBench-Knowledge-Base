@@ -1,0 +1,10 @@
+$ abk find --access private --status frontier --limit 5
+# exit 0
+find --status frontier --access private  22 matches  sort: status, most cited  as_of 2026-12-08
+  frontiercode      frontier  5/9  coding.swe             FrontierCode  pipes 0
+  agent-arena       frontier  3/9  agents.general         Agent Arena  pipes 3
+  cursorbench       frontier  3/9  coding.swe             CursorBench  pipes 1
+  cyscenariobench   frontier  2/9  cyber.range            CyScenarioBench  pipes 1
+  vals-index        frontier  2/9  composite.index        Vals Index  pipes 0
+  … 17 more: abk find --access private --status frontier --limit 5 --offset 5
+next: abk show frontiercode agent-arena cursorbench

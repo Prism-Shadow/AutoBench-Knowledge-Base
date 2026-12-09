@@ -1,0 +1,18 @@
+$ abk show swe-bench-verified
+# exit 0
+swe-bench-verified  SWE-bench Verified  [archived bench · was saturated · from coding.swe]  as_of 2026-12-08
+  500 道人工校验的 GitHub issue 修复题；头部模型已超 80%，2026 旗舰表基本弃用
+  retired: 头部超 80%，2026 旗舰表基本弃用
+  successor: swe-bench-pro (SWE-bench Pro, frontier 1/9)
+  edges re-hung to: swe-bench-pro (same task format)
+  assets [open]: paper arxiv:2310.06770 · code github:SWE-bench/SWE-bench · data hf:SWE-bench/SWE-bench_Verified hf:princeton-nlp/SWE-bench_Verified
+    note: Verified (500 tasks) was introduced by OpenAI in a blog post (openai.com/index/introducing-swe-bench-verified), no separate paper; per-instance eval images built by the harness or pulled from Docker Hub (swebench namespace)
+  mirror: mirror-host:/data/atlas-mirror/bench/swe-bench-verified  (ok 2 pending 2; 5.0 MB; as of 2026-12-08)
+  former pipelines: 23; they now mirror: swe-bench-pro 23 deepswe 1 nl2repo 1 programbench 1 tau-bench 1 terminal-bench 1
+    swe-rebench-v2 2026-02 env/mined/exec/full   SWE-rebench V2  → now: swe-bench-pro
+    sera           2026-01 traj/synth/match/full SERA / Soft-Verified Generation (SVG)  → now: swe-bench-pro
+    swe-gen        2026    env/mined/exec/full   SWE-gen  → now: swe-bench-pro
+    swe-bench-live 2025-05 eval/mined/exec/full  SWE-bench-Live (RepoLaunch)  → now: swe-bench-pro
+    swe-smith      2025-04 env/synth/exec/full   SWE-smith  → now: swe-bench-pro
+    … 18 more: abk pipes swe-bench-verified
+next: abk show swe-bench-pro | abk pipes swe-bench-verified

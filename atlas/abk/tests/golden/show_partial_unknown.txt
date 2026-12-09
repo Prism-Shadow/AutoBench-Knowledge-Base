@@ -1,0 +1,24 @@
+$ abk show osworld nope-nope
+# exit 3
+osworld  OSWorld  [bench · frontier · agents.computer]  as_of 2026-12-08
+  在真实桌面操作系统中通过 GUI 完成跨应用长程工作流（2.1 含无网 Offline 子集）
+  version: 2.0 / 2.1（Full Set / Offline Set）；OSWorld-Verified
+  cited_by: anthropic google minimax kimi qwen (5/9 launch tables)
+  url: https://os-world.github.io
+  assets [gated]: paper arxiv:2404.07972 arxiv:2606.29537 · code github:xlang-ai/OSWorld github:xlang-ai/OSWorld-V2 · data github:xlang-ai/OSWorld hf:xlangai/osworld_v2_tasks hf:xlangai/osworld_v2_assets_gated
+    note: v1 / OSWorld-Verified tasks in repo evaluation_examples (Verified is a 2025-07 blog report, no paper); 2.0/2.1 tasks and assets HF gated (auto), pin tag osworld-v2.1, mocked sites from Task-Web/OSWorld-web; VM images (Docker/AWS AMI) and file caches pulled at run time; v2 site osworld-v2.xlang.ai
+  mirror: mirror-host:/data/atlas-mirror/bench/osworld  (ok 4 gated 2; 88.1 MB; as of 2026-12-08)
+    gated: hf:xlangai/osworld_v2_tasks  gated (auto); needs a token with accepted terms
+    gated: hf:xlangai/osworld_v2_assets_gated  gated (manual); needs a token with accepted terms
+  pipelines: 31 (0/31 edges cite a source)
+    artifact: traj 17 env 9 rl 3 eval 1 tool 1
+    verifier: rubric 15 state 10 exec 2 match 2 human 1 sim 1
+    open: paper 10 full 8 code 8 data 5
+  top 3 (open, then newest):
+    mai-gym          2026-10 env/synth/state/full  MAI-Gym
+    hybridcua        2026-09 traj/synth/state/full HybridCUA
+    scalecua-verigen 2026-07 rl/synth/state/full   SCALECUA / VeriGen
+next: abk pipes osworld --open full | abk find --sub agents.computer --status frontier
+# stderr
+error: no benchmark or pipeline 'nope-nope'
+did you mean: opencomputer | openmobile | openenv

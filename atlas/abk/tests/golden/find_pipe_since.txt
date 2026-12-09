@@ -1,0 +1,13 @@
+$ abk find 'computer use' --kind pipe --since 2026-07 --open full
+# exit 0
+find "computer use" --kind pipe --open full --since 2026-07  9 matches  sort: score, then newest  as_of 2026-12-08
+  molmoweb2        2026-12 traj/synth/rubric/full   agents.computer        MolmoWeb2 / MolmoWebMix2
+  mobileweave      2026-11 env/procedural/exec/full agents.computer        MobileWeave
+  webharbor        2026-11 env/mined/exec/full      agents.computer        WebHarbor
+  cua-lite         2026-10 tool/synth/state/full    agents.computer        CUA-Lite
+  mai-gym          2026-10 env/synth/state/full     agents.computer        MAI-Gym
+  openmobile-2     2026-10 env/synth/state/full     agents.computer        OpenMobile-2 / MobileGym++
+  hybridcua        2026-09 traj/synth/state/full    agents.computer        HybridCUA
+  recreationworld  2026-09 env/mined/exec/full      agents.computer        RecreationWorld
+  scalecua-verigen 2026-07 rl/synth/state/full      agents.computer        SCALECUA / VeriGen
+next: abk show molmoweb2 mobileweave webharbor

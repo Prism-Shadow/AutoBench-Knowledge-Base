@@ -1,0 +1,10 @@
+$ abk show openmathreasoning
+# exit 0
+openmathreasoning  OpenMathReasoning (OMR)  [archived pipe · traj/mined/match/data · science.math]  2025-04  as_of 2026-12-08
+  挖 AoPS 论坛题，LLM 提取答案或多数投票并去污染，再由 DeepSeek-R1/QwQ-32B 生成 CoT 与 TIR 解
+  retired: 同一 NVIDIA 团队的 Nemotron-Math-v2 已覆盖其做法（AoPS 来源、分档推理含 TIR）；其对标的 AIME、GSM8K 已归档
+  successor: nemotron-math-v2
+  NVIDIA · https://huggingface.co/datasets/nvidia/OpenMathReasoning
+  mirrors: aime (archived → hmmt), hmmt (active 0/9), gsm8k-math (archived → matharena-apex)  [0/3 edges cite a source]
+  ! caveat: 原称 54 万题为管线起点计数；管线 bug 丢失 13.7 万道证明题，补回后 SFT 反而退化
+next: abk show nemotron-math-v2 | abk pipes hmmt --artifact traj | abk find --sub science.math --kind pipe

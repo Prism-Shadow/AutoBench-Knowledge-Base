@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Benchmark Canvas</title>
+<style>
+/* VOICE work: an explorable map engineers pan, zoom and drill into
+   IDEA a mind-map on a dotted drafting canvas: root in the middle, domains fanned left and right
+   PICTURE the tree itself, every benchmark a chip coloured by status, collapsible at each branch
+   TABS the same canvas also shows the data-pipeline tree (chips coloured by openness); cards link the two trees
+   COLOUR pale canvas, black domain blocks, emerald #00a86b for frontier, claret #b0244f for saturated
+   TYPE Helvetica/Arial for Latin (metric-stable), PingFang SC for Chinese
+   LAYOUT floating toolbar on top, legend bottom-left, zoom bottom-right, detail card on the right; phone: card as bottom sheet */
+:root{color-scheme:light dark;--bg:light-dark(#f5f7f6,#07120d);--dot:light-dark(#cdd6d1,#1d3529);--ink:light-dark(#0b0f0d,#e6f1ec);--mute:light-dark(#5b6660,#93a89d);--panel:light-dark(#ffffff,#0d1f17);--line:light-dark(#b3bfb8,#335343);--rule:light-dark(#d9e0dc,#1f3b2e);--em:#00a86b;--em-ink:light-dark(#007a4e,#3ad49a);--em-soft:light-dark(#e3f5ec,#0f3324);--cl:light-dark(#b0244f,#ff7aa0);--cl-soft:light-dark(#fbe8ee,#3a1622);--dom:light-dark(#0b0f0d,#e6f1ec);--dom-ink:light-dark(#ffffff,#07120d);--dom-num:light-dark(#9fdcc2,#007a4e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#stage.drag{cursor:grabbing}
+#stage text{user-select:none;-webkit-user-select:none}
+.dot{fill:var(--dot)}
+.link{fill:none;stroke:var(--line);stroke-width:1.5}
+.link.on{stroke:var(--em);stroke-width:2.6}
+.n{cursor:pointer}
+.root rect{fill:var(--em)}
+.root text{fill:#fff;text-anchor:middle}
+.root .t1{font-size:17px;font-weight:800}
+.root .t2{font-size:12px}
+.dom rect{fill:var(--dom)}
+.dom text{fill:var(--dom-ink);font-size:15px;font-weight:700}
+.dom .num{fill:var(--dom-num);font-size:11px;font-weight:400}
+.sub rect{fill:var(--panel);stroke:var(--line)}
+.sub text{fill:var(--ink);font-size:13px}
+.sub .num{fill:var(--mute);font-size:11px}
+.sub:hover rect{stroke:var(--em)}
+.leaf rect{stroke-width:1}
+.leaf text{fill:var(--ink);font-size:12px}
+.leaf .num{fill:var(--mute);font-size:10.5px}
+.leaf.frontier rect{fill:var(--em-soft);stroke:var(--em)}
+.leaf.saturated rect{fill:var(--cl-soft);stroke:var(--cl)}
+.leaf.active rect{fill:var(--panel);stroke:var(--mute)}
+.leaf.candidate rect{fill:var(--panel);stroke:var(--em);stroke-dasharray:3 2}
+.leaf.frontier circle{fill:var(--em)}
+.leaf.saturated circle{fill:var(--cl)}
+.leaf.active circle{fill:var(--panel);stroke:var(--ink);stroke-width:1.4}
+.leaf.candidate circle{fill:var(--panel);stroke:var(--em);stroke-width:1.4}
+.leaf:hover rect{stroke-width:2}
+.n.sel rect{stroke:var(--ink);stroke-width:2.6}
+.root.sel rect,.dom.sel rect{stroke:var(--em);stroke-width:3}
+.n.hit rect{stroke:var(--em);stroke-width:2.6}
+.knob circle{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.knob text{fill:var(--mute);font-size:10px;font-weight:600;text-anchor:middle}
+.knob:hover circle{stroke:var(--em)}
+.knob.closed circle{stroke:var(--em)}
+.knob.closed text{fill:var(--em-ink)}
+.dim{opacity:.14}
+.panel{position:fixed;background:var(--panel);border:1px solid var(--rule);border-radius:12px;box-shadow:0 1px 3px color-mix(in srgb,#000 8%,transparent)}
+.top{top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 10px 8px 16px}
+.top h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.top .meta{font-size:13px;color:var(--mute);white-space:nowrap}
+.sp{flex:1 1 0}
+.srch{display:flex;align-items:center;gap:8px;flex:0 1 300px}
+.srch input{flex:1 1 auto;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:0 12px;height:44px;width:0}
+.srch span{font-size:13px;color:var(--mute);white-space:nowrap}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:8px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer}
+button:hover{border-color:var(--em)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--em);outline-offset:1px}
+.seg{display:flex}
+.seg button{border-radius:0;margin-left:-1px}
+.seg button:first-child{border-radius:8px 0 0 8px;margin-left:0}
+.seg button:last-child{border-radius:0 8px 8px 0}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.leaf.full rect{fill:var(--em-soft);stroke:var(--em)}
+.leaf.data rect,.leaf.code rect{fill:var(--panel);stroke:var(--mute)}
+.leaf.gated rect{fill:var(--panel);stroke:var(--line);stroke-dasharray:3 2}
+.leaf.paper rect{fill:var(--cl-soft);stroke:var(--cl)}
+.leaf.full circle{fill:var(--em)}
+.leaf.data circle{fill:var(--ink)}
+.leaf.code circle{fill:var(--panel);stroke:var(--ink);stroke-width:1.4}
+.leaf.gated circle{fill:var(--panel);stroke:var(--mute);stroke-width:1.4}
+.leaf.paper circle{fill:var(--cl)}
+.legend{left:12px;bottom:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100% - 300px)}
+.legend button{display:flex;align-items:center;gap:7px;font-size:13px;padding:0 10px}
+.legend button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.legend i{width:9px;height:9px;border-radius:50%;flex:none}
+.legend b{font-weight:400;color:var(--mute)}
+.help{font-size:12px;color:var(--mute);padding:0 6px}
+.zoom{right:12px;bottom:12px;padding:6px;display:flex;gap:6px;align-items:center}
+.zoom output{min-width:52px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums;color:var(--mute)}
+.card{right:12px;width:340px;max-height:calc(100% - 160px);overflow:auto;padding:16px 18px 18px}
+.card[hidden]{display:none}
+.card .x{position:absolute;top:8px;right:8px;border:0;font-size:20px;line-height:1;background:transparent}
+.card .crumb{margin:0 40px 4px 0;font-size:12px;color:var(--mute)}
+.card h2{margin:0 36px 4px 0;font-size:22px;line-height:1.15;letter-spacing:-.01em}
+.card .en{margin:0 0 8px;color:var(--mute);font-size:13px}
+.card p{margin:8px 0}
+.card h3{margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;padding:1px 9px;border-radius:99px;border:1px solid currentColor}
+.tag.frontier{color:var(--em-ink)}
+.tag.saturated{color:var(--cl)}
+.tag.active{color:var(--ink)}
+.tag.candidate{color:var(--em-ink);border-style:dashed}
+.tag.full{color:var(--em-ink)}
+.tag.data,.tag.code{color:var(--ink)}
+.tag.gated{color:var(--mute)}
+.tag.paper{color:var(--cl)}
+.vs{display:flex;flex-wrap:wrap;gap:5px}
+.vs span{font-size:12px;padding:2px 8px;border-radius:6px;border:1px solid var(--rule);color:var(--mute)}
+.vs span.on{background:var(--em-soft);border-color:var(--em);color:var(--ink)}
+.bars div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:12px;margin:3px 0}
+.bars s{display:block;height:8px;border-radius:4px;text-decoration:none}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.lbls div{font-size:13px;margin:2px 0}
+.lbls b{font-weight:600}
+.list{display:flex;flex-wrap:wrap;gap:5px}
+.list button{min-height:32px;font-size:12px;padding:0 9px;border-radius:6px}
+.list button b{font-weight:400;color:var(--mute);margin-left:6px}
+.list button.gapc{border-style:dashed;border-color:var(--cl);color:var(--cl)}
+.card p.gapn{color:var(--cl)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.card a{color:var(--em-ink);overflow-wrap:anywhere}
+@media(max-width:900px){.help{display:none}}
+@media(max-width:600px){.top{gap:6px 8px}.top .meta{display:none}.srch{flex:1 1 100%}.legend{max-width:calc(100% - 228px)}.legend button span{display:none}.zoom output{display:none}.card{left:12px;right:12px;width:auto;top:auto!important;bottom:76px;max-height:46%}}
+</style>
+</head>
+<body>
+<svg id="stage" aria-label="分类树画布">
+  <defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle class="dot" cx="1.5" cy="1.5" r="1.2"/></pattern></defs>
+  <rect id="grid" width="100%" height="100%" fill="url(#dots)"/>
+  <g id="world"></g>
+</svg>
+<header class="panel top" id="top">
+  <h1>LLM Benchmark Canvas</h1>
+  <div class="seg" role="tablist" aria-label="切换树">
+    <button type="button" role="tab" data-tab="bench" aria-selected="true">Benchmark 树</button>
+    <button type="button" role="tab" data-tab="pipe" aria-selected="false">数据管线树</button>
+  </div>
+  <span class="meta" id="meta"></span>
+  <span class="sp"></span>
+  <label class="srch"><input id="q" type="search" placeholder="搜索，回车逐个定位" aria-label="搜索"><span id="qn"></span></label>
+  <div class="seg" role="group" aria-label="展开层级">
+    <button type="button" data-lv="1" aria-pressed="false">Domain</button>
+    <button type="button" data-lv="2" aria-pressed="false">子类</button>
+    <button type="button" data-lv="3" aria-pressed="true">全部</button>
+  </div>
+</header>
+<div class="panel legend" id="legend"></div>
+<div class="panel zoom">
+  <button type="button" id="zo" aria-label="缩小">−</button>
+  <output id="zl">100%</output>
+  <button type="button" id="zi" aria-label="放大">+</button>
+  <button type="button" id="fit">适应屏幕</button>
+</div>
+<aside class="panel card" id="card" hidden></aside>
+<script>
+{
+const T = /*__DATA__*/null;
+const P = /*__PIPELINES__*/null;
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const el = (tag, attrs, parent) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const stage = $("stage"), world = $("world"), card = $("card");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FONT = getComputedStyle(document.body).fontFamily;
+const ctx = document.createElement("canvas").getContext("2d");
+const tw = (t, size, weight = 400) => { ctx.font = `${weight} ${size}px ${FONT}`; return ctx.measureText(t).width; };
+const short = s => s.length > 32 ? s.slice(0, 31) + "…" : s;
+const SRC = T.sources, F = P.facets;
+const H = [56, 34, 28, 24], GAPY = [0, 26, 10, 0], ROW = 6, GAPX = 70, KNOB = 21, KMIN = 0.1, KMAX = 2.5;
+
+// Cross-tree index: the pipeline tree's `mirrors` edges, looked up from either side.
+const BENCH = new Map(), PIPE = new Map(), MIRRORED = new Map();
+T.children.forEach(d => d.children.forEach(s => s.children.forEach(b => BENCH.set(b.id, b))));
+P.children.forEach(d => d.children.forEach(s => {
+  s.children.forEach(p => PIPE.set(p.id, p));
+  (s.benchmarks || []).forEach(b => MIRRORED.set(b.id, b.pipelines));
+}));
+const nCovered = [...MIRRORED.values()].filter(v => v.length).length;
+
+// Per-tree settings; everything else (layout, camera, gestures) is shared.
+const CFG = {
+  bench: {
+    data: T, title: "LLM Benchmark", unit: "个 benchmark", rowW: 0,
+    key: d => d.status, num: d => (d.cited_by || []).length,
+    keys: [["frontier", "frontier 旗舰表在用", "var(--em)"], ["saturated", "saturated 已饱和", "var(--cl)"],
+      ["candidate", "candidate 新评测待观察", "var(--em)", true], ["active", "active 未进旗舰表", "var(--ink)"]],
+    help: "右侧数字 = 列出它的厂商数",
+    text: n => [n.d.name, n.d.version, n.d.desc, ...(n.d.aliases || []), n.parent.d.name, n.parent.d.name_en],
+  },
+  pipe: {
+    // 405 leaves: wrap each subdomain's chips into rows so the map stays about as tall as the benchmark one.
+    data: P, title: "数据管线", unit: "条管线", rowW: 620,
+    key: d => d.open, num: d => d.mirrors.length,
+    keys: [["full", "var(--em)"], ["data", "var(--ink)"], ["code", "var(--ink)", true], ["gated", "var(--mute)"], ["paper", "var(--cl)"]]
+      .map(([k, col, ring]) => [k, F.open.values[k], col, ring]),
+    help: "右侧数字 = 对应 benchmark 数",
+    text: n => [n.d.name, n.d.org, n.d.desc, n.d.scale, n.d.gate, n.d.knob, n.d.evidence, n.d.caveat,
+      n.parent.d.name, n.parent.d.name_en, ...n.d.mirrors.map(m => BENCH.get(m).name)],
+  },
+};
+
+// ---- model: one node per tree element, in DFS pre-order (parents before children); one SVG group per tree
+function makeModel(kind) {
+  const c = CFG[kind], g = el("g", {}, world), gLinks = el("g", {}, g), gNodes = el("g", {}, g);
+  const M = {kind, c, g, all: [], knobs: [], sel: null, hits: [], hitIdx: -1, q: "", level: 3, view: null,
+    on: Object.fromEntries(c.keys.map(([k]) => [k, true]))};
+  const build = (d, depth, parent) => {
+    const n = {d, depth, parent, kids: [], open: true, side: 1, x: 0, y: 0, cx: 0, cy: 0, rx: 0, vis: true, was: true};
+    M.all.push(n);
+    n.kids = (d.children || []).map(ch => build(ch, depth + 1, n));
+    return n;
+  };
+  const root = M.root = build(c.data, 0, null);
+  const leavesOf = n => n.depth === 3 ? [n] : n.kids.flatMap(leavesOf);
+  for (const n of M.all) {
+    n.leaves = leavesOf(n);
+    n.num = n.depth === 3 ? c.num(n.d) : n.leaves.length;
+    n.label = n.depth === 3 && c.rowW ? short(n.d.name) : n.d.name;
+    if (n.depth === 0) n.w = 176;
+    else if (n.depth === 3) n.w = 19 + tw(n.label, 12) + (n.num ? tw(String(n.num), 10.5) + 8 : 0) + 9;
+    else n.w = (n.depth === 1 ? 14 + tw(n.label, 15, 700) : 12 + tw(n.label, 13)) + 14 + tw(String(n.num), 11) + 12;
+  }
+  M.leaves = M.all.filter(n => n.depth === 3);
+  M.doms = root.kids;
+
+  // Leaves sit in rows under their subdomain; with rowW 0 every leaf gets its own row.
+  for (const s of M.all.filter(n => n.depth === 2)) {
+    s.rows = [];
+    let row = [], x = 0;
+    for (const l of s.kids) {
+      if (row.length && (!c.rowW || x + l.w > c.rowW)) { s.rows.push(row); row = []; x = 0; }
+      l.rx = x; l.row = row; row.push(l); x += l.w + 6;
+    }
+    if (row.length) s.rows.push(row);
+  }
+  // Balance the two sides of the map by row count (its height), keeping domain order.
+  {
+    const rowsOf = k => k.kids.reduce((a, s) => a + Math.max(1, s.rows.length), 0);
+    const total = M.doms.reduce((a, k) => a + rowsOf(k), 0);
+    let acc = 0, cut = 1, best = Infinity;
+    M.doms.forEach((k, i) => { acc += rowsOf(k); const diff = Math.abs(acc - total / 2); if (diff < best) { best = diff; cut = i + 1; } });
+    M.doms.forEach((k, i) => { for (const n of [k, ...k.kids, ...k.leaves]) n.side = i < cut ? 1 : -1; });
+  }
+  const colW = [0, 1, 2].map(dp => Math.max(...M.all.filter(n => n.depth === dp).map(n => n.w)));
+  M.COL = [0, root.w / 2 + GAPX];
+  M.COL[2] = M.COL[1] + colW[1] + KNOB + GAPX;
+  M.COL[3] = M.COL[2] + colW[2] + KNOB + GAPX;
+
+  for (const n of M.all) {
+    const cls = ["root", "dom", "sub", "leaf"][n.depth];
+    n.g = el("g", {class: `n ${cls}${n.depth === 3 ? " " + c.key(n.d) : ""}`}, gNodes);
+    n.g.__n = n;
+    if (n.parent && !n.rx) n.link = el("path", {class: "link"}, gLinks);  // only the first chip of a row is wired
+    el("rect", {x: 0, y: -H[n.depth] / 2, width: n.w.toFixed(1), height: H[n.depth], rx: [10, 6, 6, 4][n.depth]}, n.g);
+    if (n.depth === 0) {
+      el("text", {class: "t1", x: n.w / 2, y: -3}, n.g).textContent = c.title;
+      el("text", {class: "t2", x: n.w / 2, y: 16}, n.g).textContent = `${n.leaves.length} ${c.unit}`;
+      continue;
+    }
+    const pad = [0, 14, 12, 19][n.depth];
+    if (n.depth === 3) el("circle", {cx: 10, cy: 0, r: 3.6}, n.g);
+    el("text", {class: "lbl", x: pad, y: n.depth === 1 ? 5.5 : 4.3}, n.g).textContent = n.label;
+    if (n.num) el("text", {class: "num", x: (n.w - (n.depth === 3 ? 9 : 12)).toFixed(1), y: 4, "text-anchor": "end"}, n.g).textContent = n.num;
+    if (n.depth === 3) {
+      el("title", {}, n.g).textContent = `${n.d.name}：${n.d.desc}`;
+    } else {
+      n.knob = el("g", {class: "knob", transform: `translate(${n.side > 0 ? n.w + 12 : -12},0)`}, n.g);
+      el("circle", {r: 9}, n.knob);
+      n.knobT = el("text", {y: 3.5}, n.knob);
+      M.knobs.push(n);
+    }
+  }
+  M.byId = new Map(M.leaves.map(n => [n.d.id, n]));
+  return M;
+}
+let M = null;
+const models = {};
+
+const paintKnobs = () => {
+  for (const n of M.knobs) {
+    n.knob.classList.toggle("closed", !n.open);
+    n.knobT.textContent = n.open ? "−" : n.leaves.length;
+  }
+};
+
+// ---- layout: each side stacks its visible rows top-down, then centres on the root
+function layout() {
+  for (const n of M.all) n.vis = !n.parent || (n.parent.vis && n.parent.open);
+  for (const side of [1, -1]) {
+    const tops = M.doms.filter(k => k.side === side);
+    if (!tops.length) continue;
+    let cur = 0;
+    const place = (n, first) => {
+      if (!first) cur += GAPY[n.depth];
+      if (n.open && n.kids.length) {
+        if (n.depth === 2) for (const row of n.rows) { for (const l of row) l.y = cur + H[3] / 2; cur += H[3] + ROW; }
+        else n.kids.forEach((k, i) => place(k, i === 0));
+        n.y = (n.kids[0].y + n.kids[n.kids.length - 1].y) / 2;
+      } else {
+        n.y = cur + H[n.depth] / 2;
+        cur += H[n.depth] + ROW;
+      }
+    };
+    tops.forEach((k, i) => place(k, i === 0));
+    const mid = (tops[0].y + tops[tops.length - 1].y) / 2;
+    for (const t of tops) for (const n of [t, ...t.kids, ...t.leaves]) n.y -= mid;
+  }
+  M.root.y = 0;
+  for (const n of M.all) n.x = n.depth ? n.side * (M.COL[n.depth] + n.rx) : 0;
+}
+const left = (n, x) => n.depth === 0 ? -n.w / 2 : (n.side > 0 ? x : x - n.w);
+
+function draw(m) {
+  for (const n of m.all) {
+    if (!n.shown) continue;
+    n.g.setAttribute("transform", `translate(${left(n, n.cx).toFixed(1)},${n.cy.toFixed(1)})`);
+    if (!n.link) continue;
+    const p = n.parent;
+    const x1 = p.depth === 0 ? n.side * p.w / 2 : p.cx + n.side * (p.w + KNOB);
+    const mx = (x1 + n.cx) / 2;
+    n.link.setAttribute("d", `M${x1.toFixed(1)} ${p.cy.toFixed(1)}C${mx.toFixed(1)} ${p.cy.toFixed(1)} ${mx.toFixed(1)} ${n.cy.toFixed(1)} ${n.cx.toFixed(1)} ${n.cy.toFixed(1)}`);
+  }
+}
+
+// Nodes appear from / collapse into their nearest visible ancestor.
+let layoutRaf = 0;
+function relayout(ms = 320) {
+  const m = M;
+  for (const n of m.all) n.was = n.vis;
+  layout();
+  const anc = (n, key) => { let a = n; while (!a[key]) a = a.parent; return a; };
+  for (const n of m.all) {
+    const a = n.was ? n : anc(n, "was");
+    n.sx = a.cx; n.sy = a.cy;
+    const b = n.vis ? n : anc(n, "vis");
+    n.ex = b.x; n.ey = b.y;
+    n.shown = n.was || n.vis;
+    n.g.style.display = n.shown ? "" : "none";
+    if (n.link) n.link.style.display = n.g.style.display;
+  }
+  cancelAnimationFrame(layoutRaf);
+  const t0 = performance.now(), dur = reduce ? 0 : ms;
+  const step = now => {
+    const t = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - (1 - t) ** 3;
+    for (const n of m.all) {
+      if (!n.shown) continue;
+      n.cx = n.sx + (n.ex - n.sx) * e;
+      n.cy = n.sy + (n.ey - n.sy) * e;
+      const op = n.vis && !n.was ? e : !n.vis && n.was ? 1 - e : 1;
+      const o = op < 1 ? String(op) : "";
+      n.g.style.opacity = o;
+      if (n.link) n.link.style.opacity = o;
+    }
+    draw(m);
+    if (t < 1) { layoutRaf = requestAnimationFrame(step); return; }
+    for (const n of m.all) {
+      if (n.vis) continue;
+      n.shown = false;
+      n.g.style.display = "none";
+      if (n.link) n.link.style.display = "none";
+    }
+  };
+  layoutRaf = requestAnimationFrame(step);
+}
+
+// ---- camera
+const view = {x: 0, y: 0, k: 1};
+const clampK = k => Math.min(KMAX, Math.max(KMIN, k));
+function applyView() {
+  const tf = `translate(${view.x.toFixed(2)},${view.y.toFixed(2)}) scale(${view.k.toFixed(4)})`;
+  world.setAttribute("transform", tf);
+  $("dots").setAttribute("patternTransform", tf);
+  $("grid").style.opacity = view.k < 0.3 ? 0 : 1;
+  $("zl").textContent = Math.round(view.k * 100) + "%";
+}
+let flyRaf = 0;
+const stopFly = () => cancelAnimationFrame(flyRaf);
+function flyTo(x, y, k, ms = 420) {
+  stopFly();
+  const s = {...view}, t0 = performance.now(), dur = reduce ? 0 : ms;
+  const step = now => {
+    const t = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - (1 - t) ** 3;
+    view.x = s.x + (x - s.x) * e; view.y = s.y + (y - s.y) * e; view.k = s.k + (k - s.k) * e;
+    applyView();
+    if (t < 1) flyRaf = requestAnimationFrame(step);
+  };
+  flyRaf = requestAnimationFrame(step);
+}
+function zoomAt(f, px, py) {
+  const k = clampK(view.k * f);
+  view.x = px - (px - view.x) * k / view.k;
+  view.y = py - (py - view.y) * k / view.k;
+  view.k = k;
+  applyView();
+}
+function zoomStep(f) {
+  const px = innerWidth / 2, py = innerHeight / 2, k = clampK(view.k * f);
+  flyTo(px - (px - view.x) * k / view.k, py - (py - view.y) * k / view.k, k, 200);
+}
+function insets() {
+  const top = $("top").getBoundingClientRect().bottom + 16;
+  const sheet = !card.hidden && innerWidth <= 600;  // phone: the card is a bottom sheet
+  const cardW = !card.hidden && !sheet ? card.offsetWidth + 24 : 0;
+  const floor = Math.min($("legend").getBoundingClientRect().top, document.querySelector(".zoom").getBoundingClientRect().top,
+    sheet ? card.getBoundingClientRect().top : Infinity);
+  return {t: top, b: innerHeight - floor + 12, l: 24, r: 24 + cardW};
+}
+function fitNodes(nodes, ms = 480, kCap = 1.2) {
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const n of nodes) {
+    const lx = left(n, n.x), knob = n.knob ? KNOB : 0;
+    x0 = Math.min(x0, lx - (n.side < 0 ? knob : 0));
+    x1 = Math.max(x1, lx + n.w + (n.side > 0 ? knob : 0));
+    y0 = Math.min(y0, n.y - H[n.depth] / 2);
+    y1 = Math.max(y1, n.y + H[n.depth] / 2);
+  }
+  const p = insets(), W = innerWidth - p.l - p.r, Hh = innerHeight - p.t - p.b;
+  const k = clampK(Math.min(W / (x1 - x0), Hh / (y1 - y0), kCap));
+  flyTo(p.l + W / 2 - k * (x0 + x1) / 2, p.t + Hh / 2 - k * (y0 + y1) / 2, k, ms);
+}
+const fitAll = ms => fitNodes(M.all.filter(n => n.vis), ms);
+const visibleUnder = n => [n, ...n.kids.flatMap(k => k.vis ? visibleUnder(k) : [])];
+
+// ---- gestures: drag to pan, wheel to scroll, ctrl/cmd+wheel or pinch to zoom
+const pts = new Map();
+let gest = null, moved = false, downNode = null, downKnob = null, lastTap = {t: 0, x: 0, y: 0};
+stage.addEventListener("pointerdown", e => {
+  if (e.button > 1) return;
+  stage.setPointerCapture(e.pointerId);
+  pts.set(e.pointerId, [e.clientX, e.clientY]);
+  stopFly();
+  if (pts.size === 1) {
+    moved = false;
+    downKnob = e.target.closest(".knob");
+    downNode = e.target.closest(".n");
+    gest = {mode: "pan", x: e.clientX, y: e.clientY, vx: view.x, vy: view.y};
+  } else if (pts.size === 2) {
+    const [a, b] = [...pts.values()];
+    moved = true;
+    gest = {mode: "pinch", d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, k: view.k, vx: view.x, vy: view.y,
+      mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2};
+  }
+});
+stage.addEventListener("pointermove", e => {
+  if (!pts.has(e.pointerId) || !gest) return;
+  pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (gest.mode === "pan") {
+    const dx = e.clientX - gest.x, dy = e.clientY - gest.y;
+    if (!moved && Math.hypot(dx, dy) < 4) return;
+    moved = true;
+    stage.classList.add("drag");
+    view.x = gest.vx + dx; view.y = gest.vy + dy;
+    applyView();
+  } else if (pts.size === 2) {
+    const [a, b] = [...pts.values()];
+    const k = clampK(gest.k * Math.hypot(a[0] - b[0], a[1] - b[1]) / gest.d);
+    const wx = (gest.mx - gest.vx) / gest.k, wy = (gest.my - gest.vy) / gest.k;
+    view.k = k;
+    view.x = (a[0] + b[0]) / 2 - wx * k;
+    view.y = (a[1] + b[1]) / 2 - wy * k;
+    applyView();
+  }
+});
+const release = e => {
+  if (!pts.has(e.pointerId)) return;
+  pts.delete(e.pointerId);
+  if (pts.size === 1) {
+    const [p] = [...pts.values()];
+    gest = {mode: "pan", x: p[0], y: p[1], vx: view.x, vy: view.y};
+    return;
+  }
+  if (pts.size) return;
+  stage.classList.remove("drag");
+  if (!moved && e.type === "pointerup") tap(e);
+  gest = null;
+};
+stage.addEventListener("pointerup", release);
+stage.addEventListener("pointercancel", release);
+stage.addEventListener("wheel", e => {
+  e.preventDefault();
+  stopFly();
+  if (e.ctrlKey || e.metaKey) {
+    // Trackpad pinch arrives as ctrl+wheel with small deltas; cap so one mouse notch stays gentle.
+    const d = -e.deltaY * (e.deltaMode === 1 ? 0.05 : e.deltaMode ? 1 : 0.002) * (e.ctrlKey ? 10 : 1);
+    zoomAt(2 ** Math.max(-0.5, Math.min(0.5, d)), e.clientX, e.clientY);
+  } else {
+    const f = e.deltaMode === 1 ? 16 : 1;
+    view.x -= e.deltaX * f; view.y -= e.deltaY * f;
+    applyView();
+  }
+}, {passive: false});
+
+function tap(e) {
+  if (downKnob) { toggle(downKnob.parentNode.__n); return; }
+  if (downNode) { select(downNode.__n); return; }
+  const now = performance.now();
+  if (now - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 20) {
+    const px = e.clientX, py = e.clientY, k = clampK(view.k * 2);
+    flyTo(px - (px - view.x) * k / view.k, py - (py - view.y) * k / view.k, k, 260);
+    lastTap.t = 0;
+    return;
+  }
+  lastTap = {t: now, x: e.clientX, y: e.clientY};
+  select(null);
+}
+
+function toggle(n) {
+  n.open = !n.open;
+  paintKnobs();
+  relayout();
+  setLevelButtons(null);
+}
+function setLevel(lv) {
+  for (const n of M.knobs) n.open = n.depth < lv;
+  paintKnobs();
+  relayout();
+  setLevelButtons(lv);
+  fitAll();
+}
+const setLevelButtons = lv => {
+  M.level = lv;
+  document.querySelectorAll("[data-lv]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.lv === lv)));
+};
+
+// ---- selection & detail card
+const bars = n => {
+  const c = Object.fromEntries(M.c.keys.map(([k]) => [k, 0]));
+  for (const l of n.leaves) c[M.c.key(l.d)]++;
+  const tot = n.leaves.length || 1;
+  return `<div class="bars">${M.c.keys.map(([k, label, col, ring]) => `<div><span>${esc(M.kind === "bench" ? k : label)}</span><s style="width:${(c[k] / tot * 100).toFixed(1)}%;${ring ? `box-shadow:inset 0 0 0 1.5px ${col}` : `background:${col}`}"></s><em>${c[k]}</em></div>`).join("")}</div>`;
+};
+const leafList = ls => `<div class="list">${ls.map(l => `<button type="button" data-go="${esc(l.d.id)}">${esc(short(l.d.name))}</button>`).join("")}</div>`;
+const benchesUnder = n => n.depth === 2 ? n.d.benchmarks || [] : n.kids.flatMap(benchesUnder);
+const benchList = bs => `<div class="list">${bs.map(b => `<button type="button" data-xb="${esc(b.id)}"${b.pipelines.length ? "" : ` class="gapc"`}>${esc(b.name)}${b.pipelines.length ? `<b>${b.pipelines.length}</b>` : ""}</button>`).join("")}</div>`;
+const coverage = n => {
+  const bs = benchesUnder(n), cov = bs.filter(b => b.pipelines.length).length;
+  return bs.length ? `<h3>Benchmark 覆盖 ${cov} / ${bs.length}（数字 = 对应管线数，虚线 = 缺口，点击跳到 Benchmark 树）</h3>${benchList(bs)}` : "";
+};
+const KV = [["scale", "规模"], ["gate", "门禁"], ["knob", "难度"], ["evidence", "证据"], ["caveat", "注意"]];
+function cardHTML(n) {
+  const d = n.d, x = `<button type="button" class="x" data-act="close" aria-label="关闭">×</button>`;
+  const acts = `<div class="acts"><button type="button" data-act="focus">聚焦此分支</button><button type="button" data-act="toggle">${n.open ? "折叠" : "展开"}</button></div>`;
+  if (M.kind === "pipe") {
+    if (n.depth === 3) {
+      const mir = d.mirrors.map(id => BENCH.get(id));
+      return `${x}<p class="crumb">${esc(n.parent.parent.d.name)} › ${esc(n.parent.d.name)}</p><h2>${esc(d.name)}</h2>
+        <p class="en">${esc([d.org, d.date].filter(Boolean).join(" · "))}</p><span class="tag ${esc(d.open)}">${esc(F.open.values[d.open])}</span>
+        <p>${esc(d.desc)}</p>
+        <div class="vs">${["artifact", "source", "verifier"].map(k => `<span>${esc(F[k].label)} ${esc(F[k].values[d[k]])}</span>`).join("")}</div>
+        ${KV.filter(([k]) => d[k]).map(([k, l]) => `<h3>${l}</h3><p>${esc(d[k])}</p>`).join("")}
+        <h3>对应 benchmark ${mir.length} 个（点击跳到 Benchmark 树）</h3>
+        ${mir.length ? `<div class="list">${mir.map(b => `<button type="button" data-xb="${esc(b.id)}">${esc(b.name)}</button>`).join("")}</div>` : "<p>不直接对应单个 benchmark。</p>"}
+        ${d.mirrors_archived.length ? `<h3>原对标（已归档）</h3><p>${d.mirrors_archived.map(id => esc(P.bench_archive[id] || id)).join("、")}</p>` : ""}
+        <h3>主页</h3><p><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.url)}</a></p>`;
+    }
+    if (n.depth === 0) {
+      return `${x}<h2>${esc(d.name)}</h2><p class="en">${M.doms.length} 个 domain · ${M.all.filter(m => m.depth === 2).length} 个子类 · ${M.leaves.length} 条管线 · 更新于 ${esc(d.meta.updated)}</p>
+        <p>骨架与 Benchmark 树相同，另加「跨域基础设施」；叶子是数据管线，每条管线连到它能复刻、刷新或有训练增益的 benchmark。</p>
+        <h3>开放程度</h3>${bars(n)}${coverage(n)}`;
+    }
+    return `${x}${n.depth === 2 ? `<p class="crumb">${esc(n.parent.d.name)}</p>` : ""}<h2>${esc(d.name)}</h2><p class="en">${esc(d.name_en)} · ${n.leaves.length} 条管线</p>
+      ${d.desc ? `<p>${esc(d.desc)}</p>` : ""}<h3>开放程度</h3>${bars(n)}${coverage(n)}
+      ${n.depth === 2 && n.leaves.length ? `<h3>管线</h3>${leafList(n.leaves)}` : ""}${acts}`;
+  }
+  if (n.depth === 3) {
+    const cited = new Set(d.cited_by || []), ps = MIRRORED.get(d.id) || [];
+    return `${x}<p class="crumb">${esc(n.parent.parent.d.name)} › ${esc(n.parent.d.name)}</p><h2>${esc(d.name)}</h2>
+      ${d.version ? `<p class="en">${esc(d.version)}</p>` : ""}<span class="tag ${esc(d.status)}">${esc(d.status)}</span>
+      <p>${esc(d.desc)}</p>
+      <h3>出现在 ${cited.size} / ${SRC.length} 家厂商的发布评测表</h3>
+      <div class="vs">${SRC.map(s => `<span class="${cited.has(s.id) ? "on" : ""}">${esc(s.short)}</span>`).join("")}</div>
+      <h3>对应数据管线 ${ps.length} 条（点击跳到数据管线树）</h3>
+      ${ps.length ? `<div class="list">${ps.map(id => `<button type="button" data-xp="${esc(id)}">${esc(short(PIPE.get(id).name))}</button>`).join("")}</div>` : `<p class="gapn">缺口：数据管线树里还没有能复刻它的管线。</p>`}
+      ${d.aliases ? `<h3>别名</h3><p>${d.aliases.map(esc).join("、")}</p>` : ""}
+      ${d.url ? `<h3>主页</h3><p><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.url)}</a></p>` : ""}`;
+  }
+  if (n.depth === 0) {
+    return `${x}<h2>${esc(d.name)}</h2><p class="en">${M.doms.length} 个 domain · ${M.all.filter(m => m.depth === 2).length} 个子类 · ${M.leaves.length} 个 benchmark · 另有 ${d.archive.length} 个已归档 · 更新于 ${esc(d.meta.updated)}</p>
+      <p>${esc(d.meta.principle)}</p>${bars(n)}<h3>来源</h3><div class="lbls">${SRC.map(s => `<div><b>${esc(s.short)}</b>：${esc(s.name)}</div>`).join("")}</div>`;
+  }
+  const labels = Object.entries(d.labels || {});
+  return `${x}${n.depth === 2 ? `<p class="crumb">${esc(n.parent.d.name)}</p>` : ""}<h2>${esc(d.name)}</h2><p class="en">${esc(d.name_en)} · ${n.leaves.length} 个 benchmark</p>
+    ${d.desc ? `<p>${esc(d.desc)}</p>` : ""}
+    ${labels.length ? `<h3>厂商原始分组</h3><div class="lbls">${labels.map(([k, v]) => `<div><b>${esc(SRC.find(s => s.id === k).short)}</b>：${esc(v)}</div>`).join("")}</div>` : ""}
+    <h3>状态分布</h3>${bars(n)}
+    ${n.depth === 2 ? `<h3>Benchmark</h3>${leafList(n.leaves)}` : ""}${acts}`;
+}
+// A wrapped leaf has no link of its own; it lights up the link of its row's first chip.
+const linkPath = n => {
+  const out = [];
+  for (let a = n.depth === 3 ? n.row[0] : n; a.parent; a = a.parent) if (a.link) out.push(a.link);
+  return out;
+};
+function paintCard() {
+  if (!M.sel) { card.hidden = true; return; }
+  card.innerHTML = cardHTML(M.sel);
+  card.style.top = $("top").getBoundingClientRect().bottom + 12 + "px";
+  card.hidden = false;
+  card.scrollTop = 0;
+}
+function select(n, fly = false) {
+  if (M.sel) {
+    M.sel.g.classList.remove("sel");
+    for (const l of linkPath(M.sel)) l.classList.remove("on");
+  }
+  M.sel = n;
+  paintCard();
+  if (!n) return;
+  n.g.classList.add("sel");
+  for (const l of linkPath(n)) l.classList.add("on");
+  if (fly) centerOn(n);
+}
+function centerOn(n) {
+  const p = insets(), k = Math.max(view.k, 1);
+  const cx = left(n, n.x) + n.w / 2;
+  flyTo(p.l + (innerWidth - p.l - p.r) / 2 - k * cx, p.t + (innerHeight - p.t - p.b) / 2 - k * n.y, k);
+}
+function reveal(n) {
+  let changed = false;
+  for (let a = n.parent; a; a = a.parent) if (!a.open) { a.open = true; changed = true; }
+  if (changed) { paintKnobs(); relayout(); setLevelButtons(null); }
+}
+function goTo(kind, id) {
+  show(kind);
+  const n = M.byId.get(id);
+  if (!n) return;
+  // A search left over in the target tab would dim the node we jump to.
+  if ($("q").value) { $("q").value = ""; search(); }
+  reveal(n);
+  select(n, true);
+}
+card.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const {go, xp, xb, act} = b.dataset;
+  if (go) { const n = M.byId.get(go); reveal(n); select(n, true); return; }
+  if (xp) { goTo("pipe", xp); return; }
+  if (xb) { goTo("bench", xb); return; }
+  if (act === "close") select(null);
+  if (act === "toggle") { toggle(M.sel); select(M.sel); }
+  if (act === "focus") {
+    if (!M.sel.open) { M.sel.open = true; paintKnobs(); relayout(); }
+    fitNodes(visibleUnder(M.sel), 480, 1.4);
+  }
+});
+
+// ---- search & legend filter (dim, never remove, so the layout stays put)
+function paintDim() {
+  const q = $("q").value.trim(), set = new Set(M.hits);
+  for (const n of M.leaves) {
+    n.ok = (!q || set.has(n)) && M.on[M.c.key(n.d)];
+    n.g.classList.toggle("dim", !n.ok);
+    n.g.classList.toggle("hit", !!q && set.has(n));
+  }
+  for (const n of M.knobs) n.g.classList.toggle("dim", (n.leaves.length > 0 || !!q) && !n.leaves.some(l => l.ok));
+  for (const n of M.all) if (n.link) n.link.classList.toggle("dim", n.depth === 3 ? n.row.every(l => !l.ok) : n.g.classList.contains("dim"));
+}
+function search() {
+  const q = $("q").value.trim().toLowerCase();
+  M.hits = q ? M.leaves.filter(n => M.c.text(n).join(" ").toLowerCase().includes(q)) : [];
+  M.hitIdx = -1;
+  let changed = false;
+  for (const h of M.hits) for (let a = h.parent; a; a = a.parent) if (!a.open) { a.open = true; changed = true; }
+  if (changed) { paintKnobs(); relayout(); setLevelButtons(null); }
+  paintDim();
+  $("qn").textContent = q ? `${M.hits.length} 个` : "";
+}
+$("q").addEventListener("input", search);
+$("q").addEventListener("keydown", e => {
+  if (e.key === "Escape") { $("q").value = ""; search(); $("q").blur(); }
+  if (e.key !== "Enter" || !M.hits.length) return;
+  e.preventDefault();
+  M.hitIdx = (M.hitIdx + (e.shiftKey ? M.hits.length - 1 : 1)) % M.hits.length;
+  select(M.hits[M.hitIdx], true);
+  $("qn").textContent = `${M.hitIdx + 1} / ${M.hits.length}`;
+});
+const paintLegend = () => {
+  $("legend").innerHTML = M.c.keys.map(([k, label, col, ring]) =>
+    `<button type="button" data-st="${k}" aria-pressed="${M.on[k]}"><i style="${ring ? `background:none;box-shadow:inset 0 0 0 1.5px ${col}` : `background:${col}`}"></i><span>${esc(label)}</span><b>${M.leaves.filter(n => M.c.key(n.d) === k).length}</b></button>`).join("")
+    + `<span class="help">${M.c.help} · 拖动平移 · 滚轮滑动 · ⌘/Ctrl+滚轮或双指捏合缩放 · 双击空白放大 · 点圆钮折叠展开 · 点节点看详情</span>`;
+};
+$("legend").addEventListener("click", e => {
+  const b = e.target.closest("[data-st]");
+  if (!b) return;
+  M.on[b.dataset.st] = !M.on[b.dataset.st];
+  b.setAttribute("aria-pressed", String(M.on[b.dataset.st]));
+  paintDim();
+});
+
+// ---- tabs: each tree keeps its own camera, folds, selection and search while hidden
+function show(kind) {
+  if (M && M.kind === kind) return;
+  if (M) { M.view = {...view}; M.q = $("q").value; M.g.style.display = "none"; }
+  stopFly();
+  const fresh = !models[kind];
+  M = models[kind] || (models[kind] = makeModel(kind));
+  M.g.style.display = "";
+  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === kind)));
+  try { history.replaceState(null, "", kind === "pipe" ? "#pipelines" : location.pathname + location.search); } catch {}  // some browsers refuse on file://
+  const subs = M.all.filter(n => n.depth === 2).length;
+  $("meta").textContent = `${M.doms.length} 个 domain · ${subs} 个子类 · ${M.leaves.length} ${M.c.unit} · `
+    + (kind === "pipe" ? `${nCovered} / ${MIRRORED.size} 个 benchmark 有对应管线` : `更新于 ${T.meta.updated}`);
+  $("q").value = M.q;
+  $("qn").textContent = M.q ? `${M.hits.length} 个` : "";
+  paintLegend();
+  setLevelButtons(M.level);
+  paintCard();
+  if (fresh) {
+    paintKnobs();
+    layout();
+    for (const n of M.all) { n.cx = n.x; n.cy = n.y; n.shown = true; }
+    draw(M);
+    fitAll(0);
+  } else {
+    Object.assign(view, M.view);
+    applyView();
+  }
+}
+document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => show(b.dataset.tab)));
+
+// ---- controls
+document.querySelectorAll("[data-lv]").forEach(b => b.addEventListener("click", () => setLevel(+b.dataset.lv)));
+$("zi").addEventListener("click", () => zoomStep(1.3));
+$("zo").addEventListener("click", () => zoomStep(1 / 1.3));
+$("fit").addEventListener("click", () => fitAll());
+addEventListener("keydown", e => {
+  if (e.target.closest("input, button") && e.key !== "Escape") return;
+  if (e.key === "+" || e.key === "=") zoomStep(1.3);
+  else if (e.key === "-" || e.key === "_") zoomStep(1 / 1.3);
+  else if (e.key === "0") fitAll();
+  else if (e.key === "/") { e.preventDefault(); $("q").focus(); }
+  else if (e.key === "Escape") select(null);
+  else if (e.key.startsWith("Arrow")) {
+    const s = 80;
+    view.x += e.key === "ArrowLeft" ? s : e.key === "ArrowRight" ? -s : 0;
+    view.y += e.key === "ArrowUp" ? s : e.key === "ArrowDown" ? -s : 0;
+    applyView();
+  }
+});
+
+show(location.hash === "#pipelines" ? "pipe" : "bench");
+}
+</script>
+</body>
+</html>

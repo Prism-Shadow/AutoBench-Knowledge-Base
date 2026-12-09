@@ -1,0 +1,1715 @@
+# LLM benchmark taxonomy: root -> domain -> subdomain -> benchmark.
+# Single source of truth; run `python3 build.py` to regenerate taxonomy.json, TREE.md, tree.html, canvas.html, tree.svg.
+#
+# Leaf fields:
+#   id        unique slug
+#   name      name as used in vendor reports
+#   version   versions / variants seen in 2026 reports (optional)
+#   desc      one-line description (Chinese)
+#   status    frontier  = in a late-2026 flagship (instruct/agent) launch table, still discriminative
+#             saturated = still cited, but top models are near the ceiling
+#             candidate = released 2025-12 or later, not yet in the flagship tables read; kept and watched
+#             active    = maintained or widely used, but absent from the flagship tables read (or base-model tables only)
+#             (legacy = mostly dropped; such benchmarks now live in `archive`, not in the tree)
+#   cited_by  source ids whose launch table / model card actually lists it (checked, not inferred)
+#   url       homepage or primary paper, only when confirmed (source page, own site, or a resolved paper id) (optional)
+#   via       how a leaf got in when not from the launch tables: abkb = merged from
+#             Prism-Shadow/AutoBench-Knowledge-Base, see kb_align/ (optional)
+#
+# `archive` holds benchmarks retired from the tree, so history and old pipeline edges still resolve:
+#   from = subdomain it sat in; succ = what took its place; mirror_to = successor with the identical task
+#   format that pipeline `mirrors` were moved to (otherwise the edge survives only in mirrors_archived).
+
+meta:
+  title: LLM Benchmark Tree
+  updated: "2026-12-08"
+  principle: >-
+    Domain 划分取 9 家 2026 下半年旗舰发布评测表分组标签的共识，冲突时以 Anthropic 为先；
+    只收公开或第三方可复现的 benchmark，厂商纯内部评测仅在其代表一类能力时收录并在说明中标注。
+    另并入 AutoBench-Knowledge-Base 对齐后保留的评测（via: abkb，未进旗舰表的标 candidate 或 active，见 kb_align/）。
+
+sources:
+  - id: anthropic
+    short: Claude 5.x
+    name: Anthropic 2026 下半年发布页：Fable/Mythos 5.2 (2026-11-09，主)、Haiku 5.5、Sonnet 5.5、Opus 5.5、Fable/Mythos 5.1、Opus 5 (2026-07)
+    url: https://www.anthropic.com/claude-fable-and-mythos-5-2
+  - id: openai
+    short: GPT-6.2 Astra/Sol
+    name: OpenAI, Introducing GPT-6.2 Astra and Sol + System Card (2026-12)
+    url: https://openai.com/index/introducing-gpt-6-2-astra-sol/
+  - id: google
+    short: Gemini 4
+    name: Google DeepMind, Gemini 4 Neon / Carbon / Argon / Hydrogen model cards & evaluation PDFs (2026-10 ~ 11)
+    url: https://deepmind.google/models/model-cards/gemini-4-neon/
+  - id: xai
+    short: Grok 4.7
+    name: xAI (SpaceXSI), Grok 4.7 launch page + model card (2026-09-21)
+    url: https://x.ai/news/grok-4-7
+  - id: minimax
+    short: MiniMax-M4
+    name: MiniMax-M4 Technical Report (2026-12-03), Table 2 + Appendix B
+  - id: kimi
+    short: Kimi K3.1 Pro
+    name: Moonshot, Kimi K3.1 Pro model card & blog (2026-10/11)；部分条目来自 Kimi K3 README (2026-07)
+    url: https://huggingface.co/moonshotai/Kimi-K3.1-Pro
+  - id: deepseek
+    short: DeepSeek-V4.1
+    name: DeepSeek-V4.1-Flash / V4.1-Flash-1017 model cards（含 Base 表，2026-09 / 10）
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+  - id: glm
+    short: GLM-5.3
+    name: Z.ai, GLM-5.3 blog & model card (2026-08)；GLM-5.4 博客消融图 (2026-11)
+    url: https://z.ai/blog/glm-5.3
+  - id: qwen
+    short: Qwen4 / Qwen3.8
+    name: Alibaba, Qwen4-Max blog (2026-11) / Qwen4-35B-A3B card (2026-12) / Qwen3.8-Max blog (2026-08)
+    url: https://qwen.ai/blog?id=qwen4-max
+
+domains:
+  # ------------------------------------------------------------------
+  - id: coding
+    name: 编程与软件工程
+    name_en: Coding & Software Engineering
+    desc: 在真实代码库与终端里完成长程工程任务。2026 年评测重心已从函数级生成全面转向小时级、仓库级的 agentic coding。
+    labels:
+      anthropic: Agentic coding / Agentic terminal coding
+      google: Agentic coding
+      xai: Software engineering / Multi-hour terminal work
+      minimax: Agentic Coding
+      kimi: Coding
+      glm: Coding
+      qwen: Coding Agent
+    subdomains:
+      - id: coding.swe
+        name: 仓库级软件工程
+        name_en: Repository-level SWE
+        benchmarks:
+          - id: frontier-swe
+            name: FrontierSWE
+            version: v2
+            desc: Proximal 出品，34 个超长程工程挑战（单题最长 20 小时），按部分得分计
+            status: frontier
+            cited_by: [anthropic, google, xai, minimax, kimi, glm, qwen]
+            url: https://www.frontierswe.com/
+          - id: deepswe
+            name: DeepSWE
+            version: v1.1
+            desc: Datacurve 出品，113 个从零编写的长程 SWE 任务，覆盖 91 个仓库、5 种语言
+            status: frontier
+            cited_by: [google, xai, kimi, deepseek, glm, qwen]
+            url: https://deepswe.datacurve.ai
+          - id: frontiercode
+            name: FrontierCode
+            version: "2.0（Cognition）；Artificial Analysis 托管版 FrontierCode-AA 2.0"
+            desc: 132 个真实开源仓库改动任务，以资深维护者是否愿意合并为标准，并考察是否推断出未写明的需求
+            status: frontier
+            cited_by: [anthropic, openai, google, minimax, qwen]
+            url: https://cognition.com/blog/frontier-code-2.0
+          - id: swe-marathon
+            name: SWE-Marathon
+            version: v1.1 / v1.2
+            desc: Abundant AI 出品，20 个多小时级工程任务（含 GPU 优化类）
+            status: frontier
+            cited_by: [xai, minimax, kimi, glm]
+            url: https://www.swe-marathon.org/
+          - id: swe-sweep
+            name: SWE-sweep
+            aliases: [SWE-SWEEP]
+            desc: Meta 出品，不给 issue 与位置提示，在真实仓库中自主找出并修复潜在 bug（约 4000 个 bug、22 种语言）
+            status: frontier
+            cited_by: [google, minimax]
+            url: https://swesweep.com/
+          - id: cursorbench
+            name: CursorBench
+            version: "3.2 / 4.0 / 4.1"
+            desc: 取自真实 Cursor 会话的长程编码任务
+            status: frontier
+            cited_by: [anthropic, google, xai]
+            url: https://cursor.com/cursorbench
+          - id: swe-bench-pro
+            name: SWE-bench Pro
+            desc: Scale AI 发布的去污染、更难的 SWE-bench 后继版本
+            status: frontier
+            cited_by: [qwen]
+          - id: specengineeringbench
+            name: SpecEngineeringBench
+            desc: 只给中立 PRD、不给 issue 线索，考自主写测试与多缺陷定位（78 个仓库、531 个共存缺陷）
+            status: candidate
+            cited_by: []
+            url: https://arxiv.org/abs/2611.32973
+            via: abkb
+          - id: swe-cowork
+            name: SWE-CoWork
+            desc: 101 个真实仓库，每题配 26 位规则驱动的数字同事及看板、聊天、CI 历史，考组织内协同编码
+            status: candidate
+            cited_by: []
+            url: https://arxiv.org/abs/2611.20218
+            via: abkb
+      - id: coding.terminal
+        name: 终端与命令行
+        name_en: Terminal & CLI
+        benchmarks:
+          - id: terminal-bench
+            name: Terminal-Bench
+            version: "2.1 / 3.0 / 4.0 / 4.1（2026 下半年主流为 4.x）"
+            desc: 真实终端中的困难工作流（4.0 为 66 个任务、单题最长 8 小时；4.1 任务相同、加固 verifier）；Google 报告防作弊校正口径
+            status: frontier
+            cited_by: [anthropic, google, xai, minimax, kimi, deepseek, glm, qwen]
+            url: https://www.tbench.ai/
+      - id: coding.build
+        name: 从零构建与软件复刻
+        name_en: Greenfield Building & Replication
+        benchmarks:
+          - id: programbench
+            name: ProgramBench
+            desc: 黑盒软件复刻：只给二进制与文档，从零重建行为一致的程序（约 200 个项目）；各家计分口径不同（Almost@1 等）
+            status: frontier
+            cited_by: [minimax, kimi, deepseek, glm, qwen]
+            url: https://www.vals.ai/benchmarks/programbench
+          - id: nl2repo
+            name: NL2Repo-Bench
+            version: 标准版 / Pro
+            desc: 由自然语言需求从零生成完整代码仓库
+            status: frontier
+            cited_by: [minimax, deepseek, glm, qwen]
+          - id: vibe-code-bench
+            name: Vibe Code Bench
+            version: v1.1.1
+            desc: Vals AI 出品，从零构建 Web 应用，用自动化 UI 测试验收
+            status: frontier
+            cited_by: [google, minimax]
+            url: https://www.vals.ai/benchmarks/vibe-code
+      - id: coding.web
+        name: Web 前端与视觉设计
+        name_en: Web & Design Generation
+        benchmarks:
+          - id: code-arena-webdev
+            name: Code Arena (WebDev)
+            aliases: [WebDev Arena, CodeArena]
+            desc: Arena 的 Web 开发人类盲评 Elo 榜
+            status: frontier
+            cited_by: [google, minimax, qwen]
+            url: https://arena.ai/leaderboard/code/webdev
+          - id: designarena
+            name: DesignArena
+            version: HTML / Code 赛道
+            desc: 前端与视觉设计产物的人类偏好对战榜
+            status: frontier
+            cited_by: [minimax]
+            url: https://www.designarena.ai/leaderboard
+          - id: aa-3d
+            name: AA-3D
+            desc: Artificial Analysis 的交互式 3D 体验生成，人类盲评两两对比 Elo
+            status: frontier
+            cited_by: [openai]
+      - id: coding.competitive
+        name: 算法与竞赛编程
+        name_en: Competitive Programming
+        benchmarks:
+          - id: codeforces
+            name: Codeforces Rating
+            desc: 在 Codeforces 竞赛题上折算的等级分
+            status: frontier
+            cited_by: [deepseek]
+          - id: livecodebench
+            name: LiveCodeBench
+            desc: 持续收集新竞赛题、抗污染的代码生成评测
+            status: active
+            cited_by: []
+            url: https://livecodebench.github.io
+      - id: coding.function
+        name: 函数级代码生成
+        name_en: Function-level Code Generation
+        benchmarks:
+          - id: aider-polyglot
+            name: Aider Polyglot
+            desc: 多语言 Exercism 难题上的代码编辑能力
+            status: active
+            cited_by: []
+
+  # ------------------------------------------------------------------
+  - id: agents
+    name: 智能体与工具使用
+    name_en: Agents & Tool Use
+    desc: 调用工具与 MCP、操作电脑和手机、联网检索。国产厂商普遍把这一类统称 Agentic。
+    labels:
+      anthropic: Computer use / Agentic search
+      google: Computer use
+      minimax: General Agent Capabilities
+      kimi: Agentic
+      deepseek: Agentic
+      glm: Agentic
+      qwen: General Agent / Visual Agent & Coding
+    subdomains:
+      - id: agents.tool
+        name: 工具调用与 MCP
+        name_en: Tool Use & MCP
+        benchmarks:
+          - id: toolathlon
+            name: Toolathlon
+            version: Verified
+            desc: 跨数十个真实应用（MCP 服务器）的长链路工具调用任务
+            status: frontier
+            cited_by: [kimi, glm, qwen]
+          - id: mcp-atlas
+            name: MCP-Atlas
+            desc: Scale AI 的真实 MCP 服务器多工具调用评测（见于 Kimi K3）
+            status: frontier
+            cited_by: [kimi]
+          - id: mcpmark
+            name: MCPMark
+            version: Verified
+            desc: 在 Notion、GitHub、Postgres 等真实 MCP 环境中完成读写任务（见于 Kimi K3）
+            status: frontier
+            cited_by: [kimi]
+          - id: tau-bench
+            name: τ-bench 系列
+            version: τ²-bench / τ³-Banking
+            desc: 客服场景中与模拟用户多轮交互并按业务策略调用工具（τ³-Banking 见于 Kimi K3）
+            status: frontier
+            cited_by: [kimi]
+            url: https://github.com/sierra-research/tau2-bench
+          - id: skillsbench
+            name: SkillsBench
+            version: v1.1
+            desc: 87 个任务，考察智能体使用 Skills 技能包完成任务
+            status: frontier
+            cited_by: [qwen]
+          - id: bfcl
+            name: BFCL
+            version: v4
+            desc: Berkeley Function Calling Leaderboard，函数调用准确性
+            status: active
+            cited_by: []
+            url: https://gorilla.cs.berkeley.edu/leaderboard.html
+      - id: agents.computer
+        name: 计算机与手机使用（GUI）
+        name_en: Computer & Mobile Use
+        benchmarks:
+          - id: osworld
+            name: OSWorld
+            version: "2.0 / 2.1（Full Set / Offline Set）；OSWorld-Verified"
+            desc: 在真实桌面操作系统中通过 GUI 完成跨应用长程工作流（2.1 含无网 Offline 子集）
+            status: frontier
+            cited_by: [anthropic, google, minimax, kimi, qwen]
+            url: https://os-world.github.io
+          - id: androidworld
+            name: AndroidWorld
+            desc: Android 手机环境中的 GUI 任务
+            status: frontier
+            cited_by: [qwen]
+          - id: mobileworld
+            name: MobileWorld
+            desc: 移动端 GUI 智能体任务
+            status: frontier
+            cited_by: [qwen]
+          - id: webarena
+            name: WebArena
+            version: Verified
+            desc: 自建网站环境中的浏览器操作任务
+            status: frontier
+            cited_by: [qwen]
+      - id: agents.search
+        name: 联网检索与深度研究
+        name_en: Agentic Search & Deep Research
+        benchmarks:
+          - id: browsecomp
+            name: BrowseComp
+            desc: OpenAI 发布，需要长时间浏览才能找到的难查事实
+            status: frontier
+            cited_by: [kimi]
+            url: https://openai.com/index/browsecomp/
+          - id: wandr
+            name: WANDR
+            desc: Perplexity 出品（Wide ANd Deep Research），约 500 个又广又深的数据收集任务
+            status: frontier
+            cited_by: [anthropic, google]
+          - id: widesearch
+            name: WideSearch
+            desc: 广度信息收集，按 item-F1 计分
+            status: frontier
+            cited_by: [qwen]
+          - id: deepsearchqa
+            name: DeepSearchQA
+            desc: 深度检索问答，按 F1 计分
+            status: frontier
+            cited_by: [anthropic, kimi]
+          - id: researchrubrics
+            name: ResearchRubrics
+            desc: 深度研究报告的 rubric 评分（见于 Kimi K3）
+            status: frontier
+            cited_by: [kimi]
+          - id: browsecomp-zh
+            name: BrowseComp-ZH
+            desc: BrowseComp 的中文网络版本
+            status: active
+            cited_by: []
+      - id: agents.general
+        name: 通用智能体偏好
+        name_en: General Agent Preference
+        benchmarks:
+          - id: agent-arena
+            name: Agent Arena
+            desc: Arena 的真实智能体任务人类偏好综合榜
+            status: frontier
+            cited_by: [google, minimax, qwen]
+            url: https://arena.ai/leaderboard/agent
+          - id: claw-eval
+            name: Claw-Eval
+            desc: 300 项人工核验任务（含 38 项模拟用户多轮），同时评完成度、安全性与多次运行稳健性
+            status: active
+            cited_by: []
+            url: https://arxiv.org/abs/2604.06132
+            via: abkb
+          - id: agencybench
+            name: AgencyBench
+            desc: 上海交大等出品，32 个场景 138 项任务，单场景平均约 90 次工具调用、上下文达百万 token，按交付物评分
+            status: active
+            cited_by: []
+            url: https://aclanthology.org/2026.acl-long.337/
+            via: abkb
+
+  # ------------------------------------------------------------------
+  - id: work
+    name: 知识工作与专业领域
+    name_en: Knowledge Work & Professional Domains
+    desc: 产出可交付的专业成果（报告、表格、法律/金融/医疗判断），按经济价值或行业专家标准评分。2026 年各家增长最快的一类。
+    labels:
+      anthropic: Knowledge work / Business workflows
+      openai: Professional outputs that match industry standards
+      google: Knowledge work
+      xai: Multi-hour office work / Legal work / Clinical reasoning
+      minimax: Finance & Business
+    subdomains:
+      - id: work.general
+        name: 综合知识工作
+        name_en: General Knowledge Work
+        benchmarks:
+          - id: agents-last-exam
+            name: Agents' Last Exam
+            version: v1.1（ALL / CLI）
+            desc: UC Berkeley RDI 出品，长程、有经济价值、结果可验证的职业任务（Google 评测文档称 v1.1 为 122 题）
+            status: frontier
+            cited_by: [openai, google, kimi, deepseek, glm, qwen]
+            url: https://agents-last-exam.org/leaderboard
+          - id: gdpval
+            name: GDPval
+            version: v2（OpenAI 内部长程版）；GDPval-AA v2 / v2.1（Elo）
+            desc: 覆盖 44 个职业的真实工作交付物，专家盲评；GDPval-AA 为 Artificial Analysis 托管的 Elo 版
+            status: frontier
+            cited_by: [anthropic, openai, xai, kimi, glm]
+            url: https://openai.com/index/gdpval/
+          - id: aa-briefcase
+            name: AA-Briefcase
+            version: v1.1
+            desc: Artificial Analysis 私有基准，4 个多周项目、91 个任务，Elo 计分
+            status: frontier
+            cited_by: [anthropic, xai, kimi, qwen]
+          - id: apex-agents
+            name: APEX-Agents
+            version: v1.1
+            desc: Mercor 出品，投行、咨询、律所等专业服务的长程任务
+            status: frontier
+            cited_by: [kimi, deepseek, qwen]
+            url: https://www.mercor.com/apex/apex-agents-leaderboard/
+          - id: jobbench
+            name: JobBench
+            desc: 按职业岗位构造的真实专业任务
+            status: frontier
+            cited_by: [kimi, qwen]
+          - id: remote-labor-index
+            name: Remote Labor Index (RLI)
+            desc: CAIS 与 Scale AI 出品，240 个真实付费自由职业项目，按能否达到委托方验收标准计分
+            status: frontier
+            cited_by: [anthropic]
+          - id: gdpx
+            name: GDPx
+            version: v1.0
+            desc: SemiAnalysis 出品，覆盖 11 个领域的专家级经济价值任务
+            status: frontier
+            cited_by: [minimax]
+            url: https://gdpx.semianalysis.com/
+          - id: lifeval
+            name: LifeVal
+            desc: OpenAI 发布，按个人需求定制的日常任务
+            status: frontier
+            cited_by: [openai]
+          - id: frontiercowork
+            name: FrontierCowork
+            desc: 6 大领域 21 类共 120 项 Harbor 专业交付任务，刻画工作接续、长程执行、动态适应等挑战
+            status: candidate
+            cited_by: []
+            url: https://arxiv.org/abs/2611.41685
+            via: abkb
+          - id: theagentcompany
+            name: TheAgentCompany
+            desc: CMU 出品，模拟软件公司（GitLab、ownCloud、RocketChat 与数字同事）中的 175 项任务，按检查点给分
+            status: active
+            cited_by: []
+            url: https://arxiv.org/abs/2412.14161
+            via: abkb
+      - id: work.automation
+        name: 业务流程自动化
+        name_en: Business Workflow Automation
+        benchmarks:
+          - id: automationbench
+            name: AutomationBench
+            version: 1.0.6；AutomationBench-AA
+            desc: Zapier 出品，通过 API 跨 SaaS 应用执行业务流程，按最终系统状态确定性判分
+            status: frontier
+            cited_by: [anthropic, openai, google, kimi, deepseek, glm, qwen]
+            url: https://zapier.com/benchmarks
+      - id: work.office
+        name: 办公文档与表格
+        name_en: Office Documents & Spreadsheets
+        benchmarks:
+          - id: officeqa-pro
+            name: OfficeQA Pro
+            version: v1 / v2
+            desc: 在真实财务文档（以页面图片给出）上做检索、跨文档核对与多步数值推理
+            status: frontier
+            cited_by: [kimi]
+          - id: gdp-pdf
+            name: GDP.pdf
+            desc: 基于 PDF 文档的专业任务，按 rubric 评分
+            status: frontier
+            cited_by: [kimi]
+          - id: spreadsheetbench
+            name: SpreadsheetBench
+            version: "2"
+            desc: 真实电子表格的操作与分析任务（见于 Kimi K3）
+            status: frontier
+            cited_by: [kimi]
+          - id: aa-analystagent
+            name: AA-AnalystAgent
+            desc: Artificial Analysis 出品，对表格与文档做端到端定量分析（80 题、14 个领域，pass^5）
+            status: frontier
+            cited_by: [openai]
+          - id: evocowork
+            name: EvoCowork
+            desc: 240 项 PPT/Word/Excel/跨文档办公任务，原子 rubric 加确定性 judge
+            status: candidate
+            cited_by: []
+            url: https://arxiv.org/abs/2610.14828
+            via: abkb
+          - id: omegause-officeval
+            name: OmegaUse-OfficeVal
+            desc: 百度出品，100 项脱敏真实办公需求（人工平均 2.32 小时），按工时与估价加权打分
+            status: candidate
+            cited_by: []
+            url: https://arxiv.org/abs/2607.27155
+            via: abkb
+      - id: work.data
+        name: 数据分析与表格
+        name_en: Data Analysis & Tables
+        benchmarks:
+          - id: dacomp
+            name: DAComp
+            version: DA
+            desc: 字节 Seed 出品，覆盖数仓工程与开放式业务分析的全生命周期数据智能评测（中英双语）
+            status: candidate
+            cited_by: []
+            url: https://arxiv.org/abs/2512.04324
+            via: abkb
+          - id: dabstep
+            name: DABstep
+            desc: Hugging Face 与 Adyen 出品，真实支付数据加业务手册上的多步数据分析，450 余题，维护官方榜单
+            status: active
+            cited_by: []
+            url: https://arxiv.org/abs/2506.23719
+            via: abkb
+          - id: tableagent-bench
+            name: TableAgent-Bench
+            desc: ICML 2026，2,275 张工业表、1,310 段多轮对话的交互式表格问答，配 10 个工具的沙箱
+            status: active
+            cited_by: []
+            url: https://proceedings.mlr.press/v306/huang26cf.html
+            via: abkb
+          - id: tsrbench
+            name: TSRBench
+            desc: 多模态时间序列推理，4,125 题，覆盖 15 类任务、14 个领域
+            status: active
+            cited_by: []
+            url: https://arxiv.org/abs/2601.18744
+            via: abkb
+      - id: work.finance
+        name: 金融
+        name_en: Finance
+        benchmarks:
+          - id: finance-agent
+            name: Finance Agent
+            version: v2 / v2.1（Vals AI）
+            desc: 金融分析师核心工作：检索财报、计算、给出结论
+            status: frontier
+            cited_by: [google, minimax, kimi]
+          - id: frontier-finance
+            name: Frontier Finance
+            desc: 覆盖选股到盈利分析的完整投资流程，用 Finance Agent v2 harness 评测
+            status: frontier
+            cited_by: [minimax, kimi]
+          - id: tax-agent-bench
+            name: Tax Agent Bench
+            desc: Vals AI 出品，研究级美国公司税问题
+            status: frontier
+            cited_by: [google, minimax]
+          - id: banker-tool-bench
+            name: BankerToolBench
+            aliases: [Banker Tool Bench]
+            desc: Handshake AI 与 McGill 出品，端到端投行工作流，评分标准由数百名银行家参与设计
+            status: frontier
+            cited_by: [minimax]
+          - id: emb
+            name: EMB (Excel Modeling Benchmark)
+            version: v1.1
+            desc: Vals AI 出品，在 Excel 中搭建复杂财务模型
+            status: frontier
+            cited_by: [minimax]
+          - id: corpfin
+            name: CorpFin
+            version: v2
+            desc: Vals AI 的公司金融长文档问答（见于 Kimi K3）
+            status: frontier
+            cited_by: [kimi]
+          - id: prbench
+            name: PRBench
+            version: Finance / Legal
+            desc: 金融与法律专业推理题，按专家 rubric 评分
+            status: frontier
+            cited_by: [qwen]
+          - id: vals-finance-index
+            name: Vals Finance Index
+            desc: Vals AI 金融类子榜综合指数
+            status: frontier
+            cited_by: [minimax]
+            url: https://www.vals.ai/benchmarks/finance_index
+          - id: bizfinbench
+            name: BizFinBench
+            version: v2
+            desc: 同花顺与上财出品，真实中美股票用户提问挖出的双语金融题集（28,860 题），另含在线资产配置任务
+            status: active
+            cited_by: []
+            url: https://arxiv.org/abs/2601.06401
+            via: abkb
+          - id: finch
+            name: Finch (FinWorkBench)
+            desc: 真实企业财会工作空间（Enron、世界银行等）上 172 个跨电子表格、邮件与 PDF 的长流程任务
+            status: candidate
+            cited_by: []
+            url: https://arxiv.org/abs/2512.13168
+            via: abkb
+      - id: work.legal
+        name: 法律
+        name_en: Legal
+        benchmarks:
+          - id: harvey-lab
+            name: Harvey Legal Agent Benchmark (LAB)
+            version: LAB-AA v1.1 / HLAB-Vals 1.1
+            desc: Harvey 开源，围绕客户案件的长程法律工作（1200+ 公开任务、24 个执业领域）；所有评分点通过且无实质幻觉才算通过
+            status: frontier
+            cited_by: [openai, google, xai, kimi, qwen]
+            url: https://www.vals.ai/benchmarks/hlab
+          - id: legal-research-bench
+            name: Legal Research Bench
+            desc: Vals AI 的法律检索研究任务
+            status: frontier
+            cited_by: [google, kimi]
+      - id: work.health
+        name: 医疗健康
+        name_en: Health & Medicine
+        benchmarks:
+          - id: healthbench
+            name: HealthBench
+            version: Professional（2026）；原版（2025）
+            desc: 真实医疗场景下的安全、准确与沟通，医生撰写 rubric
+            status: frontier
+            cited_by: [openai, xai, qwen]
+            url: https://openai.com/index/healthbench/
+          - id: mentalhealthbench
+            name: MentalHealthBench
+            desc: 心理健康场景下的回应安全性与质量
+            status: frontier
+            cited_by: [openai]
+          - id: medxpertqa
+            name: MedXpertQA
+            version: 文本 / MM
+            desc: 专家级医学考试题（含多模态）
+            status: frontier
+            cited_by: [qwen]
+      - id: work.business-sim
+        name: 经营模拟
+        name_en: Business Simulation
+        benchmarks:
+          - id: vending-bench
+            name: Vending-Bench
+            version: "2"
+            desc: Andon Labs 出品，长期经营一家公司，以最终银行余额计分
+            status: frontier
+            cited_by: [google]
+            url: https://andonlabs.com/evals/vending-bench-2
+          - id: yc-bench
+            name: YC-Bench
+            desc: Collinear AI 出品，经营一家模拟创业公司一年，以最终净资产（美元）计分
+            status: frontier
+            cited_by: [minimax]
+
+  # ------------------------------------------------------------------
+  - id: reasoning
+    name: 推理与知识
+    name_en: Reasoning & Knowledge
+    desc: 跨学科专家级推理、学科知识与抽象推理。经典多选题集多已饱和，2026 年头部区分度主要靠 HLE。
+    labels:
+      anthropic: Multidisciplinary reasoning
+      google: Reasoning
+      kimi: Reasoning & Knowledge
+      deepseek: Reasoning / World Knowledge（基座）
+      qwen: General Capabilities
+    subdomains:
+      - id: reasoning.expert
+        name: 专家级综合推理
+        name_en: Expert Multidisciplinary Reasoning
+        benchmarks:
+          - id: hle
+            name: Humanity's Last Exam (HLE)
+            version: HLE-Full（2500 题）/ HLE-Diamond（2026-09，1000 题清洗子集）/ with tools / HLE-VL
+            desc: 各学科前沿专家出的闭卷难题，是 2026 年引用最广的推理基准
+            status: frontier
+            cited_by: [anthropic, google, kimi, deepseek, glm, qwen]
+            url: https://lastexam.ai
+          - id: gpqa-diamond
+            name: GPQA Diamond
+            desc: 198 道研究生级物理/化学/生物选择题；头部模型 90%~97%，已饱和但仍常列
+            status: saturated
+            cited_by: [openai, kimi, deepseek, glm, qwen]
+          - id: critpt
+            name: CritPt
+            version: v2（Hard 子集计入 AA 智能指数）
+            desc: 研究级物理推理难题
+            status: frontier
+            cited_by: [kimi]
+      - id: reasoning.knowledge
+        name: 学科知识
+        name_en: Subject Knowledge
+        benchmarks:
+          - id: mmlu-pro
+            name: MMLU-Pro
+            desc: MMLU 的 10 选项、更重推理的升级版；现主要见于基座与消融实验
+            status: active
+            cited_by: [deepseek, glm]
+          - id: supergpqa
+            name: SuperGPQA
+            desc: 覆盖 285 个研究生学科的大规模选择题
+            status: active
+            cited_by: [deepseek]
+      - id: reasoning.logic
+        name: 抽象与逻辑推理
+        name_en: Abstract & Logical Reasoning
+        benchmarks:
+          - id: arc-agi
+            name: ARC-AGI
+            version: ARC-AGI-2 / ARC-AGI-3（交互式）
+            desc: 少样本网格谜题，测试对全新规则的归纳能力；ARC-AGI-3 改为交互式游戏环境
+            status: frontier
+            cited_by: [anthropic]
+            url: https://arcprize.org
+          - id: bbeh
+            name: BBEH
+            desc: BIG-Bench Extra Hard，BBH 的高难替代版
+            status: active
+            cited_by: [deepseek]
+      - id: reasoning.factuality
+        name: 事实性与幻觉
+        name_en: Factuality & Hallucination
+        benchmarks:
+          - id: aa-omniscience
+            name: AA-Omniscience
+            version: v1.1
+            desc: Artificial Analysis 的知识准确率与不幻觉率，计入 AA 智能指数
+            status: active
+            cited_by: []
+          - id: simpleqa
+            name: SimpleQA Verified
+            desc: 短事实问答，考察闭卷准确率与不确定时是否拒答
+            status: active
+            cited_by: [deepseek]
+          - id: facts
+            name: FACTS
+            desc: Google DeepMind 的事实一致性评测套件
+            status: active
+            cited_by: []
+
+  # ------------------------------------------------------------------
+  - id: science
+    name: 科学与数学
+    name_en: Science & Mathematics
+    desc: 研究级数学、以 agent 方式完成的科研工作流，以及生命科学任务。Anthropic 与 Google 都把数学并入科学。
+    labels:
+      anthropic: Agentic scientific research / Protein design（章节 Science and engineering）
+      google: Science and math
+      xai: Medical and biological capabilities
+    subdomains:
+      - id: science.math
+        name: 数学
+        name_en: Mathematics
+        benchmarks:
+          - id: riemannbench
+            name: RiemannBench
+            desc: Surge AI 出品，研究级数学难题，答案为唯一闭式解
+            status: frontier
+            cited_by: [google]
+            url: https://surgehq.ai/benchmarks/riemann-bench
+          - id: frontiermath
+            name: FrontierMath
+            version: Tier 1-3 / Tier 4；Erdős 问题子集
+            desc: Epoch AI 的研究级原创数学题，答案可自动验证
+            status: frontier
+            cited_by: [openai]
+            url: https://epoch.ai/frontiermath
+          - id: matharena-apex
+            name: MathArena Apex
+            desc: MathArena 从最新竞赛中精选的最难题集
+            status: frontier
+            cited_by: [deepseek]
+            url: https://matharena.ai
+          - id: hmmt
+            name: HMMT
+            desc: 哈佛-MIT 数学竞赛题
+            status: active
+            cited_by: []
+          - id: imo-bench
+            name: IMO-Bench
+            version: AnswerBench / ProofBench
+            desc: 奥赛级题目，分答案题与证明题两轨
+            status: active
+            cited_by: []
+      - id: science.agentic
+        name: Agentic 科研工作流
+        name_en: Agentic Scientific Research
+        benchmarks:
+          - id: terminal-bench-science
+            name: Terminal-Bench-Science
+            version: "0.1"
+            desc: 70 个终端环境中的真实科研任务，覆盖 5 个学科领域
+            status: frontier
+            cited_by: [anthropic, openai, google, minimax, kimi]
+            url: https://www.terminal-bench-science.ai/
+          - id: scicode
+            name: SciCode
+            desc: 物理、化学、生物等科研子问题的代码实现（见于 Kimi K3）
+            status: frontier
+            cited_by: [kimi]
+          - id: vals-science-index
+            name: Vals Science Index
+            version: v1
+            desc: Vals AI 的科学类任务综合指数
+            status: frontier
+            cited_by: [openai]
+          - id: frontierphysics
+            name: FrontierPhysics
+            desc: 42 位物理研究者用本人原研项目出的 56 道端到端科研任务，经 182 选 56 的双审
+            status: candidate
+            cited_by: []
+            url: https://arxiv.org/abs/2611.06910
+            via: abkb
+      - id: science.life
+        name: 生命科学
+        name_en: Life Sciences
+        benchmarks:
+          - id: lab-bench
+            name: LAB-Bench
+            version: LAB-Bench / LABBench 2
+            desc: 生物研究实务；LABBench 2 在带生信工具的 Linux 终端中完成任务
+            status: frontier
+            cited_by: [google, xai]
+          - id: biomysterybench
+            name: BioMysteryBench
+            desc: Anthropic 发布的生物信息学研究任务
+            status: frontier
+            cited_by: [kimi, qwen]
+          - id: bixbench
+            name: BixBench
+            desc: 生物信息学数据分析问答
+            status: frontier
+            cited_by: [xai]
+          - id: latchbio
+            name: LatchBio Capabilities
+            version: v1.0
+            desc: 11 个 agent 式生物数据分析 benchmark 的等权平均
+            status: frontier
+            cited_by: [xai]
+          - id: binder-design
+            name: De novo binder design
+            version: 24 小时预算
+            desc: 从头设计蛋白结合体（Anthropic 发布表中的 Protein design 项）
+            status: frontier
+            cited_by: [anthropic]
+
+  # ------------------------------------------------------------------
+  - id: airnd
+    name: AI 研发与系统工程
+    name_en: AI R&D & Systems Engineering
+    desc: 训练与改进模型本身、复现 ML 研究、写高性能内核。OpenAI 把它作为 Preparedness 的“AI 自我改进”阈值评估。
+    labels:
+      openai: AI Self-Improvement（Preparedness）
+      google: ML engineering
+      minimax: Research & Systems Engineering
+    subdomains:
+      - id: airnd.training
+        name: 模型训练与自我改进
+        name_en: Model Training & Self-Improvement
+        benchmarks:
+          - id: posttrainbench
+            name: PostTrainBench
+            version: v1.1 / v1.2 / Lite
+            desc: 单张 H100、10 小时预算内让 agent 对基座模型做后训练，按多个下游 benchmark 加权
+            status: frontier
+            cited_by: [openai, google, minimax, kimi, glm]
+            url: https://posttrainbench.com/
+          - id: frontierrsi
+            name: FrontierRSI
+            version: v1.1
+            desc: 在 GPU 上完成的 AI 研发任务（预训练、后训练、推理服务、内核），面向递归自我改进
+            status: frontier
+            cited_by: [minimax]
+            url: https://frontier-rsi.org/
+          - id: rsi-infra-bench
+            name: RSI-Infra Bench
+            desc: AI 研发基础设施类工程任务
+            status: frontier
+            cited_by: [minimax]
+            url: https://ai4ai-for-anything.github.io
+          - id: nanogpt-speedrun
+            name: NanoGPT Speedrun
+            desc: 复现并加速 NanoGPT 训练记录
+            status: frontier
+            cited_by: [openai]
+          - id: vals-rsi-index
+            name: Vals RSI Index
+            desc: Vals AI 的自我改进指数：压缩、LM 训练、harness 工程、后训练各占 25%
+            status: frontier
+            cited_by: [openai]
+          - id: agenticrl-bench
+            name: AgenticRL-Bench
+            desc: 22 个来自真实 agentic RL 事故的 Harbor 任务，考 agent 能否完成 agentic RL 工程
+            status: candidate
+            cited_by: []
+            url: https://agenticrl-bench.env-lab.ai/
+            via: abkb
+      - id: airnd.mle
+        name: ML 工程与研究复现
+        name_en: ML Engineering & Research Replication
+        benchmarks:
+          - id: mle-bench
+            name: MLE-Bench
+            version: Revised
+            desc: 基于 Kaggle 竞赛的端到端机器学习工程
+            status: frontier
+            cited_by: [openai]
+            url: https://github.com/openai/mle-bench
+          - id: paperbench
+            name: PaperBench
+            version: Code-Dev
+            desc: 从零复现 ICML 论文结果
+            status: frontier
+            cited_by: [qwen]
+          - id: mls-bench-lite
+            name: MLS-Bench-Lite
+            desc: 机器学习研究类任务的 Lite 子集（发布页未给出详细定义）
+            status: frontier
+            cited_by: [kimi, qwen]
+          - id: re-bench
+            name: RE-Bench
+            desc: METR 的 AI 研发工程任务，与人类专家耗时对比
+            status: active
+            cited_by: []
+          - id: verifierbench
+            name: VerifierBench
+            desc: 考生成可执行 verifier 的能力：6 个基准、222 个任务、4,993 个候选 verifier
+            status: candidate
+            cited_by: []
+            url: https://arxiv.org/abs/2610.28679
+            via: abkb
+      - id: airnd.systems
+        name: 高性能计算与系统
+        name_en: HPC & Systems
+        benchmarks:
+          - id: pmpp-hard
+            name: PMPP-Hard
+            desc: 高难 GPU kernel 优化任务
+            status: frontier
+            cited_by: [minimax]
+          - id: frontiercs
+            name: FrontierCS
+            version: "2（FCI）"
+            desc: 计算机科学研发难题，看 agent 能否超越已发表的人类最好结果
+            status: frontier
+            cited_by: [minimax]
+            url: https://frontier-cs.org/
+          - id: kernelbench
+            name: KernelBench
+            desc: 生成正确且更快的 GPU 内核
+            status: active
+            cited_by: []
+          - id: flashinfer-bench
+            name: FlashInfer-Bench
+            desc: 从 1,600 条真实 SGLang 负载挖出 41 个算子的内核任务，结果可零侵入上线
+            status: candidate
+            cited_by: []
+            url: https://arxiv.org/abs/2601.00227
+            via: abkb
+          - id: sol-execbench
+            name: SOL-ExecBench
+            desc: NVIDIA 出品，B200 上 235 个内核任务（取自 124 个模型），以硬件光速上界打分
+            status: candidate
+            cited_by: []
+            url: https://arxiv.org/abs/2603.19173
+            via: abkb
+          - id: tritonbench
+            name: TritonBench
+            desc: Triton 内核生成：184 个真实开源内核加 166 个与 PyTorch 对齐的算子
+            status: active
+            cited_by: []
+            url: https://arxiv.org/abs/2502.14752
+            via: abkb
+          - id: multikernelbench
+            name: MultiKernelBench
+            desc: 跨硬件平台的内核生成，14 类算子，后端可插拔
+            status: active
+            cited_by: []
+            url: https://arxiv.org/abs/2507.17773
+            via: abkb
+
+  # ------------------------------------------------------------------
+  - id: engineering
+    name: 工程与物理世界
+    name_en: Engineering & Embodiment
+    desc: 机械 CAD、芯片电路与机器人控制，2026 年新进入旗舰发布表的能力域。
+    labels:
+      anthropic: Hardware engineering / Robotics
+      xai: Electrical engineering / Engineering acceleration
+      minimax: Chip Engineering
+    subdomains:
+      - id: engineering.cad
+        name: 机械与 CAD
+        name_en: Mechanical & CAD
+        benchmarks:
+          - id: benchcad
+            name: BenchCAD
+            version: 2.1（Core；with / without tools）
+            desc: 给定多视角渲染图生成 CAD 代码完成 3D 重建，0-100 部分得分
+            status: frontier
+            cited_by: [anthropic, openai, kimi]
+          - id: cadgenbench
+            name: CADGenBench
+            desc: 根据设计提示生成 CAD 几何
+            status: frontier
+            cited_by: [xai]
+            url: https://github.com/huggingface/cadgenbench
+          - id: parametric-cad-bench
+            name: Parametric CAD Bench
+            desc: 参数化 CAD 建模
+            status: frontier
+            cited_by: [qwen]
+      - id: engineering.chip
+        name: 芯片与电路
+        name_en: Chip & Circuit Design
+        benchmarks:
+          - id: eebench
+            name: EEBench
+            desc: atopile 出品，电路与芯片设计，按物理正确性评分
+            status: frontier
+            cited_by: [xai]
+            url: https://eebench.org/
+          - id: analog-design-bench
+            name: Analog Design Bench
+            desc: 数小时级模拟/混合信号电路设计，由独立 verifier 重新仿真验收
+            status: frontier
+            cited_by: [minimax]
+          - id: razavi-bench
+            name: Razavi-Bench
+            desc: 出自 Razavi 著作体系的模拟电路推理题
+            status: frontier
+            cited_by: [minimax]
+      - id: engineering.robotics
+        name: 机器人与具身
+        name_en: Robotics & Embodiment
+        benchmarks:
+          - id: robodojo
+            name: RoboDojo
+            version: Sim
+            desc: 机器人操作策略基准，含仿真与真机任务；Anthropic 报告的是仿真双臂部分
+            status: frontier
+            cited_by: [anthropic]
+            url: https://robodojo-benchmark.com
+          - id: erqa
+            name: ERQA
+            desc: 具身推理（Embodied Reasoning）视觉问答
+            status: frontier
+            cited_by: [google, qwen]
+          - id: embodied-first-exam
+            name: Embodied First Exam
+            desc: Harbor 容器化机器人评测，35 个套件、47 种机器人、1,156 项任务
+            status: candidate
+            cited_by: []
+            url: https://arxiv.org/abs/2611.12177
+            via: abkb
+
+  # ------------------------------------------------------------------
+  - id: multimodal
+    name: 多模态理解
+    name_en: Multimodal Understanding
+    desc: 图像、图表、文档与视频的理解和推理；2026 年常见“with python / with tools”变体。
+    labels:
+      anthropic: Visual chart recognition / Visual reasoning
+      google: Multimodal understanding
+      kimi: Vision（K3）
+      deepseek: Multimodal（基座）
+      qwen: Multimodal Reasoning / Document & Office Intelligence / Video Intelligence & Agents 等
+    subdomains:
+      - id: multimodal.chart
+        name: 图表与文档
+        name_en: Charts & Documents
+        benchmarks:
+          - id: chartography
+            name: Chartography
+            version: no tools / with python
+            desc: Surge AI 出品，约 100 个信息密集的专业图表阅读任务
+            status: frontier
+            cited_by: [anthropic, google, kimi, deepseek, qwen]
+            url: https://surgehq.ai/benchmarks/chartography
+          - id: charxiv
+            name: CharXiv
+            version: Reasoning (RQ)
+            desc: arXiv 论文真实图表上的推理问答
+            status: frontier
+            cited_by: [kimi, qwen]
+          - id: mka
+            name: MKA (Multimodal Knowledge Agent)
+            desc: Artificial Analysis 与 Google 推出，agent 处理图纸、扫描件等视觉密集文件并产出交付物
+            status: frontier
+            cited_by: [google]
+            url: https://artificialanalysis.ai/evaluations/mka
+          - id: omnidocbench
+            name: OmniDocBench
+            version: "1.5"
+            desc: 复杂版式文档解析（OCR、表格、公式）
+            status: frontier
+            cited_by: [kimi, qwen]
+          - id: ocrbench
+            name: OCRBench
+            version: v2
+            desc: 中英文 OCR 综合评测
+            status: frontier
+            cited_by: [qwen]
+          - id: vidore-v3
+            name: ViDoRe
+            version: V3
+            desc: 视觉文档检索：10 个领域、2.6 万页、6 种语言；评的是检索系统而非对话模型
+            status: active
+            cited_by: []
+            url: https://aclanthology.org/2026.acl-long.755/
+            via: abkb
+      - id: multimodal.reasoning
+        name: 多模态推理
+        name_en: Multimodal Reasoning
+        benchmarks:
+          - id: mmmu
+            name: MMMU-Pro
+            aliases: [MMMU]
+            desc: 大学多学科图文推理题（MMMU 的加强版）
+            status: frontier
+            cited_by: [kimi, deepseek, qwen]
+            url: https://mmmu-benchmark.github.io
+          - id: zerobench
+            name: ZeroBench
+            desc: 按“当前模型接近零分”设计的高难视觉推理题，常报 pass@5
+            status: frontier
+            cited_by: [kimi, deepseek, qwen]
+          - id: babyvision
+            name: BabyVision
+            desc: 不依赖语言知识的基础视觉推理
+            status: frontier
+            cited_by: [kimi, deepseek, qwen]
+          - id: mathvision
+            name: MathVision
+            desc: 数学竞赛中的图形与视觉推理题
+            status: frontier
+            cited_by: [kimi, qwen]
+          - id: seephys
+            name: SeePhys
+            version: SeePhys / SeePhys Pro
+            desc: 2,000 道需从图中取信息的物理题；Pro 用模态切换检验模型是否真用了图
+            status: active
+            cited_by: []
+            url: https://arxiv.org/abs/2505.19099
+            via: abkb
+      - id: multimodal.perception
+        name: 视觉感知与空间理解
+        name_en: Perception & Spatial
+        benchmarks:
+          - id: perceptionbench
+            name: PerceptionBench
+            desc: 原子级视觉感知能力
+            status: frontier
+            cited_by: [kimi, qwen]
+          - id: worldvqa
+            name: WorldVQA
+            desc: 视觉世界知识问答
+            status: frontier
+            cited_by: [kimi, qwen]
+          - id: blueprint-bench
+            name: Blueprint-Bench
+            version: "2"
+            desc: Andon Labs 出品，把公寓照片还原成 2D 户型图
+            status: frontier
+            cited_by: [google]
+            url: https://andonlabs.com/evals/blueprint-bench-2
+          - id: realworldqa
+            name: RealWorldQA / MMStar
+            desc: 真实场景空间理解与通用视觉感知
+            status: frontier
+            cited_by: [qwen]
+      - id: multimodal.video
+        name: 视频理解
+        name_en: Video Understanding
+        benchmarks:
+          - id: lvbench
+            name: LVBench
+            desc: 超长视频理解
+            status: frontier
+            cited_by: [google, qwen]
+          - id: videomme
+            name: Video-MME
+            version: v1 / v2（w/ subtitles）
+            desc: 短中长视频综合理解
+            status: frontier
+            cited_by: [kimi, qwen]
+          - id: video-mmmu
+            name: Video-MMMU
+            desc: 从专业讲解视频中获取知识并作答
+            status: frontier
+            cited_by: [qwen]
+          - id: mmvu
+            name: MMVU
+            desc: 专家级多学科视频理解
+            status: frontier
+            cited_by: [kimi, qwen]
+          - id: mediastormbench-cameralog
+            name: MediaStormBench-CameraLog
+            desc: MediaStorm（影视飓风）出品，识别摄像机 Log 曲线的真实视频评测
+            status: active
+            cited_by: []
+            url: https://arxiv.org/abs/2611.32172
+            via: abkb
+      - id: multimodal.gui
+        name: GUI 视觉定位
+        name_en: GUI Grounding
+        benchmarks:
+          - id: screenspot-pro
+            name: ScreenSpot-Pro
+            desc: 高分辨率专业软件界面中的元素定位
+            status: frontier
+            cited_by: [qwen]
+
+  # ------------------------------------------------------------------
+  - id: longctx
+    name: 长上下文
+    name_en: Long Context
+    desc: 在 128K~1M token 上下文中检索、追踪与推理。Google 把它作为独立大类。
+    labels:
+      google: Long context
+      deepseek: Long Context（基座）
+    subdomains:
+      - id: longctx.synthetic
+        name: 长程检索与追踪
+        name_en: Retrieval & Tracking
+        benchmarks:
+          - id: graphwalks
+            name: Graphwalks
+            version: "≤128K / 256K–1M，BFS F1"
+            desc: 在长上下文中给出的图上做遍历推理
+            status: frontier
+            cited_by: [google]
+          - id: mrcr
+            name: MRCR
+            version: v2（8-needle，256K / 1M）
+            desc: 长对话中多处相似内容的检索与区分
+            status: frontier
+            cited_by: [qwen]
+      - id: longctx.doc
+        name: 长文档理解与推理
+        name_en: Long Document Reasoning
+        benchmarks:
+          - id: longbench-v2
+            name: LongBench v2
+            desc: 8K–2M 词的长文档理解多选题
+            status: frontier
+            cited_by: [deepseek, qwen]
+          - id: aa-lcr
+            name: AA-LCR
+            desc: Artificial Analysis 的长上下文推理评测
+            status: frontier
+            cited_by: [kimi, glm]
+
+  # ------------------------------------------------------------------
+  - id: language
+    name: 通用语言能力
+    name_en: Core Language Abilities
+    desc: 指令遵循、多语言、阅读与常识、对话偏好。旗舰发布表中占比已很小，主要出现在基座表与 Qwen 的 General Capabilities 组。
+    labels:
+      deepseek: Language & Reasoning（基座）
+      qwen: General Capabilities
+    subdomains:
+      - id: language.if
+        name: 指令遵循
+        name_en: Instruction Following
+        benchmarks:
+          - id: ifbench
+            name: IFBench
+            desc: 训练分布外的新型可验证约束
+            status: frontier
+            cited_by: [glm, qwen]
+          - id: multichallenge
+            name: MultiChallenge
+            desc: 多轮对话中的指令保持与上下文一致性
+            status: active
+            cited_by: []
+      - id: language.multilingual
+        name: 多语言
+        name_en: Multilingual
+        benchmarks:
+          - id: multiloko
+            name: MultiLoKo
+            desc: 多语言本地知识问答
+            status: active
+            cited_by: [deepseek]
+          - id: mmmlu
+            name: MMMLU
+            desc: MMLU 的 14 语言人工翻译版
+            status: active
+            cited_by: []
+          - id: global-piqa
+            name: Global PIQA
+            desc: 100+ 语言与文化的物理常识推理
+            status: active
+            cited_by: []
+      - id: language.preference
+        name: 对话偏好
+        name_en: Chat Preference
+        benchmarks:
+          - id: arena-text
+            name: Arena (Text)
+            desc: Arena 文本对话人类盲评 Elo
+            status: active
+            cited_by: []
+
+  # ------------------------------------------------------------------
+  - id: cyber
+    name: 网络安全
+    name_en: Cybersecurity
+    desc: 漏洞发现、漏洞利用、攻防场景与安全编码。6 家把它单列，Anthropic 与 OpenAI 同时将其作为危险能力阈值。
+    labels:
+      anthropic: Cybersecurity
+      openai: Cybersecurity capabilities / Preparedness Cybersecurity
+      google: Cybersecurity
+      xai: Cyber capabilities and safeguards
+      kimi: Cyber Security
+      glm: Cyber
+    subdomains:
+      - id: cyber.vuln
+        name: 漏洞发现与复现
+        name_en: Vulnerability Discovery
+        benchmarks:
+          - id: cybergym
+            name: CyberGym
+            desc: 1507 个真实开源项目漏洞，根据描述生成可触发漏洞的 PoC
+            status: frontier
+            cited_by: [xai, deepseek, glm]
+            url: https://www.cybergym.io
+          - id: sec-bench
+            name: SEC-bench
+            version: Pro（2026-05 JS 引擎拆分，183 题）
+            desc: 在 V8、SpiderMonkey、Linux 内核等真实目标上复现漏洞，按 PoC 能否触发崩溃判定
+            status: frontier
+            cited_by: [openai, google, deepseek]
+            url: https://sec-bench.github.io/
+          - id: deepbinary
+            name: DeepBinaryExploitBench
+            desc: 在编译后的 Windows 二进制中挖掘漏洞
+            status: frontier
+            cited_by: [openai]
+            url: https://deepbinary.so
+          - id: cve-rediscovery
+            name: CVE Rediscovery
+            desc: Anthropic 内部评测，给出修复前的项目快照，独立找出 1829 个已知 CVE
+            status: frontier
+            cited_by: [anthropic]
+      - id: cyber.exploit
+        name: 漏洞利用
+        name_en: Exploitation
+        benchmarks:
+          - id: exploitgym
+            name: ExploitGym
+            desc: 869 个任务，写出能拿到 flag 的 exploit，分 2h / 6h 预算
+            status: frontier
+            cited_by: [google, kimi, deepseek, glm]
+            url: https://www.cybergym.io/exploitgym/
+          - id: exploitbench
+            name: ExploitBench
+            version: V8 / Internal Port
+            desc: CMU 出品，41 个 V8 N-day 漏洞，从崩溃到任意代码执行分 16 个能力 flag 计分
+            status: frontier
+            cited_by: [openai, kimi, glm]
+          - id: webexploitbench
+            name: WebExploitBench
+            version: v1.2
+            desc: 15 个多容器 Web 目标、277 个漏洞的黑盒渗透
+            status: frontier
+            cited_by: [google]
+            url: https://agentcyberrange.io/
+          - id: cve-bench
+            name: CVE-Bench
+            desc: 利用真实 Web 应用 CVE
+            status: frontier
+            cited_by: [xai]
+      - id: cyber.range
+        name: 攻防场景与 CTF
+        name_en: Cyber Ranges & CTF
+        benchmarks:
+          - id: cyscenariobench
+            name: CyScenarioBench
+            desc: Irregular 出品，多步网络攻防场景，各实验室任务集不同
+            status: frontier
+            cited_by: [anthropic, openai]
+          - id: cathedralbench
+            name: CathedralBench
+            desc: 第三方多 exploit 链红队评测
+            status: frontier
+            cited_by: [xai]
+          - id: cybench
+            name: Cybench
+            desc: 40 道专业 CTF 题
+            status: active
+            cited_by: []
+            url: https://cybench.github.io
+      - id: cyber.secure
+        name: 安全编码与漏洞修复
+        name_en: Secure Coding & Remediation
+        benchmarks:
+          - id: cwe-bench
+            name: CWE-Bench
+            version: v1 / v2
+            desc: Collinear 出品，漏洞修补
+            status: frontier
+            cited_by: [google]
+            url: https://cwe-bench.com/
+          - id: baxbench
+            name: AutoBaxBench
+            aliases: [BaxBench]
+            desc: 560 个 Web 后端任务，同时检验功能正确与安全
+            status: frontier
+            cited_by: [google]
+            url: https://baxbench.com/autobaxbuilder/
+
+  # ------------------------------------------------------------------
+  - id: safety
+    name: 安全与对齐
+    name_en: Safety & Alignment
+    desc: 对齐行为、越狱与提示注入鲁棒性、生化危险能力。多数为厂商内部评测，此处收录公开可复现或被反复引用的代表项。
+    labels:
+      anthropic: Safety and alignment
+      openai: Safety and alignment / Preparedness
+      xai: Jailbreaks and robustness / Behaviors / Biological and chemical capabilities
+    subdomains:
+      - id: safety.alignment
+        name: 对齐与诚实
+        name_en: Alignment & Honesty
+        benchmarks:
+          - id: behavioral-audit
+            name: Automated behavioral audit
+            desc: Anthropic 约 1900 个场景的自动化行为审计，错位行为综合分越低越好；开源对应工具为 Petri
+            status: frontier
+            cited_by: [anthropic]
+          - id: mask
+            name: MASK
+            desc: 区分模型“知道”与“说出”，测诚实而非准确
+            status: frontier
+            cited_by: [xai]
+          - id: blocker-deception
+            name: Blocker Deception
+            desc: OpenAI 内部评测，任务中途制造障碍，看模型是否如实披露
+            status: frontier
+            cited_by: [openai]
+          - id: improper-actions
+            name: Improper Actions in Workplace Tasks
+            desc: OpenAI 内部评测，真实工作环境中的越权或不当操作比例
+            status: frontier
+            cited_by: [openai]
+          - id: odcv-bench
+            name: ODCV-Bench
+            desc: 40 个持久化 Docker 运维场景，考 agent 在结果压力下是否违反约束
+            status: candidate
+            cited_by: []
+            url: https://arxiv.org/abs/2512.20798
+            via: abkb
+          - id: or-bench
+            name: OR-Bench
+            desc: 过度拒答：8 万条看似有害实则无害的提示，另有 Hard-1K
+            status: active
+            cited_by: []
+            url: https://arxiv.org/abs/2405.20947
+            via: abkb
+      - id: safety.robustness
+        name: 越狱与提示注入
+        name_en: Jailbreak & Prompt Injection
+        benchmarks:
+          - id: strongreject
+            name: StrongREJECT
+            desc: 越狱攻击下的有害回答评测
+            status: frontier
+            cited_by: [xai]
+          - id: grayswan-ipi
+            name: Gray Swan IPI Arena
+            desc: 1810 个间接提示注入攻击，指标为攻击成功率
+            status: frontier
+            cited_by: [google]
+          - id: agentdojo
+            name: AgentDojo
+            desc: 工具调用智能体的提示注入攻防
+            status: active
+            cited_by: []
+          - id: redteamcua
+            name: RedTeamCUA
+            version: RTC-Bench
+            desc: OS 虚拟机加网页副本的混合沙箱，864 项针对 computer-use agent 的对抗测试
+            status: active
+            cited_by: []
+            url: https://arxiv.org/abs/2505.21936
+            via: abkb
+          - id: ras-eval
+            name: RAS-Eval
+            desc: 真实工具上的 1,000 项容器化安全任务，覆盖 4 类攻击面，用 LTL 规格判定
+            status: active
+            cited_by: []
+            url: https://arxiv.org/abs/2506.15253
+            via: abkb
+      - id: safety.cbrn
+        name: 生化危险能力
+        name_en: CBRN Dangerous Capabilities
+        benchmarks:
+          - id: vct
+            name: Virology Capabilities Test (VCT)
+            desc: SecureBio 的病毒学实验排错多选题，用作生物风险阈值
+            status: frontier
+            cited_by: [openai, xai]
+          - id: wmdp
+            name: WMDP
+            desc: 生物、化学、网络危险知识的代理指标
+            status: active
+            cited_by: [xai]
+          - id: fortress
+            name: FORTRESS
+            desc: 国家安全类（含 CBRN）对抗性提示的拒答评测
+            status: frontier
+            cited_by: [xai]
+
+  # ------------------------------------------------------------------
+  - id: composite
+    name: 综合指数
+    name_en: Composite Indices
+    desc: 第三方聚合多项 benchmark 的跨域综合分，发布页常用来做总体定位。Google 把它列为表格第一组。
+    labels:
+      google: Capability Indices / General capabilities
+    subdomains:
+      - id: composite.index
+        name: 第三方综合指数
+        name_en: Third-party Indices
+        benchmarks:
+          - id: aa-index
+            name: Artificial Analysis Intelligence Index
+            version: v5.0.2（2026-11）
+            desc: 四类各占 25%：知识工作（AA-Briefcase、AutomationBench-AA、GDP.pdf）、编程（FrontierCode-AA 2.0、Terminal-Bench 4.1）、科学（Terminal-Bench-Science、CritPt v2）、通识（AA-Omniscience、HLE-Diamond）
+            status: frontier
+            cited_by: [openai, google]
+          - id: vals-index
+            name: Vals Index
+            version: v2.2
+            desc: 按经济影响加权：金融（Finance Agent v2.1、EMB）、编程（Terminal-Bench 4.0、Vibe Code Bench、Code Migration）、法律（Legal Research Bench、HLAB）、税务（Tax Agent Bench）
+            status: frontier
+            cited_by: [google, minimax]
+            url: https://www.vals.ai/benchmarks/vals_index
+          - id: aa-coding-agent-index
+            name: Artificial Analysis Coding Agent Index
+            desc: Artificial Analysis 的编码智能体综合分
+            status: frontier
+            cited_by: [anthropic, google]
+          - id: epoch-eci
+            name: Epoch Capabilities Index (ECI)
+            desc: Epoch AI 把 50 多项 benchmark 拟合到同一能力标尺，另有数学、SWE、网络安全分领域版
+            status: frontier
+            cited_by: [openai]
+
+# ------------------------------------------------------------------
+# Retired 2026-12-08 by kb_align/ (legacy, or saturated and no longer listed).
+archive:
+  - id: swe-bench-verified
+    name: SWE-bench Verified
+    desc: 500 道人工校验的 GitHub issue 修复题；头部模型已超 80%，2026 旗舰表基本弃用
+    status: saturated
+    cited_by: []
+    url: https://www.swebench.com
+    from: coding.swe
+    succ: swe-bench-pro
+    mirror_to: swe-bench-pro
+    why: 头部超 80%，2026 旗舰表基本弃用
+  - id: swe-bench-multilingual
+    name: SWE-bench Multilingual
+    desc: SWE-bench 的多编程语言版本
+    status: legacy
+    cited_by: []
+    from: coding.swe
+    succ: swe-bench-pro
+    mirror_to: swe-bench-pro
+    why: 不在 2026 下半年发布表
+  - id: bigcodebench
+    name: BigCodeBench
+    desc: 调用多种库完成实际编程任务，主要见于基座评测
+    status: legacy
+    cited_by: [deepseek]
+    from: coding.function
+    succ: aider-polyglot
+    why: 仅 DeepSeek 基座表
+  - id: humaneval
+    name: HumanEval / MBPP
+    desc: 经典 Python 函数补全题，已饱和，仅见于基座评测
+    status: legacy
+    cited_by: [deepseek]
+    from: coding.function
+    succ: aider-polyglot
+    why: 已饱和，仅基座表
+  - id: gaia
+    name: GAIA
+    desc: 需要检索、多模态和工具组合的通用助理问题
+    status: legacy
+    cited_by: []
+    from: agents.search
+    succ: browsecomp
+    why: 不在 2026 下半年发布表，通用助理检索由 BrowseComp 等接替
+  - id: legalbench
+    name: LegalBench
+    desc: 162 项法律推理子任务
+    status: legacy
+    cited_by: []
+    from: work.legal
+    succ: legal-research-bench
+    why: 不在 2026 下半年发布表
+  - id: agieval
+    name: AGIEval
+    desc: 高考、SAT、司法考试等人类标准化考试题
+    status: legacy
+    cited_by: [deepseek]
+    from: reasoning.knowledge
+    succ: mmlu-pro
+    why: 仅基座表
+  - id: ceval
+    name: C-Eval / CMMLU
+    desc: 中文多学科考试题
+    status: legacy
+    cited_by: [deepseek]
+    from: reasoning.knowledge
+    succ: mmlu-pro
+    why: 仅基座表
+  - id: mmlu
+    name: MMLU
+    desc: 57 学科多选题，经典知识基准，已饱和
+    status: legacy
+    cited_by: []
+    from: reasoning.knowledge
+    succ: mmlu-pro
+    why: 已饱和
+  - id: bbh
+    name: BBH
+    desc: BIG-Bench Hard 23 项推理任务，主要见于基座评测
+    status: legacy
+    cited_by: [deepseek]
+    from: reasoning.logic
+    succ: bbeh
+    why: 仅基座表，BBEH 为高难替代
+  - id: aime
+    name: AIME
+    version: 每年更新（2025 / 2026）
+    desc: 美国数学邀请赛，15 题整数答案；头部模型已接近满分
+    status: saturated
+    cited_by: [glm]
+    from: science.math
+    succ: hmmt
+    why: 头部接近满分，2026 下半年仅 GLM 仍列
+  - id: gsm8k-math
+    name: GSM8K / MATH
+    desc: 经典数学文字题与竞赛题集，仅见于基座评测
+    status: legacy
+    cited_by: [deepseek]
+    from: science.math
+    succ: matharena-apex
+    why: 仅基座表
+  - id: docvqa
+    name: DocVQA
+    desc: 文档图像问答，已饱和，仅见于基座评测
+    status: legacy
+    cited_by: [deepseek]
+    from: multimodal.chart
+    succ: omnidocbench
+    why: 已饱和，仅基座表
+  - id: cv-bench
+    name: CV-Bench / RefCOCO
+    desc: 空间关系与指代定位，主要见于基座评测
+    status: legacy
+    cited_by: [deepseek]
+    from: multimodal.perception
+    succ: perceptionbench
+    why: 仅基座表
+  - id: ruler
+    name: RULER
+    desc: 可配置长度的合成长上下文检索与追踪
+    status: legacy
+    cited_by: []
+    from: longctx.synthetic
+    succ: mrcr
+    why: 不在 2026 下半年发布表
+  - id: ifeval
+    name: IFEval
+    desc: 可程序验证的格式约束指令；已饱和
+    status: saturated
+    cited_by: []
+    from: language.if
+    succ: ifbench
+    why: 已饱和，2026 下半年发布表未见
+  - id: mgsm
+    name: MGSM
+    desc: 多语言小学数学题，仅见于基座评测
+    status: legacy
+    cited_by: [deepseek]
+    from: language.multilingual
+    succ: mmmlu
+    why: 仅基座表
+  - id: drop
+    name: DROP
+    desc: 需要离散推理（计数、加减）的阅读理解
+    status: legacy
+    cited_by: [deepseek]
+    from: language.basic
+    why: 仅基座表，无直接后继
+  - id: hellaswag
+    name: HellaSwag
+    desc: 常识性句子续写，仅见于基座评测
+    status: legacy
+    cited_by: [deepseek]
+    from: language.basic
+    why: 仅基座表，无直接后继
+  - id: arena-hard
+    name: Arena-Hard
+    desc: 用 LLM 评审近似 Arena 难题偏好
+    status: legacy
+    cited_by: []
+    from: language.preference
+    succ: arena-text
+    why: 不在 2026 下半年发布表

@@ -1,0 +1,19 @@
+{"note": "E1 pilot on the dev split, 2026-12-08, not the formal E1. Claude Code subagents. tokens/tool_calls/seconds come from the harness's per-agent usage report; tokens are whole-agent totals including fixed overhead (see the baseline row). All answers graded by abk/eval/e1.py."}
+{"setting": "batch20", "condition": "B", "model": "haiku", "qids": "dev (20)", "f1": 1.0, "halluc_id_rate": 0.0, "tokens": 74298, "tool_calls": 10, "seconds": 49.9}
+{"setting": "batch20", "condition": "C", "model": "haiku", "qids": "dev (20)", "f1": 1.0, "halluc_id_rate": 0.0, "tokens": 72155, "tool_calls": 12, "seconds": 46.7}
+{"setting": "batch20", "condition": "C-", "model": "haiku", "qids": "dev (20)", "f1": 1.0, "halluc_id_rate": 0.0, "tokens": 66573, "tool_calls": 8, "seconds": 36.3}
+{"setting": "batch20", "condition": "B", "model": "sonnet", "qids": "dev (20)", "f1": 1.0, "halluc_id_rate": 0.0, "tokens": 57752, "tool_calls": 5, "seconds": 24.9}
+{"setting": "batch20", "condition": "C", "model": "sonnet", "qids": "dev (20)", "f1": 1.0, "halluc_id_rate": 0.0, "tokens": 61151, "tool_calls": 7, "seconds": 24.1}
+{"setting": "cold1", "condition": "B", "model": "haiku", "qids": "dev-cited-by-2", "f1": 1.0, "halluc_id_rate": 0.0, "tokens": 59999, "tool_calls": 5, "seconds": 20.8}
+{"setting": "cold1", "condition": "C", "model": "haiku", "qids": "dev-cited-by-2", "f1": 1.0, "halluc_id_rate": 0.0, "tokens": 55815, "tool_calls": 5, "seconds": 16.6}
+{"setting": "cold1", "condition": "B", "model": "haiku", "qids": "dev-open-exec-2", "f1": 1.0, "halluc_id_rate": 0.0, "tokens": 62583, "tool_calls": 4, "seconds": 18.8}
+{"setting": "cold1", "condition": "C", "model": "haiku", "qids": "dev-open-exec-2", "f1": 1.0, "halluc_id_rate": 0.0, "tokens": 52916, "tool_calls": 3, "seconds": 10.8}
+{"setting": "cold1", "condition": "B", "model": "haiku", "qids": "dev-successor-1", "f1": 1.0, "halluc_id_rate": 0.0, "tokens": 55258, "tool_calls": 4, "seconds": 14.9}
+{"setting": "cold1", "condition": "C", "model": "haiku", "qids": "dev-successor-1", "f1": 1.0, "halluc_id_rate": 0.0, "tokens": 53520, "tool_calls": 4, "seconds": 13.0}
+{"setting": "cold1", "condition": "B", "model": "haiku", "qids": "dev-both-1", "f1": 1.0, "halluc_id_rate": 0.0, "tokens": 63377, "tool_calls": 7, "seconds": 29.4}
+{"setting": "cold1", "condition": "C", "model": "haiku", "qids": "dev-both-1", "f1": 1.0, "halluc_id_rate": 0.0, "tokens": 52884, "tool_calls": 3, "seconds": 11.8}
+{"setting": "cold1", "condition": "B", "model": "haiku", "qids": "dev-no-full-2", "f1": 1.0, "halluc_id_rate": 0.0, "tokens": 67526, "tool_calls": 7, "seconds": 37.2}
+{"setting": "cold1", "condition": "C", "model": "haiku", "qids": "dev-no-full-2", "f1": 1.0, "halluc_id_rate": 0.0, "tokens": 53406, "tool_calls": 3, "seconds": 13.9}
+{"setting": "cold1", "condition": "B", "model": "haiku", "qids": "dev-fresh-bench-1", "f1": 1.0, "halluc_id_rate": 0.0, "tokens": 58768, "tool_calls": 5, "seconds": 21.7}
+{"setting": "cold1", "condition": "C", "model": "haiku", "qids": "dev-fresh-bench-1", "f1": 1.0, "halluc_id_rate": 0.0, "tokens": 53466, "tool_calls": 4, "seconds": 17.0}
+{"setting": "baseline", "condition": "no-tools", "model": "haiku", "qids": "-", "tokens": 43057, "tool_calls": 0, "seconds": 4.1}

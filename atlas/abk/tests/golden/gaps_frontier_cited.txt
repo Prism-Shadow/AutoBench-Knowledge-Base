@@ -1,0 +1,14 @@
+$ abk gaps --status frontier --min-cited 2
+# exit 0
+gaps --status frontier --min-cited 2  9 of 60 benchmarks have no pipeline (frontier 9)  sort: status, most cited  as_of 2026-12-08
+  agents-last-exam      frontier  6/9  work.general           Agents' Last Exam
+  frontiercode          frontier  5/9  coding.swe             FrontierCode
+  aa-coding-agent-index frontier  2/9  composite.index        Artificial Analysis Coding Agent Index
+  aa-index              frontier  2/9  composite.index        Artificial Analysis Intelligence Index
+  tax-agent-bench       frontier  2/9  work.finance           Tax Agent Bench
+  vals-index            frontier  2/9  composite.index        Vals Index
+  vct                   frontier  2/9  safety.cbrn            Virology Capabilities Test (VCT)
+  wandr                 frontier  2/9  agents.search          WANDR
+  worldvqa              frontier  2/9  multimodal.perception  WorldVQA
+! no search ledger yet, so a gap means 'none found so far', not 'none exists'
+next: abk show agents-last-exam frontiercode aa-coding-agent-index | abk gaps work --status frontier --min-cited 2 | abk find --sub work.general --kind pipe

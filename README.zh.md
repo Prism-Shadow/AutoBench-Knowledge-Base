@@ -2,7 +2,7 @@
 
 [English](./README.md) | **中文**
 
-AutoBench 的造题与评测知识库，由两个独立的知识库（**Builder KB**、**Judge KB**）和原始调研目录（**Material Collection**）组成。
+AutoBench 的造题与评测知识库，由两个独立的深度知识库（**Builder KB**、**Judge KB**）、面向 Agent 的结构化图谱（**Atlas**，`atlas/`）和原始调研目录（**Material Collection**）组成。
 
 ## 目录结构
 
@@ -21,6 +21,7 @@ AutoBench-Knowledge-Base/
 │   ├── experiences/               # 历次评测经验记录
 │   └── notes/                     # 文献阅读笔记目录
 ├── Material-Collection/           # 原始资料链接汇总（论文、仓库、博客等）
+├── atlas/                         # Benchmark 与数据管线图谱、abk CLI、资源登记表
 ├── scripts/
 │   ├── build_index.py             # 自动更新各级 README 索引与引用排行
 │   └── lint_kb.py                 # 检查链接和格式规范
@@ -28,7 +29,7 @@ AutoBench-Knowledge-Base/
 └── AGENTS.md                      # 供 Agent 使用的查阅与维护说明
 ```
 
-快速入口：[`builder-kb/`](./builder-kb/README.zh.md) · [`judge-kb/`](./judge-kb/README.zh.md) · [`Material-Collection/`](./Material-Collection/README.zh.md)
+快速入口：[`builder-kb/`](./builder-kb/README.zh.md) · [`judge-kb/`](./judge-kb/README.zh.md) · [`Material-Collection/`](./Material-Collection/README.zh.md) · [`atlas/`](./atlas/README.zh.md)
 
 ## 索引结构
 
@@ -49,7 +50,12 @@ README.zh.md（仓库入口）
   │      ├──► experiences/README.zh.md  ──► <benchmark>_YYYY-MM-DD_<uid4>.zh.md
   │      └──► notes/README.zh.md        （文献笔记目录说明）
   │
-  └──► Material-Collection/README.zh.md ──► 01-*.md .. 23-*.md
+  ├──► Material-Collection/README.zh.md ──► 01-*.md .. 23-*.md
+  │
+  └──► atlas/README.zh.md（AutoBench Atlas 图谱与 abk CLI）
+         ├──► TREE.md / PIPELINES.md / assets.yaml  （广度图谱与资源登记表）
+         ├──► abk/SKILL.md                          （Agent 查询手册）
+         └──► kb_align/ALIGNMENT.md                 （与 Builder/Judge KB 对齐关系）
 ```
 
 ## 更新与贡献

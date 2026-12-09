@@ -1,0 +1,13 @@
+$ abk show mai-gym --detail
+# exit 0
+mai-gym  MAI-Gym  [pipe · env/synth/state/full · agents.computer]  2026-10  as_of 2026-12-08
+  先构建人设与场景驱动的互联文件/应用记录世界再出题；golden 代码与 verifier 由两次独立合成生成
+  Alibaba Tongyi MAI-UI team · https://arxiv.org/html/2610.20939v1
+  mirrors: mobileworld (frontier 1/9), osworld (frontier 5/9)  [0/2 edges cite a source]
+  facets: artifact env (可执行环境) · source synth (LLM 合成) · verifier state (终态检查) · open full (数据+代码)
+  scale: 49 个 mock 应用（7 个真实应用克隆）、840 个任务；发布 2,000 个验证任务（MobileWorld、OSWorld 各 1,000）；最多 2 万并行实例
+  gate: verifier 初始态得 0、golden 后得 1、reset 后得 0；对照 spec 做 reward 审计；多模型 GUI rollout 审查可执行性/难度/清晰度/作弊风险
+  knob: 策略自适应采样
+  evidence: MAI-Gym-9B MobileWorld 78.4%、OSWorld-Verified 76.2%；12306 克隆中 RL 迁移到真机 28.8→48.1%
+  ! caveat: 无显式难度分级；任务许可未确认
+next: abk pipes mobileworld --artifact env | abk find --sub agents.computer --kind pipe

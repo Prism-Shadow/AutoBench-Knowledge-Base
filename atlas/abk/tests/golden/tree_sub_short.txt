@@ -1,0 +1,9 @@
+$ abk tree computer
+# exit 0
+tree agents.computer  Computer & Mobile Use  [agents]  bench 4 · pipes 85 placed here · gaps 0  as_of 2026-12-08
+  osworld      frontier  5/9  OSWorld  pipes 31
+  androidworld frontier  1/9  AndroidWorld  pipes 14
+  mobileworld  frontier  1/9  MobileWorld  pipes 6
+  webarena     frontier  1/9  WebArena  pipes 13
+  pipelines placed here: abk find --sub agents.computer --kind pipe
+next: abk show osworld androidworld mobileworld | abk gaps agents.computer

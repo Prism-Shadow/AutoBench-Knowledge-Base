@@ -2,7 +2,7 @@
 
 **English** | [中文](./README.zh.md)
 
-The benchmark construction and evaluation knowledge base for AutoBench, organized into two independent knowledge bases (**Builder KB** and **Judge KB**) and a shared raw-source directory (**Material Collection**).
+The benchmark construction and evaluation knowledge base for AutoBench, organized into two independent deep-note knowledge bases (**Builder KB** and **Judge KB**), a machine-readable benchmark & pipeline **Atlas** (`atlas/`), and a shared raw-source directory (**Material Collection**).
 
 ## Directory Structure
 
@@ -21,6 +21,7 @@ AutoBench-Knowledge-Base/
 │   ├── experiences/               # Evaluation & auditing experience logs
 │   └── notes/                     # Paper & system reading notes
 ├── Material-Collection/           # Raw source links (papers, repos, blogs, etc.)
+├── atlas/                         # Benchmark & data-pipeline atlas, abk CLI, asset registry
 ├── scripts/
 │   ├── build_index.py             # Auto-generates KB README indexes and rankings
 │   └── lint_kb.py                 # Validates schema, links, isolation, and naming
@@ -28,7 +29,7 @@ AutoBench-Knowledge-Base/
 └── AGENTS.md                      # Agent lookup & maintenance guidelines
 ```
 
-Quick links: [`builder-kb/`](./builder-kb/) · [`judge-kb/`](./judge-kb/) · [`Material-Collection/`](./Material-Collection/)
+Quick links: [`builder-kb/`](./builder-kb/) · [`judge-kb/`](./judge-kb/) · [`Material-Collection/`](./Material-Collection/) · [`atlas/`](./atlas/README.md)
 
 ## Index Hierarchy
 
@@ -49,7 +50,12 @@ README.md (Repository Entry)
   │      ├──► experiences/README.md  ──► <benchmark>_YYYY-MM-DD_<uid4>.md
   │      └──► notes/README.md        (Directory overview for reading notes)
   │
-  └──► Material-Collection/README.md ──► 01-*.md .. 23-*.md
+  ├──► Material-Collection/README.md ──► 01-*.md .. 23-*.md
+  │
+  └──► atlas/README.md (AutoBench Atlas & abk CLI)
+         ├──► TREE.md / PIPELINES.md / assets.yaml  (wide map & registry)
+         ├──► abk/SKILL.md                          (agent CLI reference)
+         └──► kb_align/ALIGNMENT.md                 (mapping to Builder/Judge KBs)
 ```
 
 ## Contributing
