@@ -1,0 +1,12 @@
+$ abk show agents-last-exam
+# exit 0
+agents-last-exam  Agents' Last Exam  [bench · frontier · work.general]  as_of 2026-12-08
+  UC Berkeley RDI 出品，长程、有经济价值、结果可验证的职业任务（Google 评测文档称 v1.1 为 122 题）
+  version: v1.1（ALL / CLI）
+  cited_by: openai google kimi deepseek glm qwen (6/9 launch tables)
+  url: https://agents-last-exam.org/leaderboard
+  assets [partial]: paper arxiv:2606.05405 · code github:rdi-berkeley/agents-last-exam · data hf:agents-last-exam/agents-last-exam hf:agents-last-exam/agents-last-exam-data
+    note: v1.1 = 122 tasks; task cards + input files public, reference/ground-truth outputs gated (hf agents-last-exam/agents-last-exam-reference, manual approval); VM/QEMU images (hf agents-last-exam/ale-images-qcow2) needed at run time; leaderboard at /leaderboard
+  mirror: campus-jump:/new_data/yifei/abb/bench/agents-last-exam  (pending 4; 0.0 MB; as of 2026-12-08)
+  pipelines: 0 (gap: none found so far, not proven absent; no search ledger yet)
+next: abk find --sub work.general --kind pipe | abk gaps work | abk find --sub work.general --status frontier

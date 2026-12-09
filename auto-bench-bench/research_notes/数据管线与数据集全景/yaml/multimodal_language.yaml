@@ -1,0 +1,1033 @@
+- subdomain: multimodal.chart
+  pipelines:
+    - id: cosyn
+      name: CoSyn / CoSyn-400K
+      org: Yang, Patel 等
+      date: 2025-02
+      url: https://arxiv.org/abs/2502.14846
+      desc: 纯文本 LLM 用 11 种渲染工具写代码生成文本密集图像，再以代码为上下文生成指令数据
+      artifact: traj
+      source: procedural
+      verifier: match
+      open: full
+      scale: 40 万图像、270 万条指令数据
+      gate: 答案以渲染代码为依据生成
+      knob: 渲染工具 + 内容领域
+      evidence: 开源模型 SOTA，文本密集基准超 GPT-4V / Gemini 1.5 Flash；7K 营养标签样本胜百万级训练的开源 VLM
+      mirrors: [docvqa, ocrbench, charxiv, chartography]
+      caveat: 仅英文；合成图像真实感有限
+    - id: ecd
+      name: ECD (Effective Chart Dataset)
+      org: Yuwei Yang 等
+      date: 2025-08
+      url: https://arxiv.org/abs/2508.06492
+      desc: 数据与绘图代码分离生成，按前序子图条件生成多子图，视觉多样化并过滤后由 GPT-4o 出 QA
+      artifact: traj
+      source: procedural
+      verifier: match
+      open: full
+      scale: 1 万+ 图表、30 万+ QA，25 个主题、250+ 种图表类型组合
+      gate: 低质量过滤
+      knob: 子图数量与图表类型组合
+      evidence: LLaVA-Next-Llama3-8B CharXiv 35.06→45.66（GPT-4o 生成版）
+      mirrors: [charxiv, chartography]
+      caveat: 增益依赖生成模型，改用 Qwen2.5-VL-32B 生成时 CharXiv 无提升（34.90）
+    - id: synchart
+      name: SynChart
+      date: 2024-09
+      url: https://arxiv.org/abs/2409.16517
+      desc: LLM 生成数据表并编写绘图代码执行渲染，标注直接取自代码
+      artifact: traj
+      source: procedural
+      verifier: match
+      open: paper
+      scale: 约 400 万图表、7500 万+ 密集标注
+      mirrors: [charxiv]
+      caveat: 数据发布状态未确认；质量证据仅见搜索摘要
+    - id: olmocr-2
+      name: olmOCR 2
+      org: AI2
+      date: 2025-10
+      url: https://arxiv.org/abs/2510.19817
+      desc: 真实 PDF 页由 VLM 写 HTML 复刻并渲染，从 HTML 自动导出单元测试作二值奖励做 GRPO
+      artifact: rl
+      source: procedural
+      verifier: exec
+      open: code
+      scale: 先在约 26 万 PDF 页上 SFT；合成集规模未确认
+      gate: 单元测试只由 HTML 推导，OCR 幻觉不会泄漏进标签；不在 olmOCR-Bench 文档上训练
+      evidence: Qwen2.5-VL-7B 底座 olmOCR-Bench 82.4
+      mirrors: [omnidocbench, ocrbench]
+      caveat: 模型与代码开源，合成数据发布未确认
+    - id: realistic-scene-synthesis-docparse
+      name: Realistic Scene Synthesis for Document Parsing
+      date: 2026-03
+      url: https://arxiv.org/abs/2603.23885
+      desc: 版式模板 × 文档元素库组合生成端到端解析数据，带阅读顺序标签，配渐进式课程
+      artifact: traj
+      source: procedural
+      verifier: match
+      open: paper
+      scale: 900 万原子构件；基于 InternVL2-1B
+      knob: 渐进式课程
+      mirrors: [omnidocbench]
+      caveat: 承诺开源但未确认；质量证据仅见搜索摘要
+    - id: infinity-doc-55k
+      name: Infinity-Doc-55K
+      date: 2025-06
+      url: https://arxiv.org/abs/2506.03197
+      desc: 浏览器渲染 HTML 模板合成页面（精确对齐）+ 真实扫描件经跨模型一致性伪标注
+      artifact: traj
+      source: procedural
+      verifier: match
+      open: paper
+      scale: 55,066 篇文档
+      gate: 真实扫描件需跨模型一致才采纳伪标签
+      mirrors: [omnidocbench]
+      caveat: 开源状态仅见搜索摘要，未核实
+    - id: puredocbench
+      name: PureDocBench
+      date: 2026-05
+      url: https://arxiv.org/abs/2605.07492
+      desc: 针对 OmniDocBench 饱和与标注错误，重新合成文档解析评测集并开放生成管线
+      artifact: eval
+      source: synth
+      verifier: match
+      open: full
+      evidence: 40 个模型最佳仅约 74/100；指出 OmniDocBench 头部 >90% 且评分块 12.08% 有误
+      mirrors: [omnidocbench]
+      caveat: 合成方式细节笔记未记载
+    - id: livexiv
+      name: LiveXiv
+      date: 2024-10
+      url: https://arxiv.org/abs/2410.10783
+      desc: 新 arXiv 论文→结构化解析→裁剪图表→GPT-4o 出 VQA→过滤纯文本可答题，定期刷新
+      artifact: eval
+      source: mined
+      verifier: match
+      open: full
+      scale: 定期发布版本；v1 评测 17 个 LMM
+      gate: 自动剔除不看图即可答的问题
+      evidence: 人工核验子集与自动版差异 <2.5%；子集估计法减少 70% 评测量
+      mirrors: [charxiv]
+      caveat: 题目由 GPT-4o 生成
+    - id: finevision
+      name: FineVision
+      org: Hugging Face
+      date: 2025-10
+      url: https://arxiv.org/abs/2510.17269
+      desc: 半自动人在环管线把 200+ 来源统一为 185 个子集，去重并对 66 个基准去污染的 VLM 训练语料
+      artifact: traj
+      source: mined
+      verifier: match
+      open: full
+      scale: 2400 万样本、1700 万图像、8900 万轮、95 亿答案 token
+      gate: 源内/跨源去重；SSCD 嵌入对 66 个公开基准去污染
+      evidence: 所训模型在广泛评测上胜过现有开源数据混合
+      caveat: 现有数据集聚合而非生成器；覆盖图表/文档/OCR/推理/GUI，按主用途归入 chart
+
+- subdomain: multimodal.reasoning
+  pipelines:
+    - id: openmmreasoner
+      name: OpenMMReasoner
+      org: Zhang 等
+      date: 2025-11
+      url: https://arxiv.org/abs/2511.16334
+      desc: 开放多模态推理配方：逐步验证的 87.4 万冷启动 SFT 集 + 7.4 万 RL 集，GSPO 训练
+      artifact: traj
+      source: synth
+      verifier: match
+      open: full
+      scale: 87.4 万 SFT + 7.4 万 RL
+      gate: 逐步验证
+      evidence: 较 Qwen2.5-VL-7B 在含 MMMU-Pro、MathVision 的 9 个推理基准上 +11.6%（v1）/ +9.5%（CVPR）
+      mirrors: [mmmu, mathvision]
+      caveat: 增益数字各版本不一致；数据来源构成笔记未详述
+    - id: deepvision-103k
+      name: DeepVision-103K
+      date: '2026'
+      url: https://aclanthology.org/2026.aacl-long.134.pdf
+      desc: 可验证多模态数学 RLVR 数据集（AACL 2026）
+      artifact: rl
+      source: mined
+      verifier: match
+      open: paper
+      scale: 10.3 万
+      evidence: 同等 RL 设置下比三个开源 RL 数据集高 1.79–4.13
+      mirrors: [mathvision, mmmu]
+      caveat: 开源状态仅见搜索摘要；MathVision/MMMU-Pro 数值未确认；来源构成笔记未详述
+    - id: mmr1
+      name: MMR1
+      date: 2025-09
+      url: https://arxiv.org/abs/2509.21268
+      desc: 精简的可验证短答案多模态 RL 数据集，配合方差感知采样
+      artifact: rl
+      source: mined
+      verifier: match
+      open: data
+      scale: 1.5 万 RL（未核实）
+      mirrors: [mathvision, mmmu]
+      caveat: 规模与效果仅见搜索摘要；来源构成笔记未详述
+    - id: virl39k
+      name: ViRL39K
+      org: VL-Rethinker 作者
+      date: '2025'
+      url: https://arxiv.org/abs/2609.18057
+      desc: 38,870 条可验证 VQA 组成的 RLVR 数据，被多篇 2026 年工作用于训练
+      artifact: rl
+      source: mined
+      verifier: match
+      open: data
+      scale: 38,870 条可验证 VQA
+      evidence: 被报告 MathVision/MMMU-Pro 的 2026 年论文采用
+      mirrors: [mmmu, mathvision]
+      caveat: 主页未核实，信息与 URL 均来自引用它的 arXiv 2609.18057；来源构成笔记未详述
+    - id: mavis
+      name: MAVIS
+      org: Zhang 等
+      date: 2024-07
+      url: https://arxiv.org/abs/2407.08739
+      desc: 纯规则数据引擎：Python 绘制数学图（构造即正确）→描述→QA→CoT，核心不用人工或 GPT
+      artifact: gen
+      source: procedural
+      verifier: match
+      open: full
+      scale: MAVIS-Caption 55.8 万；MAVIS-Instruct 83.4 万（v2 为 58.2 万引擎生成 + 25.2 万 GPT-4V 增强）
+      gate: 规则绘图保证正确性
+      evidence: MAVIS-7B 数学基准较其他 7B 模型 +9.3%
+      mirrors: [mathvision]
+      caveat: 约 3% 图与人类偏好不符；v1/v2 拆分不一致；2024 年方法
+    - id: sphinx
+      name: Sphinx
+      date: 2025-11
+      url: https://arxiv.org/abs/2511.20814
+      desc: 由图案、瓦片、图表、图标、几何基元程序化组合视觉谜题，各带可验证真值，用于 RLVR
+      artifact: gen
+      source: procedural
+      verifier: match
+      open: paper
+      knob: 网格大小、旋转、拼块数等组合参数
+      evidence: RLVR 提升 Sphinx 任务及部分外部视觉推理基准
+      mirrors: [babyvision, zerobench]
+      caveat: 外部增益未量化；开源状态仅见搜索摘要
+    - id: visualsphinx
+      name: VisualSphinx
+      date: 2025-05
+      url: https://arxiv.org/abs/2505.23977
+      desc: 大规模合成视觉逻辑谜题（图形题干 + 4 个选项），用于 RL
+      artifact: rl
+      source: procedural
+      verifier: match
+      open: paper
+      mirrors: [babyvision, mmmu]
+      caveat: 规模仅见搜索摘要；开源状态与生成方式笔记未记载
+    - id: gameqa-code2logic
+      name: GameQA / Code2Logic
+      date: 2025-05
+      url: https://arxiv.org/abs/2505.13886
+      desc: 由游戏代码生成可验证的视觉推理任务，难度可控
+      artifact: gen
+      source: procedural
+      verifier: match
+      open: paper
+      knob: 通过游戏代码控制难度
+      evidence: 泛化到 7 个 OOD 视觉语言基准
+      mirrors: [babyvision, zerobench]
+      caveat: 开源状态笔记未记载
+    - id: puzzlecraft
+      name: PuzzleCraft
+      date: 2025-12
+      url: https://arxiv.org/abs/2512.14944
+      desc: 三类可自动校验谜题（PatchFit、Rotation、Jigsaw），做无监督 RLVR
+      artifact: gen
+      source: procedural
+      verifier: match
+      open: paper
+      knob: 拼块数、旋转、网格大小
+      evidence: 增益迁移到视频推理基准
+      mirrors: [babyvision]
+      caveat: 开源状态笔记未记载
+    - id: synthrl
+      name: SynthRL
+      date: 2025-06
+      url: https://arxiv.org/abs/2506.02096
+      desc: 对种子视觉数学题合成更难变体并验证答案，扩展 RLVR 数据
+      artifact: rl
+      source: evolved
+      verifier: match
+      open: paper
+      knob: 由种子题生成更难变体
+      evidence: 5 个 OOD 基准提升
+      mirrors: [mathvision]
+      caveat: 细节未核实；开源状态笔记未记载
+    - id: long-grounded-thoughts
+      name: Long Grounded Thoughts
+      date: 2025-11
+      url: https://arxiv.org/abs/2511.05705
+      desc: 合成百万级视觉中心选择题；发现含认知行为的高质量离线 SFT 是在线 RL 扩展的关键
+      artifact: traj
+      source: synth
+      verifier: match
+      open: paper
+      scale: 100 万+
+      mirrors: [babyvision, realworldqa, perceptionbench]
+      caveat: 开源状态与量化增益笔记未记载
+    - id: seed1-5-vl-puzzles
+      name: Seed1.5-VL 视觉谜题合成
+      date: 2025-05
+      url: https://arxiv.org/abs/2505.07062
+      desc: 闭源：合成 2 万+ 视觉谜题用于 RLVR，以 boxed 答案字符串匹配验证
+      artifact: rl
+      source: synth
+      verifier: match
+      open: paper
+      scale: 2 万+ 谜题
+      gate: boxed 答案字符串匹配；对 PuzzleVQA 去污染
+      caveat: 数据未发布
+
+- subdomain: multimodal.perception
+  pipelines:
+    - id: sat
+      name: SAT (Spatial Aptitude Training)
+      org: Boston University 等
+      date: 2024-12
+      url: https://arxiv.org/abs/2412.07755
+      desc: 3D 仿真场景生成静态与动态（自身/物体运动、视角）空间问答，答案取自场景状态
+      artifact: gen
+      source: procedural
+      verifier: sim
+      open: full
+      scale: 17.5 万 QA、2 万场景
+      gate: 答案由仿真场景状态精确给出
+      knob: 场景复杂度、相机轨迹长度
+      evidence: CV-Bench、BLINK、VSR 等上静态空间推理提升，动态仍有余量
+      mirrors: [cv-bench]
+      caveat: 开源状态据项目页，未复核；适配 Blueprint-Bench 仅为推断
+    - id: sims-v
+      name: SIMS-V / SIMS-VSI
+      date: 2025-11
+      url: https://arxiv.org/abs/2511.04668
+      desc: 用 AI2-THOR + ProcTHOR 场景的特权 3D 信息，沿相机轨迹生成空间视频 QA
+      artifact: gen
+      source: procedural
+      verifier: sim
+      open: paper
+      scale: 20 万+ QA、2.5K 条轨迹、1.2K 个场景
+      knob: 场景复杂度、相机轨迹长度
+      evidence: VSI-Bench +8.4%（LLaVA-Video）/ +5.4%（LLaVA-OneVision）；5K 定向样本可比大得多的数据
+      mirrors: [cv-bench]
+      caveat: 开源状态笔记未记载；ProcTHOR 含平面图，可适配 Blueprint-Bench 仅为推断
+    - id: vsi-590k
+      name: VSI-590K (Cambrian-S)
+      org: NYU VisionX
+      date: 2025-11
+      url: https://arxiv.org/abs/2511.04670
+      desc: 10 个来源（带 3D 标注的真实/仿真视频 + 伪标注网页帧）按时空分类法生成 12 类模板 QA
+      artifact: traj
+      source: procedural
+      verifier: match
+      open: data
+      scale: 59 万 QA，10 个来源，12 类问题
+      gate: 3D 真值（网页视频用 CV 伪标签）注入模板 QA
+      evidence: VSI-Bench 绝对 +30% 且不损通用能力；被 Molmo2 转发复用
+      mirrors: [cv-bench, realworldqa]
+      caveat: 模板化 QA
+    - id: spar
+      name: SPAR
+      date: 2025-03
+      url: https://arxiv.org/abs/2503.22976
+      desc: 由 3D 扫描构建空间推理训练数据
+      artifact: traj
+      source: procedural
+      verifier: match
+      open: paper
+      evidence: CV-Bench 3D 与 VSI-Bench SOTA；Hypersim、SUNRGBD、nuScenes 上 OOD 提升
+      mirrors: [cv-bench]
+      caveat: 构建细节仅见搜索摘要；规模与开源状态未核实
+    - id: vlm-3r-spatial-qa
+      name: VLM-3R 空间问答数据
+      date: 2025-05
+      url: https://arxiv.org/abs/2505.20279
+      desc: 从单目视频构建 20 万+ 空间 QA，另加 Habitat 路径规划数据
+      artifact: traj
+      source: procedural
+      verifier: match
+      open: paper
+      scale: 20 万+ 空间 QA
+      mirrors: [cv-bench]
+      caveat: 开源状态与增益笔记未记载
+    - id: sprite-300k
+      name: SPRITE-300K
+      date: 2025-12
+      url: https://arxiv.org/abs/2512.16237
+      desc: 结合仿真与真实来源的空间推理训练数据
+      artifact: traj
+      source: procedural
+      verifier: match
+      open: paper
+      scale: 30 万
+      evidence: 同规模下优于其他开源空间数据集（作者自报）
+      mirrors: [cv-bench]
+      caveat: 开源状态与机构笔记未记载
+    - id: molmo-pixmo
+      name: Molmo / PixMo
+      org: AI2
+      date: 2024-09
+      url: https://arxiv.org/abs/2409.17146
+      desc: 7 个数据集（3 个人工标注 + 4 个合成），不用 VLM 标签：密集描述、指点计数、代码渲染文档图等
+      artifact: traj
+      source: human
+      verifier: match
+      open: full
+      scale: 人工标注约 100 万图/330 万标注，合成约 130 万图；PixMo-Points 230 万问-点对（22.3 万图）；PixMo-Docs 25.5 万图
+      gate: 不使用 VLM 生成的标签
+      evidence: PixMo-Docs 被后续数据混合复用；PixMo-Points 是 RefCOCO 式定位最好的开源对应
+      mirrors: [cv-bench, docvqa]
+      caveat: 图像按 URL 获取会失效；PixMo-Docs 亦服务 chart，按主用途归入 perception
+    - id: llava-onevision-1-5
+      name: LLaVA-OneVision-1.5
+      org: lmms-lab / mvp-lab
+      date: 2025-09
+      url: https://arxiv.org/abs/2509.23661
+      desc: 开放 VLM 训练数据与框架：8500 万概念均衡中训练集 + 指令集，三阶段含 Stage-1.5 知识学习
+      artifact: traj
+      source: mined
+      verifier: match
+      open: full
+      scale: 8500 万中训练样本；指令集约 2200 万（论文）或 2600 万（HF 卡）；算力约 1.6 万美元
+      caveat: 指令集规模论文与 HF 卡不一致；v3 链接由 lmms-lab 迁至 mvp-lab；通用语料，按主用途归入 perception
+    - id: plm-data
+      name: PerceptionLM (PLM) 数据
+      org: Meta
+      date: 2025-04
+      url: https://arxiv.org/abs/2504.13180
+      desc: 人工标注细粒度视频 QA（PLM-FGQA）与时空描述（PLM-STC），附 PLM-VideoBench
+      artifact: traj
+      source: human
+      verifier: match
+      open: full
+      scale: 240 万 FGQA + 47.62 万 STC，共 287 万
+      evidence: 各类型规模约为既有数据的一个数量级以上；完全可复现
+      mirrors: [perceptionbench, videomme]
+      caveat: 人工标注，无法再生成
+    - id: mmbench-live
+      name: MMBench-Live
+      date: 2026-07
+      url: https://arxiv.org/abs/2607.01813
+      desc: 持续演进的 MMBench，定期新生成感知类选择题刷新评测
+      artifact: eval
+      source: synth
+      verifier: match
+      open: code
+      scale: 新生成 5.9K 条；每次刷新约 1–2 小时、约 30 美元
+      evidence: 排名稳定且记忆化信号更弱（ICML 2026）
+      mirrors: [realworldqa, perceptionbench]
+      caveat: 生成方式细节笔记未记载；数据发布状态未写明
+
+- subdomain: multimodal.video
+  pipelines:
+    - id: molmo2-data
+      name: Molmo2 数据
+      org: AI2
+      date: 2025-12
+      url: https://arxiv.org/abs/2601.10611
+      desc: 9 个新开放数据集：密集视频描述、长视频 QA、多图，以及开放词表视频指点与跟踪
+      artifact: traj
+      source: human
+      verifier: match
+      open: full
+      scale: 超 900 万多模态样本；视频指点+跟踪 52 万实例
+      evidence: 视频指点 32.9% vs Gemini 2.5 Pro 17%
+      mirrors: [videomme, lvbench]
+      caveat: 标注方式（人工/模型）笔记未写明
+    - id: llava-video-178k
+      name: LLaVA-Video-178K
+      date: 2024-10
+      url: https://arxiv.org/abs/2410.02713
+      desc: 10 个来源视频 1FPS 采样，带历史上下文递归生成片段描述，GPT-4o + 人工产出 16 类问题
+      artifact: traj
+      source: synth
+      verifier: match
+      open: data
+      scale: 178,510 个视频（0–3 分钟）；描述 178,510 条、开放 QA 960,792 条、选择题 196,198 条
+      evidence: 视频指令数据标准参考
+      mirrors: [videomme]
+      caveat: 仅短视频；机构未确认；Apache-2.0
+    - id: longvitu
+      name: LongViTU
+      date: 2025-01
+      url: https://arxiv.org/abs/2501.05037
+      desc: 以带显式时间戳的树状层级组织长视频，自动生成长时程 QA
+      artifact: traj
+      source: synth
+      verifier: match
+      open: paper
+      scale: 约 12.1 万 QA，约 900 小时视频
+      evidence: SFT LongVU / LLaVA-Video 在 EgoSchema、VideoMME-Long、MLVU、LVBench 平均 +2.5% / +3.7%
+      mirrors: [lvbench, videomme]
+      caveat: 开源状态笔记未记载
+    - id: vista-400k
+      name: VISTA-400K
+      date: 2024-12
+      url: https://arxiv.org/abs/2412.00927
+      desc: 拼接/延展带描述的短片段，合成长视频与高分辨率视频，共 7 个增广子集
+      artifact: traj
+      source: procedural
+      verifier: match
+      open: paper
+      scale: 40 万
+      evidence: Video-MME、MLVU、LVBench、LongVideoBench 有提升（数值未提取）
+      mirrors: [lvbench, videomme]
+      caveat: 基于公开描述数据构建；开源状态笔记未记载
+    - id: video-r1-data
+      name: Video-R1 数据
+      org: Feng 等
+      date: 2025-03
+      url: https://arxiv.org/abs/2503.21776
+      desc: 图像+视频推理数据：16.5 万 CoT 冷启动 SFT 集 + 26 万 RL 集
+      artifact: rl
+      source: mined
+      verifier: match
+      open: data
+      scale: Video-R1-CoT-165k + Video-R1-260k
+      evidence: 后续视频 RL 工作的基础（VideoLVR 复用）
+      mirrors: [mmvu, video-mmmu]
+      caveat: 与 MMVU/Video-MMMU 契合度弱，无讲座知识生成器；来源构成笔记未详述
+    - id: videorft-rl-310k
+      name: VideoRFT-RL-310K
+      date: 2025-05
+      url: https://arxiv.org/abs/2505.12434
+      desc: 31 万条视频强化微调 RL 数据
+      artifact: rl
+      source: mined
+      verifier: match
+      open: paper
+      scale: 31 万
+      mirrors: [mmvu]
+      caveat: 细节与开源状态仅见搜索摘要，未核实；与 MMVU 契合度弱
+    - id: videochat3
+      name: VideoChat3
+      date: 2026-07
+      url: https://arxiv.org/abs/2607.14935
+      desc: 开源视频 MLLM 及数据管线：长视频切成时间单元→标注+过滤→组合已验证证据成训练标注
+      artifact: traj
+      source: synth
+      verifier: match
+      open: full
+      mirrors: [lvbench, videomme]
+      caveat: 完全开源仅据标题，未核实；结果未提取
+
+- subdomain: multimodal.gui
+  pipelines:
+    - id: groundcua
+      name: GroundCUA / GroundNext
+      org: ServiceNow 等
+      date: 2025-11
+      url: https://arxiv.org/abs/2511.07332
+      desc: 87 个桌面应用的专家演示，逐一人工标注并核验屏幕元素，用于 SFT 70 万 + RL 1 万
+      artifact: traj
+      source: human
+      verifier: match
+      open: data
+      scale: 5.6 万截图、356 万标注，87 个应用（12 类），1 万+ 真实任务
+      gate: 每个屏幕元素人工核验；50% 元素带细粒度类别
+      knob: 截图分辨率 0.5–7 MP、应用类别
+      evidence: GroundNext-7B ScreenSpot-Pro 52.9、OSWorld-G 67.7；训练数据不到既往 1/10
+      mirrors: [screenspot-pro, osworld]
+      caveat: 仅限研究与教育用途（README 未见正式许可）；有搜索摘要误把 81.1 记为 ScreenSpot-Pro 分数
+    - id: jedi-osworld-g
+      name: Jedi / OSWorld-G
+      org: HKU + Salesforce（未核实）
+      date: 2025-05
+      url: https://arxiv.org/abs/2505.13227
+      desc: 将 UI 定位按图标/组件/布局多视角解耦并合成训练数据，附 OSWorld-G 评测
+      artifact: traj
+      source: synth
+      verifier: match
+      open: full
+      scale: 400 万样本；OSWorld-G 564 条
+      evidence: OSWorld 智能体 5%→27%；ScreenSpot-v2/Pro 超过既往
+      mirrors: [screenspot-pro, osworld]
+      caveat: 合成步骤细节未读到
+    - id: os-atlas
+      name: OS-Atlas
+      date: 2024-10
+      url: https://arxiv.org/abs/2410.23218
+      desc: 跨平台（Windows/Linux/macOS/Android/Web）GUI 定位数据合成工具包及数据
+      artifact: tool
+      source: procedural
+      verifier: match
+      open: full
+      scale: 1300 万+ 元素、230 万+ 截图
+      evidence: 标准参考
+      mirrors: [screenspot-pro]
+      caveat: 方法较旧；机构未确认
+    - id: uground
+      name: UGround
+      org: Gou 等
+      date: 2024-10
+      url: https://arxiv.org/abs/2410.05243
+      desc: 渲染 Common Crawl 网页，由 HTML/DOM 与渲染的对应关系得元素框，并合成指代表达
+      artifact: traj
+      source: mined
+      verifier: match
+      open: full
+      scale: 约 1000 万元素、约 130 万截图
+      gate: 元素框取自 DOM 与渲染的对应关系
+      evidence: 6 个基准上较既往定位模型绝对提升最高 20%
+      mirrors: [screenspot-pro]
+      caveat: 网页元素重复多；无桌面数据
+    - id: points-gui-g
+      name: POINTS-GUI-G
+      date: 2026-02
+      url: https://arxiv.org/abs/2602.06391
+      desc: GUI 定位模型及其数据与分辨率策略，数据策略贡献 10 分以上增益
+      artifact: traj
+      source: synth
+      verifier: match
+      open: paper
+      evidence: ScreenSpot-Pro 59.9（8B，自报）
+      mirrors: [screenspot-pro]
+      caveat: 数据是否开放及构建方式未知；与 2025-12 某推理时方法宣称的 68.4% 存在冲突
+
+- subdomain: longctx.synthetic
+  pipelines:
+    - id: ruler-generator
+      name: RULER
+      org: NVIDIA
+      date: 2024-04
+      url: https://github.com/nvidia/RULER
+      desc: 长度与任务复杂度可配置的合成长上下文生成器，含检索、多跳追踪、聚合、问答 4 类 13 个任务
+      artifact: gen
+      source: procedural
+      verifier: match
+      open: full
+      scale: 4 类 13 个任务
+      knob: 序列长度 + 任务复杂度
+      evidence: 揭示声称 ≥32K 的模型仅约一半在 32K 达标
+      mirrors: [ruler]
+    - id: mrcr-openai
+      name: OpenAI MRCR
+      org: OpenAI
+      date: 2024-09
+      url: https://huggingface.co/datasets/openai/mrcr
+      desc: 合成多轮对话中插入 2/4/8 个相同请求针，要求返回第 i 个并加随机哈希前缀；助手轮由 GPT-4o 生成
+      artifact: eval
+      source: procedural
+      verifier: match
+      open: data
+      scale: 2,400 行；4K–8K 至 512K–1M token 分桶，每桶 100 条；438 实体 × 10 种格式
+      gate: 针与干扰项同分布（均由 GPT-4o 生成）；difflib SequenceMatcher 评分
+      knob: 针数（2/4/8）× 长度分桶
+      mirrors: [mrcr]
+      caveat: 日期取其所仿的 Gemini MRCR 论文（arXiv 2409.12640），OpenAI 版发布日期笔记未记载；2025-12-05 修复约 10% 针数过多、约 5% 真值错误；生成器代码未见发布
+    - id: loongrl-keychain
+      name: LoongRL / KeyChain
+      org: Microsoft Research Asia
+      date: 2025-10
+      url: https://arxiv.org/abs/2510.19363
+      desc: 把短多跳 QA 的真实问题藏进 UUID 键值链并混入大量干扰文档，迫使模型追链→检索→推理，用于 RL
+      artifact: gen
+      source: evolved
+      verifier: match
+      open: code
+      knob: UUID 链长度 + 干扰文档数量
+      evidence: Qwen2.5-7B/14B 长上下文多跳 QA +23.5/+21.1；14B 74.2≈o3-mini 74.5；16K 训练泛化到 128K；KeyChain 较纯 RL 约 +6.2
+      mirrors: [mrcr, graphwalks, ruler, longbench-v2]
+    - id: prolong
+      name: ProLong
+      org: Princeton
+      date: 2024-10
+      url: https://arxiv.org/abs/2410.02660
+      desc: 长上下文继续预训练 + SFT 数据配方，系统研究长数据混合
+      artifact: traj
+      source: mined
+      verifier: match
+      open: full
+      scale: Llama-3-8B 上 400 亿 token
+      evidence: 128K 下同规模模型 SOTA
+      mirrors: [ruler]
+      caveat: 2024 年参考
+    - id: nextlong
+      name: NExtLong
+      date: 2025-01
+      url: https://arxiv.org/abs/2501.12766
+      desc: 用（困难）负样本干扰文档扩展短文档，合成长训练文档，无需天然长文
+      artifact: traj
+      source: procedural
+      verifier: match
+      open: paper
+      mirrors: [ruler, mrcr]
+      caveat: 效果仅见搜索摘要；开源状态笔记未记载
+
+- subdomain: longctx.doc
+  pipelines:
+    - id: qwenlong-l1-5
+      name: QwenLong-L1.5
+      org: 通义（Alibaba）
+      date: 2025-12
+      url: https://arxiv.org/abs/2512.12967
+      desc: 在长文档上合成跨分散证据的多跳问题，经知识落地检查、难度过滤、去污染后用 GRPO+AEPO 训练
+      artifact: rl
+      source: synth
+      verifier: match
+      open: code
+      scale: 合成 4.27 万 → 保留 1.41 万
+      gate: 去掉文档后必须答不出；难度过滤 + 去重 + 测试集去污染
+      knob: 难度过滤；任务均衡采样
+      evidence: 较 Qwen3-30B-A3B-Thinking 平均 +9.9，接近 GPT-5/Gemini-2.5-Pro；记忆智能体 1M–4M 任务 +9.48
+      mirrors: [longbench-v2, aa-lcr]
+      caveat: 合成数据未确认发布（模型 Apache-2.0，RL 代码已开源）
+    - id: longbench-v2-protocol
+      name: LongBench v2 构建流程
+      org: 清华大学
+      date: 2024-12
+      url: https://arxiv.org/abs/2412.15204
+      desc: 97 名标注者提交文档+问题+选项+答案+证据，自动审查后由 24 名审核者作答验证
+      artifact: eval
+      source: human
+      verifier: match
+      open: data
+      scale: 503 道选择题，8K–2M 词，6 类 20 个子任务；短/中/长 180/215/108
+      gate: 自动审查 + 审核者作答验证
+      evidence: 人类限时 15 分钟 53.7%，o1-preview 57.7%
+      mirrors: [longbench-v2]
+    - id: longmagpie
+      name: LongMagpie
+      date: 2025-05
+      url: https://arxiv.org/abs/2505.17134
+      desc: 无需人工标注的长上下文指令数据自合成
+      artifact: traj
+      source: synth
+      verifier: match
+      open: paper
+      mirrors: [longbench-v2]
+      caveat: 开源状态与增益笔记未记载
+    - id: short-to-long-context-synthesis
+      name: Generalizing From Short to Long（上下文合成）
+      date: 2025-02
+      url: https://arxiv.org/abs/2502.15592
+      desc: 为给定指令合成长上下文；以 LongAlign 为开源长文档指令合成参照
+      artifact: traj
+      source: synth
+      verifier: match
+      open: paper
+      mirrors: [longbench-v2]
+      caveat: 细节未提取；开源状态笔记未记载
+    - id: longcrafter
+      name: LongCrafter
+      date: 2026-07
+      url: https://arxiv.org/abs/2607.06160
+      desc: 证据图引导的长上下文指令合成
+      artifact: traj
+      source: synth
+      verifier: match
+      open: paper
+      caveat: 仅确认标题与摘要框架
+    - id: longtracerl
+      name: LongTraceRL
+      date: 2026-05
+      url: https://arxiv.org/abs/2605.31584
+      desc: 由搜索智能体轨迹构建长上下文推理任务，配 rubric 奖励做 RL
+      artifact: rl
+      source: reverse
+      verifier: rubric
+      open: paper
+      caveat: 仅确认标题与摘要框架
+
+- subdomain: language.if
+  pipelines:
+    - id: ifbench-iftrain
+      name: IFBench + IFTrain + IF-RLVR
+      org: AI2（Pyatkin 等）
+      date: 2025-07
+      url: https://arxiv.org/abs/2507.02833
+      desc: 58 个 OOD 可验证约束评测 + 29 个人工训练约束及 Python 验证函数，RLVR 提示交织多约束
+      artifact: rl
+      source: human
+      verifier: exec
+      open: full
+      scale: 评测 58 个约束；训练 29 个约束
+      gate: 每个约束配 Python 验证函数
+      knob: 单条提示交织的约束数量与种类
+      evidence: Tülu-3-8B IFEval 82.4→92.2、IFBench 28.9→45.9
+      mirrors: [ifeval, ifbench]
+      caveat: 仅覆盖可验证约束
+    - id: autoif
+      name: AutoIF
+      org: Qwen（Alibaba）
+      date: 2024-06
+      url: https://arxiv.org/abs/2406.13542
+      desc: 种子指令自扩展，LLM 写验证代码及其单元测试，以执行反馈拒绝采样回复，产出 SFT/DPO 数据
+      artifact: traj
+      source: evolved
+      verifier: exec
+      open: code
+      scale: 数万条 SFT/DPO 数据（作者计划发布）
+      gate: 验证代码须过单元测试；执行反馈拒绝采样
+      evidence: IFEval loose 最高 88.0（Qwen2-72B）/ 90.4（LLaMA3-70B），不损通用/数学/代码
+      mirrors: [ifeval, ifbench]
+      caveat: 数据为作者计划发布，未确认
+    - id: verif
+      name: VerIF / VerInstruct
+      org: THU-KEG
+      date: 2025-06
+      url: https://arxiv.org/abs/2506.09942
+      desc: 指令遵循 RL 数据，硬约束用规则代码校验、软约束用 LLM 校验的混合验证器
+      artifact: rl
+      source: synth
+      verifier: exec
+      open: code
+      scale: 约 2.2 万条带验证信号的实例
+      gate: 规则代码 + LLM 混合验证
+      mirrors: [ifeval, ifbench]
+      caveat: 效果仅见搜索摘要；数据构建方式笔记未详述
+    - id: olmo3-dolci
+      name: Olmo 3 Dolci 后训练数据
+      org: AI2
+      date: 2025-12
+      url: https://arxiv.org/abs/2512.13961
+      desc: Olmo 3 的 SFT/DPO/RL 数据；DPO 用 delta learning（强模型作选中、弱模型作拒绝）
+      artifact: traj
+      source: synth
+      verifier: pref
+      open: data
+      scale: Instruct DPO 12.5 万 delta 对 + 12.5 万 GPT 评判对（未核实）；Think DPO 约 15 万 / 20 万对（7B/32B，未核实）
+      mirrors: [ifeval, ifbench]
+      caveat: 数量来自二手摘要
+    - id: parrot-multiturn
+      name: Parrot
+      date: 2023-10
+      url: https://arxiv.org/abs/2310.07301
+      desc: 自动化多轮指令微调数据管线 + CaPO 训练
+      artifact: traj
+      source: synth
+      verifier: pref
+      open: paper
+      evidence: 多轮指令遵循评测 +7.2%
+      mirrors: [multichallenge]
+      caveat: 与 MultiChallenge 契合度弱；开源状态笔记未记载
+    - id: turnwisedata
+      name: TurnWiseData
+      date: 2026-03
+      url: https://arxiv.org/abs/2603.16759
+      desc: 合成多轮对话数据管线（与 Olmo 3 相关）
+      artifact: traj
+      source: synth
+      verifier: rubric
+      open: paper
+      scale: 约 1 万条对话
+      evidence: 作者自有多轮对话评测约 +12%
+      mirrors: [multichallenge]
+      caveat: 增益所用基准未确认；与 MultiChallenge 契合度弱
+    - id: review-instruct
+      name: Review-Instruct
+      date: 2025-05
+      url: https://arxiv.org/abs/2505.11010
+      desc: 多评审智能体迭代改写多轮对话，生成多轮指令数据
+      artifact: traj
+      source: evolved
+      verifier: rubric
+      open: paper
+      evidence: MT-Bench +2.0，MMLU-Pro +2.9
+      mirrors: [multichallenge, mmlu-pro]
+      caveat: 与 MultiChallenge 契合度弱；开源状态笔记未记载
+    - id: one-battle-after-another
+      name: One Battle After Another
+      date: 2025-11
+      url: https://arxiv.org/abs/2511.03508
+      desc: 面向多轮指令遵循的基准自演化框架
+      artifact: eval
+      source: evolved
+      verifier: rubric
+      open: paper
+      mirrors: [multichallenge]
+      caveat: 仅有框架描述；评分方式与开源状态笔记未记载
+    - id: multichallenge-pipeline
+      name: MultiChallenge 构建管线
+      org: Scale AI
+      date: 2025-01
+      url: https://arxiv.org/abs/2501.17399
+      desc: 闭源：多智能体合成多轮对话，再经人类专家审核编辑
+      artifact: eval
+      source: synth
+      verifier: rubric
+      open: paper
+      evidence: 发布时前沿模型均 <50%（Claude 3.5 Sonnet 41.4%）
+      mirrors: [multichallenge]
+      caveat: 基准数据公开，构建管线未公开；评分方式笔记未记载
+
+- subdomain: language.multilingual
+  pipelines:
+    - id: aya-dataset-collection
+      name: Aya Dataset / Aya Collection
+      org: Cohere For AI + 社区
+      date: 2024-02
+      url: https://arxiv.org/abs/2402.06619
+      desc: Aya Dataset 由母语者原创提示与回复；Collection 汇集 44 个模板化数据集 + 19 个翻译数据集
+      artifact: traj
+      source: human
+      verifier: match
+      open: data
+      scale: Dataset 20.4 万+ 条（65 种语言）；Collection 5.13 亿条、114 种语言变体（101 种语言）
+      evidence: 多语言指令数据标准参考
+      mirrors: [mgsm, mmmlu]
+      caveat: 以翻译为主；2024 年数据
+    - id: m-arenahard
+      name: Aya Expanse / m-ArenaHard
+      org: Cohere
+      date: 2024-12
+      url: https://arxiv.org/abs/2412.04261
+      desc: 将 Arena-Hard 翻译为 23 种语言的多语言评测集，附训练配方
+      artifact: eval
+      source: evolved
+      verifier: rubric
+      open: data
+      scale: 23 种语言
+      mirrors: [arena-hard]
+      caveat: 翻译未做文化本地化
+    - id: marco-moe-translation-synthesis
+      name: Marco-MoE 翻译式合成
+      date: 2026-04
+      url: https://arxiv.org/abs/2604.25578
+      desc: 退火阶段把英文 STEM 内容翻译合成为 28 种语言训练数据
+      artifact: traj
+      source: evolved
+      verifier: match
+      open: paper
+      scale: 28 种语言
+      evidence: MGSM/MMMLU 在乌尔都语、孟加拉语、哈萨克语等低资源语言增益最大
+      mirrors: [mgsm, mmmlu]
+      caveat: 更接近预训练阶段；仅模型开源
+    - id: multiloko-protocol
+      name: MultiLoKo 构建流程
+      org: Meta
+      date: 2025-04
+      url: https://arxiv.org/abs/2504.10356
+      desc: 各语言依本地相关维基百科条目按 SQuAD 式流程人工出题，再经人工与机器翻译成平行集
+      artifact: eval
+      source: human
+      verifier: match
+      open: data
+      scale: 31 种语言 × 500 题；平行问题 15,500 条
+      mirrors: [multiloko]
+      caveat: 仅开放 dev 集，盲测 OOD 测试集只能经外部提供方评分
+    - id: global-piqa-protocol
+      name: Global PIQA 参与式构建流程
+      date: 2025-10
+      url: https://arxiv.org/abs/2510.24081
+      desc: 65 国 335 名研究者为 116 种语言变体手写常识题，非平行，过半题目具文化特异性
+      artifact: eval
+      source: human
+      verifier: match
+      open: data
+      scale: 335 名研究者、65 国、116 种语言变体
+      mirrors: [global-piqa]
+      caveat: CC-BY-SA 4.0，但禁止用于训练或以其为种子合成数据；IZA 论文称 350+ 研究者 / 141 种变体（或为后续版本，未确认）
+
+- subdomain: language.basic
+  pipelines:
+    - id: hellaswag-adversarial-filtering
+      name: Adversarial Filtering (HellaSwag)
+      date: 2019-05
+      url: https://arxiv.org/abs/1905.07830
+      desc: LM 生成候选结尾，再以判别器做对抗过滤构建常识选择题
+      artifact: eval
+      source: synth
+      verifier: match
+      open: data
+      gate: 对抗判别器过滤
+      mirrors: [hellaswag]
+      caveat: 方法较旧；HellaSwag 存在效度问题（语法错误、无或多个正确答案、不看上下文可答）
+    - id: goldenswag
+      name: GoldenSwag
+      date: 2025-04
+      url: https://arxiv.org/abs/2504.07825
+      desc: 审计 HellaSwag 效度并按明确标准过滤出干净子集，标准可复用为常识题质检环节
+      artifact: eval
+      source: evolved
+      verifier: match
+      open: data
+      gate: 剔除语法错误、无意义文本、正确答案数≠1、不看上下文可答的题
+      mirrors: [hellaswag]
+    - id: hellaswag-pro
+      name: HellaSwag-Pro
+      date: 2025-02
+      url: https://arxiv.org/abs/2502.11393
+      desc: HellaSwag 的大规模双语鲁棒性变体
+      artifact: eval
+      source: evolved
+      verifier: match
+      open: paper
+      mirrors: [hellaswag]
+      caveat: 构建细节与开源状态笔记未记载
+
+- subdomain: language.preference
+  pipelines:
+    - id: arena-hard-benchbuilder
+      name: Arena-Hard-Auto / BenchBuilder
+      date: 2024-06
+      url: https://arxiv.org/abs/2406.11939
+      desc: LLM 按 7 项质量指标给众包提示打分并主题聚类，保留高分簇各采 2 条组成难题集
+      artifact: eval
+      source: mined
+      verifier: rubric
+      open: full
+      scale: 250 个簇 × 2 = 500 条提示；v2.0 预览 500 条难题 + 250 条创意写作（未核实）
+      gate: 簇内均分 ≥6/7
+      knob: 质量指标阈值
+      mirrors: [arena-hard]
+      caveat: v2.0 信息来自文档镜像；250 条创意写作提示的选取方式未核实
+    - id: lmarena-open-data
+      name: LMArena 开放数据
+      org: LMArena（2026-01 更名 Arena）
+      date: 2025-07
+      url: https://news.lmarena.ai/opendata-july2025
+      desc: 定期发布真实用户对战对话与投票子集，以及排行榜快照数据
+      artifact: traj
+      source: mined
+      verifier: pref
+      open: data
+      scale: 2025-07 发布 14 万条文本对战对话；截至 2025-09 累计超 350 万票、400+ 模型（未核实）
+      mirrors: [arena-text]
+      caveat: 原始投票流不开放，仅周期性子集
+    - id: compar-ia
+      name: "compar:IA"
+      org: 法国政府
+      date: 2026-02
+      url: https://arxiv.org/abs/2602.06669
+      desc: 法语对战平台的提示与投票，以 Etalab 2.0 许可持续发布到 HF
+      artifact: traj
+      source: mined
+      verifier: pref
+      open: data
+      mirrors: [arena-text]
+      caveat: 以法语为主
+    - id: helpsteer3-preference
+      name: HelpSteer3-Preference
+      org: NVIDIA
+      date: 2025-05
+      url: https://arxiv.org/abs/2505.11475
+      desc: 专业人工标注者覆盖多任务、多语言的人类偏好数据
+      artifact: traj
+      source: human
+      verifier: pref
+      open: data
+      scale: 4 万+ 样本
+      evidence: 所训 RM 达 RM-Bench 82.4%、JudgeBench 73.7%
+      mirrors: [arena-text, arena-hard]
+    - id: skywork-synpref-40m
+      name: Skywork-Reward-V2 / SynPref-40M
+      org: Skywork
+      date: 2025-07
+      url: https://arxiv.org/abs/2507.01352
+      desc: 两阶段人机协同整理：人工核验标注 + LLM 辅助过滤，从 4000 万偏好对中筛出 2600 万
+      artifact: traj
+      source: human
+      verifier: pref
+      open: paper
+      scale: 4000 万对 → 精选 2600 万对
+      gate: 人工核验 + LLM 辅助过滤
+      evidence: 8B RM 在 7 个 RM 基准上胜过全部开源 RM；消融显示收益来自整理质量而非仅规模
+      mirrors: [arena-text]
+      caveat: 仅开放 8 个 RM（0.6B–8B），SynPref-40M 未确认发布

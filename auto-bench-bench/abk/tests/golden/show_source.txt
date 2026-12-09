@@ -1,0 +1,7 @@
+$ abk show anthropic
+# exit 0
+anthropic  Claude 5.x  [launch-table source]  as_of 2026-12-08
+  Anthropic 2026 下半年发布页：Fable/Mythos 5.2 (2026-11-09，主)、Haiku 5.5、Sonnet 5.5、Opus 5.5、Fable/Mythos 5.1、Opus 5 (2026-07)
+  url: https://www.anthropic.com/claude-fable-and-mythos-5-2
+  cites 22 benchmarks in the tree (frontier 22)
+next: abk find --cited-by anthropic

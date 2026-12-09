@@ -1,0 +1,30 @@
+$ abk find harbor --kind pipe --detail
+# exit 0
+find "harbor" --kind pipe  13 matches  sort: score, then newest  as_of 2026-12-08
+  harbor                   2025-08 tool/procedural/exec/full infra.env              Harbor (+ Harbor Hub, adapters, registr…
+      容器化任务格式与评测/RL rollout 框架（指令+Docker+测试，执行判分）；TB2.0 官方 harness，含 adapter 与 Hub
+  webharbor                2026-11 env/mined/exec/full       agents.computer        WebHarbor
+      Docker 化站点克隆，编码 agent 按任务需要扩展站点功能，人类审核保真度与有效性
+  minimax-m4-msynth        2026-12 env/mined/exec/paper      infra.autobench        MiniMax-M4 MSynth + Mill
+      PR 湖广度主干加三条失败驱动靶向通道造 Harbor 环境，Mill 用替代解和陷阱补丁修判分器
+  coworkenv                2026-10 env/synth/state/code      work.office            CoworkEnv
+      按能力覆盖合成 12 个服务的 Harbor 协作环境，任务为（指令、初始状态、动作、判分）四元组，同一 runtime 同时供 SFT 示范收集与在线 RL
+  meta-autobenchmark       2026-10 eval/synth/rubric/paper   infra.autobench        AutoBenchmark
+      OpenHands 科研 agent 迭代造 10 题 Harbor 包，Solver 试解、5 个隔离裁判审基准，保留最难的合格版
+  envaudit                 2026-06 env/mined/exec/paper      infra.autobench        EnvAudit
+      以金标补丁执行为锚审计并加固代码 / Harbor 环境：筛掉弱测试、清洗可被 reward hack 的满分错误轨迹
+  tmax                     2026-06 env/synth/exec/full       coding.terminal        Tmax
+      按分类×难度×人设×判分器多样化等结构化轴独立采样任务，自包含容器加程序化判分，纯结果奖励 RL
+  frontierrsi-public-tasks 2026    env/human/exec/full       airnd.training         FrontierRSI
+      Harbor 格式的 AI 自我改进任务包（含隐藏 grader），覆盖预训练、后训练、推理服务、GPU kernel
+  repo2rlenv               2026    tool/mined/exec/code      coding.swe             Repo2RLEnv (FineEnvs)
+      多管线框架（pr_diff、pr_runtime、commit_runtime、cve_patches、Tasksmith 等）把仓库转成 Harbor 任务
+  swe-gen                  2026    env/mined/exec/full       coding.swe             SWE-gen
+      把合并 PR 转成 Harbor 任务，Claude Code 填写 Dockerfile 与测试脚本骨架，迭代到 NOP/Oracle 校验通过
+  tb-science-funnel        2026    env/human/exec/full       science.agentic        Terminal-Bench-Science
+      公开征集提案→批准→Harbor 格式 PR→自动检查→领域与技术并行评审→bar-raiser 把关的科研任务漏斗
+  nemo-gym                 2025-08 env/procedural/exec/full  infra.env              NVIDIA NeMo Gym
+      RL 环境库，开源 Nemotron 3 训练所用环境与数据，并聚合 verifiers/OpenEnv/Harbor 等
+  skyrl-gym                2025-04 tool/procedural/exec/full infra.env              SkyRL / SkyRL-Gym
+      RL 训练框架；SkyRL-Gym 提供 Gymnasium 式数学/代码/搜索/SQL 环境，可接 Harbor 执行验证
+next: abk show harbor webharbor minimax-m4-msynth

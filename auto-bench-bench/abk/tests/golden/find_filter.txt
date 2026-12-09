@@ -1,0 +1,19 @@
+$ abk find --domain coding --status frontier
+# exit 0
+find --domain coding --status frontier  15 matches  sort: status, most cited  as_of 2026-12-08
+  terminal-bench    frontier  8/9  coding.terminal        Terminal-Bench  pipes 18
+  frontier-swe      frontier  7/9  coding.swe             FrontierSWE  pipes 1
+  deepswe           frontier  6/9  coding.swe             DeepSWE  pipes 2
+  frontiercode      frontier  5/9  coding.swe             FrontierCode  pipes 0
+  programbench      frontier  5/9  coding.build           ProgramBench  pipes 3
+  nl2repo           frontier  4/9  coding.build           NL2Repo-Bench  pipes 7
+  swe-marathon      frontier  4/9  coding.swe             SWE-Marathon  pipes 2
+  code-arena-webdev frontier  3/9  coding.web             Code Arena (WebDev)  pipes 7
+  cursorbench       frontier  3/9  coding.swe             CursorBench  pipes 1
+  swe-sweep         frontier  2/9  coding.swe             SWE-sweep  pipes 1
+  vibe-code-bench   frontier  2/9  coding.build           Vibe Code Bench  pipes 3
+  aa-3d             frontier  1/9  coding.web             AA-3D  pipes 0
+  codeforces        frontier  1/9  coding.competitive     Codeforces Rating  pipes 5
+  designarena       frontier  1/9  coding.web             DesignArena  pipes 3
+  swe-bench-pro     frontier  1/9  coding.swe             SWE-bench Pro  pipes 29
+next: abk show terminal-bench frontier-swe deepswe

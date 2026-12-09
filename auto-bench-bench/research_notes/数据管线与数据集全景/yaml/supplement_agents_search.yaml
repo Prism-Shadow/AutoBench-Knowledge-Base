@@ -1,0 +1,396 @@
+- subdomain: agents.search
+  pipelines:
+    - id: offseeker-deepforge
+      name: OffSeeker / DeepForge
+      org: Fudan University, Tencent Hunyuan, HKU
+      date: "2026-01"
+      url: https://arxiv.org/abs/2601.18467
+      desc: DeepForge 免重预处理批量合成深研问题，蒸馏 SFT 轨迹与 DPO 偏好对，全程离线训练不做在线 RL
+      artifact: traj
+      source: synth
+      verifier: match
+      open: full
+      scale: 6.6 万 QA + 3.3 万 SFT 轨迹 + 2.1 万 DPO 对
+      evidence: OffSeeker-8B（SFT+DPO）BC-ZH 26.6（WebSailor-32B 25.5）、GAIA 51.5
+      mirrors: [browsecomp-zh, gaia]
+      caveat: EMNLP 2026；HF 仅见 OffSeeker/DeepForge 一个数据仓库（MIT），未逐项核对三类数据是否齐全
+    - id: orbit-search
+      name: ORBIT
+      org: University of Waterloo
+      date: "2026-04"
+      url: https://arxiv.org/abs/2604.01195
+      desc: 以维基类目页为种子，带搜索的 DeepSeek 生成倒置问题与短答案，再经自验证和全网外部验证，不用付费 API
+      artifact: rl
+      source: reverse
+      verifier: match
+      open: full
+      scale: 2 万题，15 个领域，每题需 4–5 步推理
+      gate: 自验证逐条核对原子事实并给出处 URL + 抓取网页外部验证
+      evidence: ORBIT-4B 为 4B 以下最强搜索 agent，FRAMES EM 24.2（InfoSeeker-4B 18.5）
+      caveat: orbit-20k 为 CC-BY-NC-SA-4.0（非商用）；只在维基 QA 与 FRAMES 上评测，未报告 BrowseComp 等本叶基准
+    - id: dr-tulu2-dr-anything
+      name: DR Tulu 2 (DR-Anything)
+      org: Allen Institute for AI, University of Washington, CMU
+      date: "2026-12"
+      url: https://arxiv.org/abs/2612.02821
+      desc: 由文档集和少量种子合成问题与判分器，按 agent 可能的查询扩充本地语料，构成仿真搜索环境做长程 RL
+      artifact: env
+      source: synth
+      verifier: match
+      open: full
+      scale: 通用网页 1,131 题 + 金融 100 题 + 科学 100 题（科学题用 rubric 判分）
+      evidence: DR-Tulu2-4B 在 10 个基准中 9 个居开源 DR agent 之首，GAIA 78.7，DeepSearchQA 亦领先开源；本地检索使搜索等待降 233 倍
+      mirrors: [gaia, deepsearchqa]
+      caveat: 数据 ODC-BY；"无 sim-to-real 差距"为作者自报
+    - id: iris-allspark
+      name: Iris (Iris-mini / Iris-pro)
+      org: AllSpark Team
+      date: "2026-09"
+      url: https://arxiv.org/abs/2609.04304
+      desc: 沿网页语料超链接反向构造多跳链，非答案实体全改写为描述性指代，只留闭卷答错而给证据可解的题
+      artifact: traj
+      source: reverse
+      verifier: match
+      open: paper
+      gate: 参考模型闭卷失败且给定证据后可解；轨迹级与轮级双重过滤
+      knob: SFT 与 RL 交替"攀爬"，每轮把最难已解、最高效的 rollout 回流到下一轮 SFT
+      evidence: Iris-mini（35B-A3B）BC 82.2、BC-ZH 84.8、DeepSearchQA F1 86.9；Iris-pro DeepSearchQA 92.9
+      mirrors: [browsecomp, browsecomp-zh, deepsearchqa]
+      caveat: 仅模型权重已发布（Apache-2.0），README 称数据构建与训练管线 coming soon；上述分数为开启上下文管理的结果
+    - id: cmass
+      name: CMASS (ClimbMix Agentic Search Suite)
+      org: University of Waterloo
+      date: "2026-08"
+      url: https://arxiv.org/abs/2608.20317
+      desc: 把 BC-Plus、DeepSearchQA 等四个基准的题按跳分解，投影到 5.53 亿文档的固定语料并审计
+      artifact: eval
+      source: evolved
+      verifier: match
+      open: full
+      scale: 423 题（DSQA 71、BCP 80、TRQA 68、HotpotQA 204），qrels 40,736
+      gate: 独立 agent 审计 grounding、答案唯一性和集合完备性，再受控改写并人工复核
+      mirrors: [deepsearchqa, browsecomp]
+      caveat: 每个源基准只投影出少量题（DSQA 71/900）；HF 数据集混合 MIT / CC-BY-SA-4.0 / Apache-2.0 许可
+    - id: glasseek
+      name: Glasseek
+      org: ShanghaiTech, SenseTime 等
+      date: "2026-10"
+      url: https://arxiv.org/abs/2610.16998
+      desc: 种子挖掘、约束树构建（多条间接线索链）、验证、难度评估四步造深搜 QA 与轨迹，全流程公开
+      artifact: traj
+      source: reverse
+      verifier: match
+      open: full
+      scale: 5,762 条 SFT 轨迹 + 1.3K RL 题
+      evidence: Glasseeker-9B BC 61.6、BC-ZH 64.0（OpenSeeker-v2 为 46.0 / 58.1）
+      mirrors: [browsecomp, browsecomp-zh]
+      caveat: 数据构建管线与评测已开源，RL 训练代码 README 称待发布；与 Bathys 作者团队重叠
+    - id: bathys
+      name: Bathys
+      org: HKU, SenseTime Research 等
+      date: "2026-11"
+      url: https://arxiv.org/abs/2611.32660
+      desc: 每条线索改写为需独立检索的间接指代，保留证据链核验多条线索共同唯一确定答案，后接 SFT、KTO、CM-GSPO
+      artifact: traj
+      source: reverse
+      verifier: match
+      open: gated
+      scale: KTO 数据 10,672 条轨迹（正负各 5,336）
+      evidence: Bathys-9B BC 66.51、BC-ZH 67.82（较 Qwen3.5-9B 提高 48.18 / 35.64）；27B BC 80.49
+      mirrors: [browsecomp, browsecomp-zh]
+      caveat: HF 数据集 Bathys-SFT / Bathys-KTO 需申请（auto gated）；未见代码仓库；部分消融用 200 题子集
+    - id: literesearcher
+      name: LiteResearcher
+      org: Zhejiang University, Simplex AI, PolyU
+      date: "2026-04"
+      url: https://arxiv.org/abs/2604.17931
+      desc: 合成真实风格搜索任务，并用大规模网页快照搭建镜像真实网络的本地"轻量虚拟世界"做课程式 agentic RL
+      artifact: env
+      source: mined
+      verifier: match
+      open: full
+      scale: 浏览语料 1,440 万网页（937 GB）+ 6.82 万 SFT 轨迹 + 两阶段 RL 题
+      knob: 难度感知课程
+      evidence: LiteResearcher-4B GAIA 71.3、xbench 78.0
+      mirrors: [gaia]
+      caveat: COLM 2026；MetaResearcher（2606.19893）在其上加入演化与对抗性虚假信息
+    - id: deepsearch-world
+      name: DeepSearch-World
+      org: HKUST, Tencent
+      date: "2026-07"
+      url: https://arxiv.org/abs/2607.07820
+      desc: 维基实体级随机游走构造 42 万多跳 QA，配确定性、可复现的离线搜索与读页工具，供自蒸馏自进化
+      artifact: env
+      source: reverse
+      verifier: match
+      open: full
+      scale: 42 万多跳 QA 训练池 + 验证集 + 维基离线 Lucene 索引
+      evidence: 不蒸馏更强模型，DeepSearch-World-9B BC 31.2、GAIA 61.5
+      mirrors: [browsecomp, gaia]
+      caveat: 代码以 HF 上 tar 包发布；数据集卡未标许可证
+    - id: phantom-environments
+      name: PhantomEnvironments
+      org: Cornell University
+      date: "2026-09"
+      url: https://arxiv.org/abs/2609.40221
+      desc: 纯规则生成虚构世界及模板文章语料，零边际成本构造多跳检索 RL 环境，生成过程不调用 LLM
+      artifact: gen
+      source: procedural
+      verifier: match
+      open: code
+      scale: 训练用 5.5 万题（与 NQ+HotpotQA 同预算对照）
+      knob: 跳数、约束、比较等复杂度轴，跳数对迁移影响最大
+      evidence: 与真实世界不共享事实，仍能迁移到真实多跳搜索基准，在较新基准上常胜真实训练数据
+      caveat: 仓库许可证 NOASSERTION；未在本叶基准上评测
+    - id: searchgym
+      name: SearchGym
+      org: HKUST, HKU, CUHK
+      date: "2026-01"
+      url: https://arxiv.org/abs/2601.14615
+      desc: 先生成可验证知识图谱再生成对齐的文档语料，保证每题事实可解，用于低成本搜索 RL 与课程训练
+      artifact: env
+      source: synth
+      verifier: match
+      open: paper
+      scale: 约 3,600 篇合成文档 + 4.1 万 QA（总成本约 50 美元），含 642 题 SearchGymBench
+      knob: Simple / Parallel / Combo 三类题型课程，1–12 跳
+      evidence: Qwen2.5-7B 较 ASearcher 在 GAIA 上 +3.89、xbench +17.00
+      mirrors: [gaia]
+      caveat: 未见代码或数据链接
+    - id: chain-of-agents-afm
+      name: Chain-of-Agents / AFM
+      org: OPPO PersonalAI
+      date: "2025-08"
+      url: https://arxiv.org/abs/2508.13167
+      desc: 把 OAgents 多智能体执行过程蒸馏成单模型 chain-of-agents 轨迹做 SFT，再做 agentic RL
+      artifact: traj
+      source: synth
+      verifier: match
+      open: full
+      scale: 网页 agent、多跳 QA、代码 agent 三类 SFT 与 RL 数据集
+      evidence: AFM-32B GAIA 55.3、BC 11.1、HLE 18.0；GitHub 590 星
+      mirrors: [gaia]
+    - id: o-researcher
+      name: O-Researcher
+      org: OPPO PersonalAI
+      date: "2026-01"
+      url: https://arxiv.org/abs/2601.03743
+      desc: 多智能体协作模拟工具推理，端到端合成研究级长报告指令数据，SFT 后接 agentic RL
+      artifact: traj
+      source: synth
+      verifier: rubric
+      open: full
+      evidence: O-Researcher-72B-RL 在 DeepResearch Bench 上 RACE 48.48
+      caveat: 只报告 DeepResearch Bench 等报告类指标，未报告 ResearchRubrics
+    - id: step-deepresearch
+      name: Step-DeepResearch
+      org: StepFun
+      date: "2025-12"
+      url: https://arxiv.org/abs/2512.20491
+      desc: 按原子能力合成数据：逆向工程造规划数据，图谱与多文档合成深搜题并做难度过滤，配清单式判分
+      artifact: traj
+      source: synth
+      verifier: rubric
+      open: paper
+      evidence: Step-DeepResearch（32B）ResearchRubrics 61.4%；后续 Step 3.5 Flash 65.27（仓库 README）
+      mirrors: [researchrubrics]
+      caveat: GitHub 仓库只含 agent 推理框架，未见训练数据或合成代码；另建中文 ADR-Bench
+    - id: mind-deepresearch
+      name: Mind DeepResearch (MindDR)
+      org: Li Auto
+      date: "2026-04"
+      url: https://arxiv.org/abs/2604.14518
+      desc: 知识图谱子图采样、初始 QA、条件模糊与复杂化、推理有效性过滤四步造多跳题，另合成搜索 RL 与报告 RL 数据
+      artifact: traj
+      source: reverse
+      verifier: match
+      open: paper
+      evidence: 约 30B 模型 BC-ZH 45.7、BC 42.8、WideSearch 46.5、xbench 75.0
+      mirrors: [browsecomp-zh, browsecomp, widesearch]
+      caveat: 另建 500 题中文真实用户查询的 MindDR Bench（来自内部产品交互）；数据未发布
+    - id: evobrowsecomp
+      name: EvoBrowseComp
+      org: Tencent Weixin AI, Northeastern University (China)
+      date: "2026-06"
+      url: https://arxiv.org/abs/2606.13120
+      desc: 三个智能体从实时网页抽新知识合成中英难题，过滤高流行知识堵住参数记忆捷径，按年刷新并剔除污染题
+      artifact: eval
+      source: mined
+      verifier: match
+      open: data
+      scale: 400 英文题 + 400 中文题
+      gate: 每年用当时最强模型无工具作答，多数答对即判污染移除
+      knob: 高层引导智能体把问题形式化为推理图
+      evidence: Claude-Opus-4.8 带工具仅 46.2%；无工具时各模型约 1–5%
+      mirrors: [browsecomp, browsecomp-zh]
+      caveat: 数据 CC-BY-NC-SA-4.0；未见构建代码
+    - id: deepresearch-9k
+      name: DeepResearch-9K
+      org: City University of Hong Kong, Shenzhen Technology University
+      date: "2026-03"
+      url: https://arxiv.org/abs/2603.01152
+      desc: 低成本自主管线把开源多跳 QA 改造成三级难度深研题，附 Tongyi-DR 轨迹、可验证答案和 RL 训练框架
+      artifact: rl
+      source: evolved
+      verifier: match
+      open: full
+      scale: 9,000 题（L1–L3）+ 带推理链的搜索轨迹
+      knob: L1–L3 三级难度
+      evidence: Tongyi-DR-30B 在其上 23.73%，与 BC-Plus 24.94% 接近；FORT、PrimeSeeker 均拿它作对比数据集
+      caveat: SIGIR 2026 短文；HF 卡未标许可证
+    - id: sage-deep-search
+      name: SAGE
+      org: NYU, Google Cloud AI Research
+      date: "2026-01"
+      url: https://arxiv.org/abs/2601.18202
+      desc: 生成器提出 QA，搜索 agent 试解并回传执行反馈，多轮改写直到题目达到目标搜索步数
+      artifact: rl
+      source: synth
+      verifier: match
+      open: paper
+      knob: 目标搜索步数（3–7 跳）
+      evidence: 摘要称在常用深搜基准上最高 23% 相对提升；7B 在 Musique / FRAMES 上胜 NQ+HotpotQA 训练
+      caveat: 固定语料训练，推理时可换 Google Search；未见数据发布
+    - id: searchart
+      name: SearchArt
+      org: Huawei Cloud
+      date: "2026-07"
+      url: https://arxiv.org/abs/2607.24850
+      desc: 从网页文档和自动生成的证据图合成搜索、研究、用户三类 QA 与轨迹，联合校验 QA 一致性、轨迹质量与证据相关性
+      artifact: traj
+      source: synth
+      verifier: match
+      open: paper
+      evidence: Qwen3.5-27B 上 BC 61.00→70.06、BC-ZH 62.10→74.39、WideSearch 61.10→64.0
+      mirrors: [browsecomp, browsecomp-zh, widesearch]
+      caveat: 未见代码或数据链接
+    - id: searchmaster
+      name: SearchMaster
+      org: JD Future Academy
+      date: "2026-08"
+      url: https://arxiv.org/abs/2608.01822
+      desc: 单一策略在本地搜索环境中自出题、自解、自验证；证据链生成器防伪多跳，按搜索深度定难度，惩罚过度开页
+      artifact: gen
+      source: synth
+      verifier: match
+      open: paper
+      knob: 以成功 rollout 的搜索深度而非成功率评估难度
+      evidence: Qwen3.5-27B BC-Plus 54.46→72.29，六基准平均 51.25→62.54
+      mirrors: [browsecomp]
+      caveat: 仓库目前只有 README 和补充 PDF，代码与数据标为计划发布；证据为 BrowseComp-Plus 而非原版 BC
+    - id: search-self-play
+      name: Search Self-play (SSP)
+      org: Alibaba Qwen Applications, Peking University
+      date: "2025-10"
+      url: https://arxiv.org/abs/2510.18821
+      desc: 同一模型兼任出题者与解题者，出题者多轮搜索出题，用其检索结果做 RAG 校验答案，双方对抗协同演化
+      artifact: gen
+      source: synth
+      verifier: match
+      open: full
+      gate: 给出出题者全部检索文档后 RAG 能答对才保留
+      evidence: 无监督下 Qwen2.5-7B-Base 平均提升 26.4 分、Instruct 提升 8.0 分；ICLR 2026
+      caveat: 增益主要在 NQ / TriviaQA 等通用 QA 基准，未单列本叶基准
+    - id: s1-deepresearch
+      name: S1-DeepResearch
+      org: Wenge AI (ScienceOne)
+      date: "2026-06"
+      url: https://arxiv.org/abs/2606.15367
+      desc: 图谱扎根的任务构造、agentic 轨迹 rollout 和多维轨迹验证，统一闭式 QA 与开放探索两类深研轨迹
+      artifact: traj
+      source: synth
+      verifier: rubric
+      open: data
+      scale: 1.5 万条轨迹，覆盖五个能力维度
+      caveat: 数据 Apache-2.0；仓库只含推理代码；在 BC / BC-ZH / GAIA 等上评测，具体分数未核对
+    - id: drbencher
+      name: DrBencher
+      org: IBM Research
+      date: "2026-04"
+      url: https://arxiv.org/abs/2604.09251
+      desc: 答案优先，从知识图谱链合成需浏览加计算的题，金标由参数化代码在 KG 值上执行得出，过滤生成模型可解题
+      artifact: eval
+      source: reverse
+      verifier: match
+      open: full
+      scale: 生化、金融、地球物理、安全、历史五个领域
+      gate: 两级验证级联剔除生成模型能解的题；max-min 嵌入过滤保多样性
+      evidence: 人工评估 76% 有效；最强前沿模型准确率仅 20%
+      caveat: 35% 的错误源自 KG 条目过时
+    - id: deepresearcheval
+      name: DeepResearchEval
+      org: Infinity Lab (Shanda Group), NTU
+      date: "2026-01"
+      url: https://arxiv.org/abs/2601.09688
+      desc: 按用户画像生成复杂研究任务，经任务资格与搜索必要性两级过滤；评测时自适应生成维度与权重并主动核查事实
+      artifact: eval
+      source: synth
+      verifier: rubric
+      open: full
+      gate: Task Qualification + Search Necessity 两级过滤
+      evidence: GitHub 141 星；EACL 2027
+      mirrors: [researchrubrics]
+      caveat: 只做评测，未报告训练增益
+    - id: veritas-search
+      name: VERITAS
+      org: Jinan University, Tencent Youtu Lab
+      date: "2026-06"
+      url: https://arxiv.org/abs/2606.22783
+      desc: 加入哈希类不可优化约束，把检索变为可验证的穷举遍历任务，可无限生成实例且金标完备、难度可控
+      artifact: gen
+      source: procedural
+      verifier: match
+      open: paper
+      knob: 精确控制搜索空间规模
+      caveat: ACL 2026；作者称可作训练数据生成器但未报告训练结果；针对穷举型检索，与 WideSearch / DeepSearchQA 属同类能力
+    - id: total-recall-qa
+      name: Total Recall QA (TRQA)
+      org: University of Massachusetts Amherst, University of Amsterdam
+      date: "2026-03"
+      url: https://arxiv.org/abs/2603.18516
+      desc: 用结构化知识库配文本语料构造全召回查询，答案与相关性判断由 KB 精确导出，另用合成电商 KB 防污染
+      artifact: eval
+      source: mined
+      verifier: match
+      open: full
+      evidence: 被 CMASS 作为四个源基准之一投影到 ClimbMix
+      caveat: SIGIR 2026 短文；数据 CC-BY-SA-4.0；单答案全召回聚合题，不直接再生 DeepSearchQA
+    - id: progsearch
+      name: ProgSearch
+      org: Salesforce AI Research
+      date: "2025-10"
+      url: https://arxiv.org/abs/2510.13913
+      desc: 逐步加大问题复杂度直到前沿基线 web agent 失败为止，基线 agent 兼任多个角色控制难度与质量
+      artifact: rl
+      source: evolved
+      verifier: match
+      open: paper
+      knob: 递增复杂度直到基线 agent 失败
+      evidence: Qwen3-8B GAIA 30.5→41.2、BC 1.2→5.2，同一训练配方下胜 TaskCraft、ASearcher 数据
+      mirrors: [gaia, browsecomp]
+      caveat: 未见数据或代码链接
+    - id: mind-paraworld
+      name: Mind-ParaWorld
+      org: Li Auto
+      date: "2026-03"
+      url: https://arxiv.org/abs/2603.04751
+      desc: 用真实实体名编造平行世界事件与原子事实，模拟搜索返回，隔离参数记忆和时效漂移来评测搜索 agent
+      artifact: env
+      source: synth
+      verifier: match
+      open: gated
+      scale: 19 类 1,608 题
+      caveat: 代码 Apache-2.0；数据集在 HF 上为人工审批 gated；机构据 HF 组织 LiAutoAISiliconLab 判断
+    - id: infoagent
+      name: InfoAgent
+      org: Southeast University, Microsoft Research Asia
+      date: "2025-09"
+      url: https://arxiv.org/abs/2509.25189
+      desc: 构建实体树，做子树采样与实体模糊化系统提难，配自托管搜索基础设施减少对商用搜索 API 的依赖
+      artifact: rl
+      source: reverse
+      verifier: match
+      open: paper
+      evidence: 14B 模型 BC 15.3、BC-ZH 29.2、xbench 40.4，训练数据全为英文
+      mirrors: [browsecomp, browsecomp-zh]
+      caveat: 未见数据或代码发布

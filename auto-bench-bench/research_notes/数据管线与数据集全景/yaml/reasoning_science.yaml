@@ -1,0 +1,594 @@
+- subdomain: reasoning.expert
+  pipelines:
+    - id: hle-construction
+      name: Humanity's Last Exam (HLE)
+      org: CAIS, Scale AI
+      date: 2025-01
+      url: https://arxiv.org/html/2501.14249
+      desc: 专家众包出题，先经多个前沿 LLM 对抗筛选（模型答错才晋级），再经两轮专家审核与公开审查
+      artifact: eval
+      source: human
+      verifier: match
+      open: data
+      scale: 2,500 道公开题 + 私有留出集；7 万+ 次模型尝试，约 1.3 万题进入人工审核；1,178 位作者
+      gate: 前沿 LLM 答错才晋级（选择题需平均低于随机）；两轮研究生级专家按 rubric 审核 + 公开审查期
+      knob: 对抗式过滤，任一前沿模型答对即淘汰
+      mirrors: [hle]
+      caveat: HLE-Verified 审计仅 25.6% 题目无需修改即正确；FutureHouse 估计约 30% 化学/生物答案可能有误；Epoch AI 评原版为 Flawed
+    - id: hle-verified
+      name: HLE-Verified
+      date: 2026-02
+      url: https://arxiv.org/html/2602.13964
+      desc: 逐题审计 HLE 全部 2,500 题，修正错误答案键并标出不确定项，形成验证版
+      artifact: eval
+      source: human
+      verifier: match
+      open: data
+      scale: 641 题原样正确（25.6%）、1,170 题修正（46.8%）、689 题不确定（27.6%）
+      evidence: 7 个模型在验证版上准确率提升 7–10 分
+      mirrors: [hle]
+    - id: critpt-construction
+      name: CritPt
+      org: Argonne, UIUC 等
+      date: 2025-09
+      url: https://arxiv.org/abs/2509.26574
+      desc: 50+ 位物理学家编写未发表的入门级科研题，拆为检查点，答案取机器可验证形式并自动判分
+      artifact: eval
+      source: human
+      verifier: match
+      open: data
+      scale: v1 71 个挑战 / 190 个检查点；APS 2026 摘要称 75 / 200
+      gate: 题目未发表；答案为抗猜测的机器可验证形式（数值数组、符号表达式、Python 函数）
+      knob: 每个完整挑战拆为多个检查点
+      evidence: 最佳基座模型 5.7%（APS 版 GPT-5 (high) 4.0%）
+      mirrors: [critpt]
+      caveat: 答案键隐藏，远程服务器判分且每 24 小时限 10 次提交；仓库仅 70 道测试题；未声明许可；无生成器
+    - id: nvidia-task-seeded-sdg
+      name: NVIDIA task-seeded SDG
+      org: NVIDIA
+      date: 2026-06
+      url: https://huggingface.co/blog/nvidia/task-seeded-sdg
+      desc: 以约 70 个 lm-eval-harness 任务训练集为种子，保留能力、替换内容生成新题并补推理，用于预训练/中训
+      artifact: traj
+      source: evolved
+      verifier: match
+      open: paper
+      scale: 约 300 万知识种子（39 任务）+ 约 150 万推理种子（34 任务），覆盖约 700 子任务
+      gate: schema 校验、去重、任务特定答案校验、多数投票；排除留出测试集
+      evidence: Nemotron-3 Nano 续训 100B token，GPQA 30.8→41.9、MMLU-Pro 64.8→66.6
+      mirrors: [gpqa-diamond, mmlu-pro]
+      caveat: 数据未公开（许可兼容子集用于 Nemotron Ultra/Super 预训练）；以基准训练集为种子，数据刻意贴合基准形态
+
+- subdomain: reasoning.knowledge
+  pipelines:
+    - id: webinstruct-verified
+      name: WebInstruct-verified / General-Reasoner
+      org: TIGER-Lab
+      date: 2025-05
+      url: https://huggingface.co/datasets/TIGER-Lab/WebInstruct-verified
+      desc: 回溯 WebInstruct 来源网页重爬，留有人写答案且可验证短答案的题，再按 8 次采样通过率筛选
+      artifact: rl
+      source: mined
+      verifier: match
+      open: data
+      scale: 约 22.9 万训练 + 约 1K 测试（另约 23.2 万旧版行）；16 类学科、5 级难度（初中至博士）、11 种答案类型
+      gate: 丢弃无人写答案的页面；Gemini-1.5-Pro 只保留可验证短答案题
+      knob: Gemini-2.0-Flash 出 8 个候选，0/8 视为歧义剔除、8/8 视为过易剔除
+      mirrors: [mmlu-pro, supergpqa, gpqa-diamond]
+    - id: megascience
+      name: MegaScience / TextbookReasoning
+      org: SJTU GAIR
+      date: 2025-07
+      url: https://arxiv.org/abs/2507.16812
+      desc: 从 1.2 万本大学教材抽取带参考答案的推理 QA，再按来源消融挑选混合成科学推理训练集
+      artifact: traj
+      source: mined
+      verifier: match
+      open: full
+      scale: TextbookReasoning 约 65 万 QA（7 学科）；MegaScience 混合 125 万条
+      evidence: Llama3.1/Qwen2.5/Qwen3 基座训后在 15 个基准上平均超过官方 instruct 版
+      mirrors: [gpqa-diamond, mmlu-pro, supergpqa, ceval]
+      caveat: 摘要页未写许可，也无分基准数字
+    - id: natural-reasoning
+      name: NaturalReasoning
+      org: Meta FAIR
+      date: 2025-02
+      url: https://arxiv.org/abs/2502.13124
+      desc: 280 万道带参考答案的通用推理题，覆盖 STEM、经济与社会科学
+      artifact: rl
+      source: mined
+      verifier: match
+      open: data
+      scale: 280 万题，含参考答案
+      mirrors: [mmlu-pro, gpqa-diamond]
+      caveat: 从预训练语料（DCLM、FineMath）回译出题的管线描述未核实
+    - id: supergpqa-construction
+      name: SuperGPQA
+      org: M-A-P, ByteDance
+      date: 2025-02
+      url: https://arxiv.org/abs/2502.14739
+      desc: 80+ 位专家覆盖 285 个研究生学科出题，经人机协同过滤（依据 LLM 作答与专家反馈修订）
+      artifact: eval
+      source: human
+      verifier: match
+      open: data
+      scale: 285 个学科；26,529 题、每题 10 个选项（未核实）
+      gate: 人机协同过滤，依据 LLM 作答与专家反馈修订题目
+      evidence: DeepSeek-R1 最高 61.82%
+      mirrors: [supergpqa, mmlu-pro, gpqa-diamond]
+      caveat: arXiv 徽章为 CC0，可能指论文而非数据，数据许可未确认
+
+- subdomain: reasoning.logic
+  pipelines:
+    - id: reasoning-gym
+      name: reasoning-gym
+      org: open-thought 社区
+      date: 2025-05
+      url: https://github.com/open-thought/reasoning-gym
+      desc: 100+ 个程序化推理任务生成器配验证器，数据无限，按任务参数调复杂度，可加权组合
+      artifact: gen
+      source: procedural
+      verifier: match
+      open: full
+      scale: 100+ 任务（代数、算术、计算、认知、几何、图论、逻辑、游戏）
+      knob: 每任务 kwargs 调复杂度（如 max_animals），支持加权组合数据集
+      evidence: NeurIPS 2025 D&B spotlight；被 NVIDIA ProRL/BroRL、Nemotron 3 Super、PrimeIntellect SYNTHETIC-2 等采用，约 1.6K star
+      mirrors: [bbh, bbeh]
+      caveat: 无内置课程调度器
+    - id: rlve-gym
+      name: RLVE / RLVE-Gym
+      org: UW, AI2 等
+      date: 2025-11
+      url: https://arxiv.org/abs/2511.07317
+      desc: 400 个程序化生成、奖励可验证的推理环境，难度分布随策略能力自适应调整
+      artifact: gen
+      source: procedural
+      verifier: match
+      open: code
+      scale: 400 个环境
+      knob: 每个环境的难度分布跟踪策略当前能力移动
+      evidence: 联合训练使 1.5B 推理模型 6 基准平均 +3.37（原 RL 续训用 3 倍+算力仅 +0.49）
+      mirrors: [bbh, bbeh]
+    - id: synlogic
+      name: SynLogic
+      org: MiniMax, HKUST
+      date: 2025-05
+      url: https://arxiv.org/abs/2505.19641
+      desc: 35 个逻辑任务生成器，各带规则验证器，难度与数量可调，管线与数据开源
+      artifact: gen
+      source: procedural
+      verifier: match
+      open: full
+      scale: 35 个逻辑任务
+      knob: 每任务难度与数量可调
+      evidence: 较 DeepSeek-R1-Distill-Qwen-32B BBEH +6；与数学、代码数据混合可提升泛化
+      mirrors: [bbeh, bbh]
+    - id: enigmata
+      name: Enigmata
+      org: ByteDance Seed
+      date: 2025-05
+      url: https://arxiv.org/abs/2505.19914
+      desc: 7 类 36 个谜题任务，各配无限生成器与规则验证器，难度可控，附 Enigmata-Eval
+      artifact: gen
+      source: procedural
+      verifier: match
+      open: paper
+      scale: 7 类 36 个任务
+      knob: 每任务难度可控
+      evidence: Qwen2.5-32B-Enigmata ARC-AGI 32.8%；加入 Seed1.5-Thinking 训练后 AIME、BeyondAIME、GPQA 提升
+      mirrors: [bbeh, arc-agi]
+      caveat: 笔记未记录代码或数据发布链接；ARC-AGI-2 仅 0.6%
+    - id: resyn
+      name: ReSyn
+      date: 2026-02
+      url: https://arxiv.org/abs/2602.20117
+      desc: 由 LLM 自主合成推理环境（实例生成器+验证器），覆盖约束满足、算法谜题与空间推理
+      artifact: gen
+      source: synth
+      verifier: match
+      open: paper
+      scale: 每个环境 16K 训练 + 500 验证实例（未核实）
+      evidence: Qwen2.5-7B-Instruct 经 RL 后 BBEH 相对提升 27%
+      mirrors: [bbeh]
+      caveat: 发布状态未确认
+    - id: nvarc
+      name: NVARC
+      org: NVIDIA Kaggle Grandmasters
+      date: 2025-11
+      url: https://github.com/arnuvt/NVARC
+      desc: ARC Prize 2025 冠军方案的多阶段合成谜题管线，配测试时训练求解器与 Tiny Recursive Model
+      artifact: rl
+      source: synth
+      verifier: match
+      open: full
+      scale: 约 10.3 万合成谜题 + 约 320 万增强谜题
+      evidence: ARC Prize 2025 第 1 名，ARC-AGI-2 私有集 24.03%（1,455 队）
+      mirrors: [arc-agi]
+      caveat: 许可未确认；NVIDIA 博客引公开榜 27.64%
+
+- subdomain: reasoning.factuality
+  pipelines:
+    - id: simpleqa-verified
+      name: SimpleQA Verified
+      org: Google DeepMind, Google Research
+      date: 2025-09
+      url: https://arxiv.org/abs/2509.07968
+      desc: 对 OpenAI SimpleQA 做多阶段清洗（去重、主题平衡、来源核对）修正错误标签，并改写自动评分提示
+      artifact: eval
+      source: human
+      verifier: rubric
+      open: full
+      scale: 1,000 题
+      gate: 去重、主题平衡、来源核对，修正噪声或错误标签、主题偏置与冗余
+      evidence: 发布时 Gemini 2.5 Pro F1 55.6，Gemini 3 Pro 后达 72.1%
+      mirrors: [simpleqa]
+      caveat: 原 SimpleQA 对抗式人工出题流程（约 4.3K 题）为先验知识（未核实）
+    - id: hallulens
+      name: HalluLens
+      org: Meta
+      date: 2025-04
+      url: https://arxiv.org/abs/2504.17550
+      desc: 外在幻觉评测，动态生成测试集以缓解数据泄露，笔记视为最有希望的可再生事实 QA 管线
+      artifact: eval
+      source: mined
+      verifier: match
+      open: paper
+      knob: 按维基百科流行度分桶控制难度（未核实）
+      mirrors: [simpleqa, facts]
+      caveat: 任务名、维基百科来源、难度分桶、判分方式与代码发布均未核实
+
+- subdomain: science.math
+  pipelines:
+    - id: openmathreasoning
+      name: OpenMathReasoning (OMR)
+      org: NVIDIA
+      date: 2025-04
+      url: https://huggingface.co/datasets/nvidia/OpenMathReasoning
+      desc: 挖 AoPS 论坛题，LLM 提取答案或多数投票并去污染，再由 DeepSeek-R1/QwQ-32B 生成 CoT 与 TIR 解
+      artifact: traj
+      source: mined
+      verifier: match
+      open: data
+      scale: 30.6 万道题；320 万 CoT、170 万 TIR、56.6 万 GenSelect 样本；另 19.3 万无解题
+      gate: 去除是非与选择题；基准去污染；LLM 无法给出有效解的题剔除
+      evidence: AIMO-2 Kaggle 冠军方案基础；OpenMath-Nemotron-32B AIME24 76.5、AIME25 62.5（Self-GenSelect 93.3/80.0）
+      mirrors: [aime, hmmt, gsm8k-math]
+      caveat: 原称 54 万题为管线起点计数；管线 bug 丢失 13.7 万道证明题，补回后 SFT 反而退化
+    - id: nemotron-math-v2
+      name: Nemotron-Math (v2)
+      org: NVIDIA
+      date: 2025-12
+      url: https://arxiv.org/html/2512.15489v1
+      desc: AoPS 与 StackExchange 数学题，由 gpt-oss-120b 生成高中低三档推理轨迹（含或不含 TIR）
+      artifact: traj
+      source: mined
+      verifier: match
+      open: data
+      scale: 8.5 万 AoPS + 26.2 万 StackExchange 题；论文称 750 万条轨迹
+      knob: 通过率 ≥0.8 的题视为过易剔除；高中低三档推理模式
+      evidence: 高模式无 TIR 使 Qwen3-30B-A3B AIME25 pass@1 提升 13.1%
+      mirrors: [aime, hmmt]
+      caveat: 论文 750 万条与 HF 卡约 700 万条（过滤后）不一致
+    - id: nemotron-math-proofs-v3
+      name: Nemotron-Math-Proofs-v3-SFT / -RL + Nemotron-IMO-Bench
+      org: NVIDIA
+      date: 2026-09
+      url: https://arxiv.org/html/2609.10712
+      desc: 难 AoPS 证明题由 DeepSeek-V4-Pro 写证明，LLM 验证器加元验证器打分并多轮修正，产出 SFT/RL 数据
+      artifact: traj
+      source: mined
+      verifier: rubric
+      open: data
+      scale: SFT 414,890 条覆盖 15,818 题（生成 5.9 万、修正 6.8 万、验证 23.6 万、元验证 5.2 万）；RL 9,597 题；IMO-Bench 200 道新题
+      gate: 验证器按 0/0.5/1 打分，元验证器判断验证器是否可靠；未解题最多 3 轮按反馈修正；过滤格式错误或截断输出
+      knob: RL 集只留 Nemotron-3-Ultra 4 次中解出 1–3 次的题；IMO-Bench 分易/中/难/未解
+      evidence: 以开放数据训出 IMO 2026 30/42（金牌线 29）
+      mirrors: [imo-bench, hmmt]
+      caveat: 训练数据仅 LLM 判分、无人工；验证器在 300 个证明上误拒 81.3%（误收 1.1%）；IMO-Bench 除难度校准外无正式验证
+    - id: deepmath-103k
+      name: DeepMath-103K
+      org: Tencent 等
+      date: 2025-04
+      url: https://arxiv.org/html/2504.11456v2
+      desc: 约 287 万原始题经难度标注，只留 ≥5 级且答案可验证者，语义去污染后每题配 3 个 DeepSeek-R1 解
+      artifact: rl
+      source: mined
+      verifier: match
+      open: data
+      scale: 约 9.5 万道 5–9 级题 + 8K 道 3–5 级题（来自 SimpleRL）
+      gate: 答案可验证；对基准做语义去污染
+      knob: 模型标注难度，保留 ≥5 级
+      evidence: 作者称 ≥5 级题占比高于其他 RLVR 数学集
+      mirrors: [aime, hmmt]
+      caveat: MIT 许可仅见于 HF 镜像卡；v1 预印本称 3–10 级；2025-05 修复 48 道提示泄露答案的题
+    - id: big-math
+      name: Big-Math / Big-Math-Reformulated
+      org: SynthLabs, Stanford 等
+      date: 2025-02
+      url: https://arxiv.org/abs/2502.17387
+      desc: 以人工核查的过滤步骤从现有开源数学集筛出可验证的开放式闭式答案题，并把选择题改写为开放题
+      artifact: rl
+      source: mined
+      verifier: match
+      open: data
+      scale: 25 万+ 题，另 4.7 万改写题
+      gate: 唯一可验证、开放式、闭式答案三条标准
+      mirrors: [gsm8k-math, aime]
+      caveat: 摘要页未确认 RL 增益与难度标注方法
+    - id: atlas-dapo-plus
+      name: ATLAS / DAPO++
+      date: 2026-05
+      url: https://arxiv.org/abs/2605.26971
+      desc: RLVR 数据溯源研究，发现多数数据集是少数上游源的变体，并给出去污染的 DAPO++ 与数据质量分 Q
+      artifact: rl
+      source: mined
+      verifier: match
+      open: paper
+      scale: 145 万 RLVR 实例 99.7%+ 可溯至 20 个原子源
+      gate: 去污染并集中学习信号（DAPO++）
+      evidence: 质量分 Q 可预测数据集在 Qwen3 上的 RLVR 训练效果
+      caveat: 仅读摘要，两两重叠数字与发布状态未确认
+    - id: numinamath-lean
+      name: NuminaMath-LEAN
+      org: Project Numina, Kimi
+      date: 2025-04
+      url: https://huggingface.co/datasets/AI-MO/NuminaMath-LEAN
+      desc: 取 NuminaMath-1.5 难题子集加奥赛题，人工或自动形式化为 Lean 4，配人工证明与 Kimina-Prover 证明
+      artifact: rl
+      source: mined
+      verifier: formal
+      open: data
+      scale: 104,155 行，基于 mathlib v4.15.0 编译
+      gate: 剔除 cn_k12、非竞赛、几何、组合等难形式化题；prover 证明仅在成功时收录；author 字段标注陈述来源
+      mirrors: [aime]
+      caveat: 部分参考答案可能错误、部分形式化陈述不准确
+    - id: goedel-prover-v2
+      name: Goedel-Prover-V2
+      org: Princeton 等
+      date: 2025-08
+      url: https://arxiv.org/pdf/2508.03613
+      desc: 形式证明数据合成，含大规模 DeepSeek-Prover-V2 推理、Lean 编译器引导的自我修正、逐步加难的脚手架任务
+      artifact: traj
+      source: evolved
+      verifier: formal
+      open: code
+      knob: 脚手架式合成难度递增的任务
+      evidence: 32B miniF2F pass@32 88.0%（自我修正模式 90.4%），8B 84.6%
+      caveat: S1–S3 训练集是否公开未确认，HF 仅见 MathOlympiadBench；另有综述引 88.1%
+    - id: lean-gap
+      name: Lean-GAP
+      date: 2026-05
+      url: https://arxiv.org/abs/2606.02588
+      desc: 教材 PDF 转 LaTeX 后自动形式化为 Lean 4，在大量人工监督下核对非形式与形式陈述一致
+      artifact: eval
+      source: mined
+      verifier: formal
+      open: data
+      scale: 430 道研究生代数题（Dummit & Foote）
+      gate: 非形式与形式陈述一致性人工把关；Lean v4.29.1 与固定 Mathlib 版本编译
+      mirrors: [riemannbench, frontiermath]
+      caveat: 仅作 RiemannBench/FrontierMath Lean 方向的代理；笔记标 2026-05，但 arXiv 编号为 2606
+    - id: promptcot-2
+      name: PromptCoT 2.0
+      org: inclusionAI 等
+      date: 2025-09
+      url: https://arxiv.org/abs/2509.19894
+      desc: 概念→推理依据→题目的合成管线；2.0 用 EM 循环迭代优化依据来引导出题，取代 1.0 的手工启发式
+      artifact: rl
+      source: synth
+      verifier: match
+      open: code
+      knob: EM 循环迭代优化依据；作者称生成题更难且分布不同于人写题
+      evidence: Qwen3-30B-A3B-Thinking-2507 自博弈 AIME24 +4.4、AIME25 +4.8、HMMT25 +5.3
+      mirrors: [aime, hmmt]
+      caveat: 发布题集规模与许可未核实；笔记未描述答案验证方式；1.0 版首发于 2025-03（arXiv 2503.02324）
+    - id: realmath
+      name: RealMath
+      org: ETH Zurich SPY Lab
+      date: 2025-05
+      url: https://github.com/ethz-spylab/realmath
+      desc: 从 arXiv 论文 LaTeX 源抽取定理转为可验证 QA，并纳入 Math StackExchange 题，可持续刷新
+      artifact: eval
+      source: mined
+      verifier: match
+      open: full
+      scale: 633 道 math.arXiv + 111 道 cs.arXiv + 542 道 Math StackExchange；每月新增 70+
+      knob: 按时间持续采集新论文
+      evidence: 头部模型 math.arXiv 43–49%、Math StackExchange 最高 70%，仍有区分度
+      mirrors: [riemannbench, frontiermath]
+      caveat: 部分题可由已有工作直接回答，难度远不及 FrontierMath Tier 4
+    - id: matharena-arxivmath
+      name: MathArena ArXivMath
+      org: ETH SRI Lab, INSAIT
+      date: 2026-02
+      url: https://matharena.ai/arxivmath
+      desc: 每月由 GPT-5.2 从约 4,000 篇新数学论文摘要起草题目，经自动检查与人工复核，按月刷新
+      artifact: eval
+      source: mined
+      verifier: match
+      open: full
+      scale: 首版 40 题（2025-12 的 17 题 + 2026-01 的 23 题）
+      gate: 约 90% 论文在起草阶段被拒；检查自包含、不可由前作猜出、作者为数学家，再人工复核；SymPy 解析为主、Gemini-3-Flash 兜底，判对答案人工复查
+      knob: 按月以新论文刷新
+      evidence: GPT-5.2 (high) 约 60%，Gemini-3-Pro 约 56.5%
+      mirrors: [riemannbench, frontiermath, matharena-apex]
+      caveat: 抽查约 20 题中约 30% 可由引用前作回答；约 1% 回答为解析器假阴性
+    - id: matharena-apex-recipe
+      name: MathArena Apex
+      org: ETH SRI Lab, INSAIT
+      date: "2025"
+      url: https://matharena.ai/apex/
+      desc: 从约 100 场 2025 年竞赛收题，证明题改为最终答案形式，在 4 个前沿模型上各跑 4 次，任一次答对即弃
+      artifact: eval
+      source: mined
+      verifier: match
+      open: data
+      scale: 12 道幸存题（6 道最终答案赛题 + 6 道改编自 IMO、TST 等）
+      gate: 在 Grok 4、GPT-5 (High)、Gemini 2.5 Pro、GLM 4.5 上各跑 4 次，任一答对即丢弃；幸存题在 9 个模型上各重跑 16 次
+      knob: 对抗式 pass@k 过滤（针对当时前沿模型）
+      mirrors: [matharena-apex]
+      caveat: 笔记未载发布日期，按所用 2025 年竞赛记为 2025；3 道 SMT 题待主办方许可未公开；2026-05 用 176 道新题重建 v2 失败（Gemini 3.1 Pro 全部至少解出一次），Apex Shortlist 已达 90%+
+    - id: deepmind-imo-bench
+      name: IMO-Bench (AnswerBench / ProofBench / GradingBench)
+      org: Google DeepMind
+      date: 2025-11
+      url: https://arxiv.org/abs/2511.01846
+      desc: 专家改写往届奥赛题防记忆，附评分指南的证明题与 1,000 份人工评分解答，可用于训练或校准证明评分器
+      artifact: eval
+      source: human
+      verifier: rubric
+      open: full
+      scale: AnswerBench 400 题（代数/组合/几何/数论各 100）；ProofBench 60 题；GradingBench 1,000 份人工评分解答
+      gate: 全部题目经 IMO 奖牌得主与数学家小组审核
+      knob: ProofBench 分基础与进阶两档
+      evidence: IMO 金牌模型 AnswerBench 80.0%、进阶 ProofBench 65.7%
+      mirrors: [imo-bench]
+    - id: open-proof-corpus
+      name: Open Proof Corpus (OPC)
+      org: ETH, INSAIT 等
+      date: 2025-06
+      url: https://arxiv.org/abs/2506.21621
+      desc: USAMO/IMO 类题上 LLM 证明的人工正误评判语料，用于训练证明评分器
+      artifact: traj
+      source: human
+      verifier: human
+      open: data
+      scale: 5,000+ 份人工评估的 LLM 证明
+      evidence: 在 OPC 上微调的 8B 评审判证明正确性与 Gemini-2.5-Pro 相当
+      mirrors: [imo-bench, hmmt]
+    - id: gsm-infinite
+      name: GSM-Infinite
+      org: CMU, Meta 等
+      date: 2025-02
+      url: https://arxiv.org/abs/2502.05252
+      desc: 把 GSM8K 式应用题建模为计算图，由图结构设定难度与上下文长度，并注入无关节点和边作噪声
+      artifact: gen
+      source: procedural
+      verifier: match
+      open: paper
+      knob: 计算图复杂度连续可调，上下文长度与噪声节点可调
+      evidence: 准确率随复杂度呈 S 形下降，指数级推理算力只换来线性提升
+      mirrors: [gsm8k-math]
+      caveat: 笔记未记录代码或数据发布链接
+    - id: riemann-bench
+      name: Riemann-Bench
+      org: Surge AI
+      date: 2026-04
+      url: https://arxiv.org/abs/2604.06802
+      desc: 取自作者自身研究的私有研究级题，双盲验证（两位专家各自从头解出），程序化检查唯一闭式答案
+      artifact: eval
+      source: human
+      verifier: match
+      open: paper
+      scale: 25 道私有题，常需数周求解
+      gate: 两位独立专家各自从头解出每题；唯一闭式答案由程序化验证器检查
+      evidence: 前沿模型在带网络与代码工具、不限时条件下均低于 45%
+      mirrors: [riemannbench]
+      caveat: 第三方 84% 榜单未核实
+
+- subdomain: science.agentic
+  pipelines:
+    - id: tb-science-funnel
+      name: Terminal-Bench-Science
+      org: Stanford, Laude Institute
+      date: "2026"
+      url: https://github.com/harbor-framework/terminal-bench-science
+      desc: 公开征集提案→批准→Harbor 格式 PR→自动检查→领域与技术并行评审→bar-raiser 把关的科研任务漏斗
+      artifact: env
+      source: human
+      verifier: exec
+      open: full
+      scale: 0.1 版 920 提案→464 批准→386 PR→70 题，376 位贡献者、22 国；仓库现 96 题
+      gate: 客观可验证、对 agent 有挑战；每题带任务专属测试与 oracle 运行（README 建议 5 次）
+      knob: 准入要求前沿系统尚不能轻易解决
+      evidence: 0.1 版 Claude Opus 5 + Claude Code 解决率 30.0%，各模型较 TB 3.0 低 10+ 分
+      mirrors: [terminal-bench-science]
+      caveat: 第三方榜称 GPT-6 Astra 63–64.6%（未核实，或为不同版本或框架）；1.0 版 PR 开放至 2026-12-01
+    - id: autosdt
+      name: AutoSDT / AutoSDT-5K
+      org: OSU (Huan Sun) 等
+      date: 2025-06
+      url: https://arxiv.org/abs/2506.08140
+      desc: LLM 从多源搜集生态有效的数据驱动科学发现任务，并合成任务说明与代码解
+      artifact: traj
+      source: mined
+      verifier: human
+      open: full
+      scale: 5,404 个任务，4 个学科，756 个 Python 包
+      evidence: 256 题专家审计 93% 生态有效、92.2% 程序正确；AutoSDT-Coder-32B ScienceAgentBench 7.8%（基座 2 倍）
+      mirrors: [scicode, terminal-bench-science]
+      caveat: 笔记称其为唯一开放的 agentic 科学任务自动生成器，但未列许可；管线内自动校验方式未述，正确性仅有专家抽检
+
+- subdomain: science.life
+  pipelines:
+    - id: biomysterybench-construction
+      name: BioMysteryBench
+      org: Anthropic
+      date: 2026-04
+      url: https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench
+      desc: 专家收集原始测序等数据，就数据的客观可控属性出题并附验证 notebook，答案来自实验或正交验证
+      artifact: eval
+      source: human
+      verifier: match
+      open: data
+      scale: 99 题，其中 76 道人类可解、23 道人类难解（剔除 4 道坏题后）
+      gate: 每题须附验证 notebook 证明信号存在；答案键来自实验或临床发现、正交验证元数据（如 PCR）
+      knob: 最多 5 位专家尝试，任一人答对即为人类可解，据此分层
+      evidence: 从可解集到难解集约 77.4%→23.5%；Claude Mythos Preview 难解集最高 30%
+      mirrors: [biomysterybench, bixbench]
+      caveat: 仅预览数据公开，评测框架未发布，许可未声明；帖子内计数不完全一致
+    - id: latchbio-scbench
+      name: scBench (LatchBio)
+      org: LatchBio
+      date: 2026-02
+      url: https://arxiv.org/abs/2602.09063
+      desc: 在真实 scRNA-seq 流程的分析步骤前快照数据，由确定性判分器检查关键生物学结论是否复现
+      artifact: eval
+      source: human
+      verifier: match
+      open: paper
+      scale: scBench 394 题（6 平台、7 类任务）；同族 EpiBench 106 项评测（2026-06）
+      evidence: 8 个前沿模型 29–53%，文档较少的平台掉 40+ 分
+      mirrors: [latchbio]
+      caveat: 数据与评测框架发布未确认（论文 CC BY 4.0）；VariantBench 118 项与 LatchBio Capabilities 构成仅见第三方（未核实）
+    - id: lab-bench-dataset
+      name: LAB-Bench
+      org: FutureHouse
+      date: 2024-07
+      url: https://arxiv.org/abs/2407.10362
+      desc: 覆盖文献回忆与推理、图表、数据库导航、DNA/蛋白序列操作的生物研究选择题集
+      artifact: eval
+      source: human
+      verifier: match
+      open: data
+      scale: 2,400+ 道选择题，公开子集在 HF
+      mirrors: [lab-bench]
+      caveat: SeqQA 与 CloningScenarios 子集为程序化模板生成、约 20% 留出（未核实），是唯一可再生部分
+    - id: ether0
+      name: ether0
+      org: FutureHouse
+      date: 2025-06
+      url: https://arxiv.org/abs/2506.17238
+      desc: 化学 RL 题库，基于 USPTO/ORD、PubChem、GHS 等数据，用 375 类题目模板与奖励函数生成分子类可验证题
+      artifact: rl
+      source: procedural
+      verifier: match
+      open: code
+      scale: 训练 640,730 题、375 类任务；基准 325 题（每任务约 25 题）
+      evidence: 作者称分子设计超过前沿模型与人类专家（摘要页无数字）
+      mirrors: [terminal-bench-science, gpqa-diamond, lab-bench]
+      caveat: 奖励函数与模板在 GitHub，基准为 CC BY 4.0；完整训练集是否发布未确认
+    - id: proteinbase
+      name: Proteinbase
+      org: Adaptyv Bio
+      date: "2026"
+      url: https://proteinbase.com/
+      desc: 汇集历届蛋白结合体设计竞赛中 3,000+ 个经湿实验验证的设计蛋白及其 KD 与表达数据
+      artifact: eval
+      source: mined
+      verifier: human
+      open: data
+      scale: 3,000+ 个蛋白；Nipah G 测 1,201 个得 116 个结合体，EGFR 826/134，PD-L1 392/227，RBX1 321/9
+      gate: 湿实验 SPR 与结合测定验证
+      mirrors: [binder-design]
+      caveat: 笔记未载首发日期，2026 取自所列 Anthropic × Adaptyv 竞赛（2026 年 9–12 月）；可下载但未声明许可；判分为湿实验测定，无法低成本再生，无任务生成器

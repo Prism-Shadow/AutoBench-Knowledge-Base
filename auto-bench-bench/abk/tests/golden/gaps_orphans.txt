@@ -1,0 +1,10 @@
+$ abk gaps --orphans --limit 5
+# exit 0
+gaps --orphans  32 pipelines mirror only archived benchmarks (candidates for re-targeting)  sort: newest first  as_of 2026-12-08
+  metabench-harness            2026-09 eval/evolved/exec/paper     MetaBench-Harness  → archived: aime
+  literesearcher               2026-04 env/mined/match/full        LiteResearcher  → archived: gaia
+  searchgym                    2026-01 env/synth/match/paper       SearchGym  → archived: gaia
+  dataflow                     2025-12 tool/synth/rubric/full      DataFlow + DataFlow-Agent  → archived: gsm8k-math, aime
+  sprite-300k                  2025-12 traj/procedural/match/paper SPRITE-300K  → archived: cv-bench
+  … 27 more: abk gaps --orphans --limit 5 --offset 5
+next: abk show metabench-harness literesearcher searchgym

@@ -1,0 +1,420 @@
+- subdomain: infra.framework
+  pipelines:
+    - id: datatrove
+      name: DataTrove
+      org: Hugging Face
+      date: 2023-06
+      url: https://github.com/huggingface/datatrove
+      desc: 超大规模文本过滤/去重处理库，预置+自定义块，Local/Slurm/Ray 执行器；无判分器，verifier 记其质量过滤
+      artifact: tool
+      source: mined
+      verifier: rubric
+      open: full
+      evidence: 3,448 stars；FineWeb/FineWeb2 由其构建（未核实）
+      caveat: 以文本为中心，智能体/环境数据非一等概念；date 为 GitHub 仓库创建时间（笔记未载，补查）
+    - id: nemo-curator
+      name: NVIDIA NeMo Curator
+      org: NVIDIA
+      date: 2024-03
+      url: https://github.com/NVIDIA-NeMo/Curator
+      desc: GPU 加速的文本/图像/视频/音频加载、过滤、去重、变换管线，内置推理服务做合成与分类；verifier 记分类器打分
+      artifact: tool
+      source: mined
+      verifier: rubric
+      open: full
+      scale: 26.02 起基于 Ray 支持全模态，Slurm 多节点
+      evidence: Data-Juicer 2.0 论文致谢与其团队协同优化；1,885 stars
+      caveat: 针对 NVIDIA GPU 优化；无与 DataTrove/Data-Juicer 的公开吞吐对比；date 为 GitHub 仓库创建时间（笔记未载，补查）
+    - id: data-juicer
+      name: Data-Juicer 2.0
+      org: Alibaba (Tongyi/ModelScope)
+      date: 2025-01
+      url: https://arxiv.org/abs/2501.14755
+      desc: 100+ 文本/图像/视频/音频算子，覆盖分析、合成、标注与后训练数据，支持对话式命令与自适应 Ray；verifier 记算子打分
+      artifact: tool
+      source: mined
+      verifier: rubric
+      open: full
+      scale: 10k+ CPU 核处理 TB 级数据；7,304 stars
+      evidence: NeurIPS 2025 D&B；称已用于阿里云 PAI（自报）
+      caveat: 与 NeMo Curator/DataTrove 的对比仅为作者表述；笔记记“arXiv Dec 2024 (v3)”与编号 2501 不符
+    - id: dataflow
+      name: DataFlow + DataFlow-Agent
+      org: PKU-led (OpenDCAI)
+      date: 2025-12
+      url: https://arxiv.org/abs/2512.16676
+      desc: LLM 驱动数据准备框架，近 200 算子+6 条通用管线；Agent 经规划与迭代验证把自然语言需求转为可执行管线
+      artifact: tool
+      source: synth
+      verifier: rubric
+      open: full
+      scale: 近 200 个算子、6 条通用管线；8,701 stars（所查框架最高）；发布 dataflow-instruct-10k
+      gate: DataFlow-Agent 经算子合成、管线规划与迭代验证确保管线可执行
+      evidence: Text-to-SQL 执行准确率较 SynSQL +3%，代码基准平均 +7%，MATH/GSM8K/AIME +1–3；10K 数据胜 1M Infinity-Instruct
+      mirrors: [gsm8k-math, aime]
+      caveat: 增益集中在经典 SFT 基准，尚未用于智能体环境生成
+    - id: distilabel
+      name: Distilabel
+      org: Argilla (Hugging Face)
+      date: 2023-10
+      url: https://github.com/argilla-io/distilabel
+      desc: 合成数据与 AI 反馈框架，按已验证论文方法搭建生成+LLM 评审管线；verifier 即 LLM 评审
+      artifact: tool
+      source: synth
+      verifier: rubric
+      open: full
+      evidence: 3,480 stars
+      caveat: README 称原作者已转做其他项目，由社区维护者推进下一版，存在维护风险；date 为 GitHub 仓库创建时间（笔记未载，补查）
+
+- subdomain: infra.env
+  pipelines:
+    - id: harbor
+      name: Harbor (+ Harbor Hub, adapters, registry)
+      org: Laude Institute / Terminal-Bench team
+      date: 2025-08
+      url: https://github.com/harbor-framework/harbor
+      desc: 容器化任务格式与评测/RL rollout 框架（指令+Docker+测试，执行判分）；TB2.0 官方 harness，含 adapter 与 Hub
+      artifact: tool
+      source: procedural
+      verifier: exec
+      open: full
+      scale: 85 个 benchmark adapter；旧 registry.json 含 80 个数据集版本、51,625 个任务引用；Hub 上 TB v4.0.0 66 题
+      gate: parity_summary.csv 296 行覆盖 83 个 adapter，对比原 harness 与 Harbor 分数；远程任务固定到 commit SHA
+      evidence: SkyRL、NeMo Gym、MiniMax Forge V2 原生集成；7,793 stars
+      mirrors: [terminal-bench, swe-bench-pro, osworld, gaia, hle, tau-bench, bfcl, cybergym, livecodebench, aa-lcr]
+      caveat: Hub 数据集总数未公开，registry.json 可能滞后于 Hub；许多 parity 记录为单次运行；date 为 GitHub 仓库创建时间（笔记未载，补查）
+    - id: prime-verifiers-env-hub
+      name: Prime Intellect verifiers + Environments Hub (+ prime-rl)
+      org: Prime Intellect
+      date: 2025-01
+      url: https://github.com/PrimeIntellect-ai/verifiers
+      desc: 构建训练/评测环境的库，对接 prime-rl、托管训练与社区环境 Hub；verifier 按 Hub 中可执行环境记 exec
+      artifact: tool
+      source: procedural
+      verifier: exec
+      open: full
+      scale: 主页称 2,500+ 社区环境（另一未注明日期的面板快照为 1,922）；2026-06 时 400+ 贡献者
+      evidence: NeMo Gym v0.2.0 集成；Prime 为 OpenEnv 委员会成员；verifiers 4,836 stars
+      caveat: 计数为自报；社区环境质量参差且无审计；第三方称“verifiers v1”与 PyPI 0.x 编号冲突（未核实）；date 为 GitHub 仓库创建时间（笔记未载，补查）
+    - id: openenv
+      name: OpenEnv
+      org: Meta-PyTorch + Hugging Face（多机构委员会）
+      date: 2025-10
+      url: https://huggingface.co/blog/openenv-agentic-rl
+      desc: 环境接口与部署标准：Gymnasium 式 reset/step/state，HTTP/WebSocket 服务化，Docker 打包，原生 MCP
+      artifact: tool
+      source: procedural
+      verifier: exec
+      open: full
+      scale: openenv HF org 托管 20 个 Space；openenv-core 0.3.0
+      evidence: Meta-PyTorch、HF、NVIDIA、Prime、Microsoft 等 11 家机构委员会治理；TorchForge/verl/TRL/SkyRL 集成；2,943 stars
+      caveat: 官方称实验性、API 可能变动；定位为 verifiers/harbor 之下的接口层；发布时间笔记记为 2025 年 10/11 月
+    - id: nemo-gym
+      name: NVIDIA NeMo Gym
+      org: NVIDIA
+      date: 2025-08
+      url: https://github.com/NVIDIA-NeMo/Gym
+      desc: RL 环境库，开源 Nemotron 3 训练所用环境与数据，并聚合 verifiers/OpenEnv/Harbor 等
+      artifact: env
+      source: procedural
+      verifier: exec
+      open: full
+      scale: v0.2.0 新增 17 个环境，v0.3.0 新增 70+，v0.5.0 新增 21 个（六领域）；v0.6.0 加入 BixBench、GSM8K、HotpotQA
+      evidence: Nemotron 3 以其多环境 RL 后训练
+      mirrors: [bixbench, gsm8k-math]
+      caveat: 早期开发、API 仍在变；各环境许可证不同；date 为 GitHub 仓库创建时间（笔记未载，补查）
+    - id: skyrl-gym
+      name: SkyRL / SkyRL-Gym
+      org: UC Berkeley NovaSky
+      date: 2025-04
+      url: https://github.com/NovaSky-AI/SkyRL
+      desc: RL 训练框架；SkyRL-Gym 提供 Gymnasium 式数学/代码/搜索/SQL 环境，可接 Harbor 执行验证
+      artifact: tool
+      source: procedural
+      verifier: exec
+      open: full
+      evidence: 2026-02 官方集成 Harbor（HarborGenerator）；2,596 stars
+      caveat: 仓库已迁至 skyrl-project/SkyRL；date 为 GitHub 仓库创建时间（笔记未载，补查）
+    - id: agent-data-protocol
+      name: Agent Data Protocol (ADP)
+      org: CMU NeuLab et al.
+      date: 2025-10
+      url: https://arxiv.org/abs/2510.24702
+      desc: 智能体轨迹交换格式，统一异构数据集并转为 OpenHands/SWE-agent 等格式；verifier 取下游可执行任务
+      artifact: tool
+      source: procedural
+      verifier: exec
+      open: full
+      scale: 统一 13 个智能体数据集（API/工具、浏览、编码、SWE）
+      evidence: SFT 较对应基座平均提升约 20%
+      caveat: GitHub API 无许可证字段
+
+- subdomain: infra.recipe
+  pipelines:
+    - id: tulu-3
+      name: Tülu 3
+      org: Ai2
+      date: 2024-11
+      url: https://arxiv.org/abs/2411.15124
+      desc: 全开放 SFT→DPO→RLVR 配方（提出 RLVR），整合并去污染现有开放数据集，配开发/未见评测划分
+      artifact: traj
+      source: mined
+      verifier: match
+      open: full
+      scale: tulu-3-sft-mixture 939,343 行（ODC-BY）
+      gate: 对现有开放数据集大规模去污染；开发评测与未见评测分离
+      evidence: Llama 3.1 基座上超过 Llama 3.1/Qwen 2.5 instruct 与 GPT-4o-mini（作者称）；Olmo 3 Dolci 沿用其阶段结构
+    - id: olmo-3-dolci
+      name: Olmo 3 / Olmo 3.1 + Dolci post-training suite
+      org: Ai2
+      date: 2025-12
+      url: https://arxiv.org/abs/2512.13961
+      desc: 公开全流程每阶段数据；Dolci 含 Think/Instruct 的 SFT、DPO、RL 及 RL-Zero（数学/代码/IF/对话）
+      artifact: traj
+      source: synth
+      verifier: match
+      open: full
+      scale: Dolci-Think-SFT-7B 2,268,178 行；Dolci-Instruct-SFT 2,152,112 行；Dolci-Think-RL-7B 102,014 题；DPO 约 15 万对（未核实）
+      evidence: Olmo 3 Think 32B 称最强全开放思考模型（作者称）；Olmo 3.1 在 Dolci-Think-RL 上续训 RL 21 天
+      caveat: Dolci-Think 系列 HF 卡元数据无许可证，需逐子集核查
+    - id: openthoughts3
+      name: OpenThoughts3 (OpenThoughts 1–3 / OpenThinker3)
+      org: OpenThoughts consortium (Stanford, UW, Berkeley, TRI, et al.)
+      date: 2025-06
+      url: https://arxiv.org/abs/2506.04178
+      desc: 经 1,000+ 次消融确定问题来源、混合、过滤、教师与采样的推理 SFT 配方，QwQ-32B 标注，每题采 16 个答案
+      artifact: traj
+      source: synth
+      verifier: match
+      open: full
+      scale: 120 万条（数学 85 万、代码 25 万、科学 10 万）；Apache-2.0
+      evidence: OpenThinker3-7B AIME25 53%、LCB 51%、GPQA-D 54%；被 SmolLM3 中训练复用；ICLR 2026
+      mirrors: [aime, livecodebench, gpqa-diamond]
+    - id: openthoughts-agent
+      name: OpenThoughts-Agent (OT-Agent)
+      org: OpenThoughts consortium
+      date: 2026-06
+      url: https://arxiv.org/abs/2606.24855
+      desc: 全开放智能体数据整理管线，各阶段 100+ 次受控消融，结论为任务来源与多样性最关键；每行为任务+多轮轨迹
+      artifact: traj
+      source: synth
+      verifier: exec
+      open: full
+      scale: 100K SFT 集（HF 卡 94,334 行），规模阶梯 316→1K→3.16K→10K→31.6K→100K
+      evidence: Qwen3-32B 微调后七个智能体基准均值 44.8% vs Nemotron-Terminal-32B 40.9%，各规模下均优于其他开放数据集
+      caveat: “100K”标称与 HF 卡 94,334 行不一致
+    - id: nemotron-post-training
+      name: Llama-Nemotron / Nemotron post-training datasets (v1, v2, v3)
+      org: NVIDIA
+      date: "2025"
+      url: https://huggingface.co/datasets/nvidia/Llama-Nemotron-Post-Training-Dataset
+      desc: NVIDIA 开放的大规模后训练 SFT/RL 语料系列，以数学与代码为主，覆盖 Llama-Nemotron 至 Nemotron 3
+      artifact: traj
+      source: synth
+      verifier: match
+      open: data
+      scale: Llama-Nemotron 约 3,000 万样本（数学约 1,980 万、代码约 960 万）；Nemotron 后训练 3.0 约 1,300 万样本
+      evidence: 子集被 SmolLM3 推理中训练复用
+      caveat: 各来源样本数不一（30M/40M+/60M+）；以 CC-BY-4.0 为主，含 ODC-BY、CC-BY-SA 子集；用其训练的模型可能继承 Llama 社区许可；v2 行数未公开
+    - id: smollm3-smoltalk2
+      name: SmolLM3 / SmolTalk2
+      org: Hugging Face
+      date: 2025-07
+      url: https://huggingface.co/blog/smollm3
+      desc: 全记录小模型蓝图：11.2T 三阶段预训练+长上下文与推理中训练+SmolTalk2 后训练，公开各阶段数据权重
+      artifact: traj
+      source: synth
+      verifier: match
+      open: full
+      scale: smoltalk2 5,226,780 行（约 56 GB）；推理中训练 35B tokens（OpenThoughts3 + Llama-Nemotron 子集，4 epoch 约 140B）
+      evidence: smoltalk2 30 天下载 77.6k
+      caveat: 后训练“37.5B unique tokens”为二手数据（未核实）
+    - id: magpie
+      name: Magpie
+      org: UW / Allen AI
+      date: 2024-06
+      url: https://arxiv.org/abs/2406.08464
+      desc: 只给对齐模型输入到用户位的左侧对话模板，令其自生成用户指令再生成回复并过滤；无种子指令合成原语
+      artifact: traj
+      source: synth
+      verifier: rubric
+      open: full
+      scale: Llama-3-Instruct 生成 400 万指令+回复，过滤至 30 万
+      evidence: 仅用 Magpie SFT 的 Llama-3-8B-Base 部分任务可比官方 Instruct，AlpacaEval/ArenaHard/WildBench 超 UltraFeedback-DPO 基线
+      mirrors: [arena-hard]
+      caveat: 数据继承源模型许可（llama3）；2024 年方法，较旧
+    - id: synthetic-2
+      name: SYNTHETIC-1 / SYNTHETIC-2
+      org: Prime Intellect
+      date: 2025-02
+      url: https://primeintellect.ai/blog/synthetic-2-release
+      desc: 去中心化 P2P 推理生成 DeepSeek-R1 推理轨迹并用任务专用验证器打分，分 SFT 已验证子集与带难度标注的 RL 子集
+      artifact: traj
+      source: synth
+      verifier: match
+      open: data
+      scale: SYNTHETIC-1 200 万条 R1 回复；SYNTHETIC-2 400 万条已验证推理轨迹（R1-0528）
+      gate: SFT 子集仅保留奖励为 1（二值）或大于 0.7（非二值）的回复
+      knob: RL 子集按 Qwen3-32B、Qwen3-4B、R1-0528-Qwen3-8B 通过率标注难度
+      caveat: HF 卡元数据约 35.4 万例与“400 万轨迹”计数单位不明
+    - id: rufus-air
+      name: Rufus-Air
+      date: 2026-09
+      url: https://arxiv.org/abs/2609.29421
+      desc: GLM-4.5-Air-Base 上八阶段串行配方（SFT→三类 RL→三类 Agent→RLHF），只用公开数据
+      artifact: traj
+      source: mined
+      verifier: match
+      open: paper
+      knob: 难度过滤使 RL 提示保持在有效学习区间；按奖励可靠性排定阶段顺序
+      caveat: 许可证与仓库未核查，open 暂记 paper
+
+- subdomain: infra.pretrain
+  pipelines:
+    - id: fineweb
+      name: FineWeb / FineWeb-Edu
+      org: Hugging Face
+      date: 2024-04
+      url: https://huggingface.co/datasets/HuggingFaceFW/fineweb
+      desc: HF 英文网页预训练语料；FineWeb-Edu 为按教育分数筛出的子集（另有 score-2 宽松版）
+      artifact: traj
+      source: mined
+      verifier: rubric
+      open: data
+      scale: FineWeb 18.5T+ tokens（最初 15T），52.45B 行；FineWeb-Edu 1.3T tokens（score-2 版 5.4T）
+      evidence: 30 天下载 FineWeb 438k、FineWeb-Edu 564k
+      caveat: ODC-BY；date 为 HF 数据集创建时间（笔记未载，补查）
+    - id: fineweb2
+      name: FineWeb2
+      org: Hugging Face
+      date: 2025-06
+      url: https://arxiv.org/abs/2506.20920
+      desc: 把 FineWeb 管线自动适配任意语言，先在九种语言上消融，再按去重计数与质量再平衡，覆盖 1000+ 语言
+      artifact: traj
+      source: mined
+      verifier: rubric
+      open: full
+      scale: 1000+ 语言、约 100 个 CC 快照、20 TB / 5,021,446,423 文档
+      gate: 评测任务先按可测标准筛选再做消融；去重计数/质量再平衡
+      evidence: 九种语言上的受控消融；随数据发布管线、训练与评测代码
+    - id: dclm
+      name: DCLM (DataComp-LM)
+      org: multi-institution
+      date: 2024-06
+      url: https://arxiv.org/abs/2406.11794
+      desc: 数据集对比测试床：固定 OpenLM 训练配方与 53 项下游评测、412M–7B 规模，只变数据；附 DCLM-Baseline
+      artifact: eval
+      source: mined
+      verifier: match
+      open: data
+      scale: 240T token CC 池；53 项评测；412M–7B
+      evidence: DCLM-Baseline 7B 用 2.6T tokens 达 MMLU 64%；结论为基于模型的过滤是关键
+      mirrors: [mmlu]
+      caveat: DCLM-Baseline 为 CC-BY-4.0；测试床代码发布情况笔记未载
+    - id: nemotron-cc
+      name: Nemotron-CC
+      org: NVIDIA
+      date: 2024-12
+      url: https://arxiv.org/abs/2412.02595
+      desc: CC 预训练语料：分类器集成打分+合成改写+减少启发式过滤，以保留更多独特真实 token
+      artifact: traj
+      source: mined
+      verifier: rubric
+      open: data
+      scale: 6.3T tokens，独特真实 token 为 DCLM 的 4 倍；后续 Nemotron-CC-v2.1 新增 2.5T 英文、Nemotron-CC-Code-v1 428B
+      evidence: 8B 模型 1T tokens 下 HQ 子集 MMLU 比 DCLM +5.6；open-sci-ref 独立评为最强参考数据集
+      mirrors: [mmlu]
+    - id: dolma
+      name: Dolma / Dolma 3
+      org: Ai2
+      date: 2024-02
+      url: https://arxiv.org/abs/2402.00159
+      desc: Ai2 开放英文预训练语料与开源整理工具包；Dolma 3 混合集用于 Olmo 3
+      artifact: traj
+      source: mined
+      verifier: rubric
+      open: full
+      scale: Dolma 3T tokens；Dolma 3 mix 约 6T tokens
+      evidence: Olmo 3 预训练数据；工具包 1,570 stars
+      caveat: 笔记未述过滤方法，verifier 按预训练语料质量过滤惯例记 rubric
+    - id: megamath
+      name: MegaMath
+      org: LLM360
+      date: 2025-04
+      url: https://arxiv.org/abs/2504.02807
+      desc: 数学预训练语料：CC 数学优化重抽取+fastText 过滤，从 Stack-v2 召回数学代码，并合成 QA/代码/交错数据
+      artifact: traj
+      source: mined
+      verifier: rubric
+      open: paper
+      scale: 371B tokens
+      evidence: 各来源经大量消融验证
+      caveat: 笔记未记录数据/代码发布情况，open 按未见链接记 paper
+    - id: the-stack-v2
+      name: The Stack v2
+      org: BigCode / Software Heritage
+      date: 2024-02
+      url: https://arxiv.org/abs/2402.19173
+      desc: Software Heritage 代码档案+PR、Kaggle notebook、文档构成的代码预训练语料，附 SWHID
+      artifact: traj
+      source: mined
+      verifier: rubric
+      open: gated
+      scale: 619 种编程语言；数据量为 StarCoder-1 的 4 倍；StarCoder2 训练 3.3–4.3T tokens
+      evidence: StarCoder2 训练数据
+      caveat: HF 许可证为 other（门控条款）；笔记未述过滤方法，verifier 按惯例记 rubric
+    - id: datadecide
+      name: DataDecide
+      org: Ai2
+      date: 2025-04
+      url: https://arxiv.org/abs/2504.11393
+      desc: 预训练数据选择评估套件：25 种语料×多规模×3 种子训练小模型，检验小规模排名能否预测大规模最优数据
+      artifact: eval
+      source: procedural
+      verifier: match
+      open: paper
+      scale: 25 种语料 × 最多 100B tokens × 最大 1B 模型 × 3 种子
+      evidence: 150M 规模排名约 80% 正确预测 1B 最优数据集；连续似然代理以 0.01% 算力使 MMLU/ARC/HellaSwag/MBPP/HumanEval 可预测性超 80%
+      caveat: 笔记未记录模型/数据发布情况，open 暂记 paper
+    - id: open-sci-ref
+      name: open-sci-ref (0.01 → 0.02)
+      org: LAION / Open-Ψ / OpenEuroLLM
+      date: 2025-09
+      url: https://arxiv.org/abs/2509.09009
+      desc: 用同一固定配方在 0.13B–1.7B、最多 1T tokens 上训练九个参考数据集基线，放在统一算力轴上比较
+      artifact: eval
+      source: procedural
+      verifier: match
+      open: paper
+      scale: 九个参考数据集，0.13B–1.7B，最多 1T tokens
+      evidence: Nemotron-CC-HQ 最强（1.7B/1T tokens 以约 1/11 算力追平 SmolLM2-1.7B）；数据排名随规模变化，须看多规模轨迹
+      caveat: 笔记未记录发布情况，open 暂记 paper
+
+- subdomain: infra.flywheel
+  pipelines:
+    - id: openclaw-rl
+      name: OpenClaw-RL
+      org: Princeton-led (Gen-Verse)
+      date: 2026-03
+      url: https://arxiv.org/abs/2603.10165
+      desc: 把线上使用的下一状态信号（用户回复、工具输出、终端/GUI 变化）异步转为评价与指导信号做在线 RL；verifier 记 PRM 判分
+      artifact: tool
+      source: mined
+      verifier: rubric
+      open: code
+      scale: 统一终端、GUI、SWE、工具调用四类场景
+      gate: PRM 以多数投票把对话反应转为二值奖励
+      evidence: 5,752 stars
+      caveat: 报告增益（24–36 次交互内的风格适应）为小规模演示，来自二手摘要；与 OpenClaw 平台团队无关
+    - id: nvidia-data-flywheel
+      name: NVIDIA Data Flywheel Foundational Blueprint
+      org: NVIDIA
+      date: 2025-01
+      url: https://github.com/NVIDIA-AI-Blueprints/data-flywheel
+      desc: 生产日志按任务分组、去重、按类别分层切成评测集与微调集，经 NeMo Customizer/Evaluator 自动循环微调与评测
+      artifact: tool
+      source: mined
+      verifier: rubric
+      open: code
+      evidence: 内部测试称推理成本最多降 98.6%（厂商自称）
+      caveat: 2026-04 已弃用；面向蒸馏降本而非难度可控任务生成；笔记未述评测判分方式；date 为 GitHub 仓库创建时间（笔记未载，补查）

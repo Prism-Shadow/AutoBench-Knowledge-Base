@@ -1,0 +1,967 @@
+- subdomain: coding.swe
+  pipelines:
+    - id: swe-rebench-v2
+      name: SWE-rebench V2
+      org: Nebius
+      date: 2026-02
+      url: https://arxiv.org/abs/2602.23866
+      desc: 挖掘 PR 历史与关联 issue，交互式 agent 合成仓库级安装与测试流程，提取 F2P 测试，按语言模板通用化
+      artifact: env
+      source: mined
+      verifier: exec
+      open: full
+      scale: 32,079 个 issue 任务 / 3,617 仓库 / 20 种语言；另有 12 万+ PR 任务（PRs 训练划分 126,300 行）
+      gate: 提取 fail-to-pass 测试；LLM-judge 集成过滤不健全实例
+      evidence: 被 NVIDIA Open-SWE-Traces 用作任务源
+      mirrors: [swe-bench-verified, swe-bench-multilingual, swe-bench-pro]
+      caveat: 论文 32,079 / 3,617 与 ICML 页面 3.6 万+ / 3.8k+ 不一致；PRs 数据卡 CC BY 4.0，附预构建镜像
+    - id: swe-rebench
+      name: SWE-rebench
+      org: Nebius
+      date: 2025-05
+      url: https://arxiv.org/abs/2505.20411
+      desc: 自动持续从 GitHub 抽取可交互 Python 任务，用同一管线的新题构成去污染排行榜
+      artifact: env
+      source: mined
+      verifier: exec
+      open: data
+      scale: 2.1 万+ Python 任务
+      knob: 持续抽取新题刷新排行榜
+      evidence: 显示部分模型 SWE-bench Verified 分数可能因污染虚高
+      mirrors: [swe-bench-verified]
+      caveat: 仅 Python；多语言后继见 V2
+    - id: swe-bench-live
+      name: SWE-bench-Live (RepoLaunch)
+      org: Microsoft（未核实）
+      date: 2025-05
+      url: https://arxiv.org/abs/2505.23419
+      desc: 自动从 2024 年后新建的 issue 策展任务并完成环境搭建，每题配 Docker 镜像，持续更新
+      artifact: eval
+      source: mined
+      verifier: exec
+      open: full
+      scale: v2 共 1,319 任务 / 93 仓库
+      knob: 只取较新 issue 以避开污染
+      evidence: 显示与静态 SWE-bench 存在显著差距
+      mirrors: [swe-bench-verified, swe-bench-multilingual]
+      caveat: 后续多语言/Windows 扩展未核实
+    - id: swe-smith
+      name: SWE-smith
+      org: Princeton/Stanford（未核实）
+      date: 2025-04
+      url: https://arxiv.org/abs/2504.21798
+      desc: 每个仓库只建一个环境，再批量合成能让已有测试失败的 bug 实例
+      artifact: env
+      source: synth
+      verifier: exec
+      open: full
+      scale: 5 万实例 / 128 仓库
+      gate: 注入的 bug 须使已有测试失败
+      evidence: SWE-agent-LM-32B Verified 40.2%；SWE-Lego 采用其 bug 注入方式
+      mirrors: [swe-bench-verified]
+      caveat: 合成 bug 可能偏浅（SSR/BugPilot 批评）；具体注入策略（LM 改写、AST 变异、PR 镜像、bug 组合）来自记忆（未核实）
+    - id: r2e-gym
+      name: R2E-Gym (SYNGEN)
+      org: Berkeley（未核实）
+      date: 2025-04
+      url: https://arxiv.org/abs/2504.07164
+      desc: 从 commit 构建可执行环境，生成测试并把 commit 反译为 issue 文本，无需人写 issue 或测试
+      artifact: env
+      source: mined
+      verifier: exec
+      open: data
+      scale: 8.7K+ 任务（摘要；其他来源称 8.1K）
+      evidence: 32B Verified pass@1 34.4%，混合测试时扩展达 51%
+      mirrors: [swe-bench-verified]
+      caveat: 仅 Python，约 10 个仓库；8.7K 与 8.1K 不一致
+    - id: swe-gym
+      name: SWE-Gym
+      date: 2024-12
+      url: https://arxiv.org/abs/2412.21139
+      desc: 来自 Python 仓库真实 issue 的可执行任务，首个开放 SWE 训练环境
+      artifact: env
+      source: mined
+      verifier: exec
+      open: data
+      scale: 2,438 任务（据 SETA 表 1）
+      evidence: 常用标准基线
+      mirrors: [swe-bench-verified]
+      caveat: 规模小、覆盖窄
+    - id: coderforge-preview
+      name: CoderForge-Preview
+      org: Together AI
+      date: 2026-02
+      url: https://huggingface.co/datasets/togethercomputer/CoderForge-Preview
+      desc: 用 Qwen3-Coder-480B 在已有任务集上 rollout，按测试拒绝采样，许可证审计只留宽松许可仓库
+      artifact: traj
+      source: synth
+      verifier: exec
+      open: data
+      scale: 25.8 万条轨迹（15.5 万通过 / 10.3 万失败），5.1 万任务，1,655 仓库
+      gate: 测试拒绝采样；许可证审计
+      evidence: Qwen3-32B Verified 23.0→59.4%，≤32B 开放数据模型第一；被 SWE-Critix 使用
+      mirrors: [swe-bench-verified]
+      caveat: 偏重修 bug，无多轮用户交互
+    - id: sera
+      name: SERA / Soft-Verified Generation (SVG)
+      org: Ai2
+      date: 2026-01
+      url: https://arxiv.org/abs/2601.20789
+      desc: 不依赖单测，两次 rollout 生成补丁，按行级补丁部分重叠“软验证”接收数据，任意仓库可作来源
+      artifact: traj
+      source: synth
+      verifier: match
+      open: full
+      gate: 两次 rollout 补丁的行级部分重叠
+      evidence: SERA-32B 纯 SFT Verified 49.5%/54.2%（32K/64K 上下文），总成本约 $2k
+      mirrors: [swe-bench-verified]
+      caveat: 验证强度按设计偏弱；数据规模页面未给出
+    - id: davinci-env
+      name: daVinci-Env / OpenSWE
+      org: GAIR（未核实）
+      date: 2026-03
+      url: https://arxiv.org/abs/2603.13023
+      desc: 64 节点多 agent 管线：探索仓库、写 Dockerfile、生成评测脚本、迭代分析测试，再做难度感知过滤
+      artifact: env
+      source: mined
+      verifier: exec
+      open: paper
+      scale: 45,320 个 Docker 环境 / 1.28 万+ 仓库；约 9k 优质环境与约 1.3 万条轨迹；成本约 $147 万
+      gate: 剔除不可解或过易环境
+      knob: 难度感知过滤
+      evidence: OpenSWE-32B Verified 62.4%，72B 66.0%；域外数学 +12、科学 +5
+      mirrors: [swe-bench-verified]
+      caveat: 仅 Python；声称 Dockerfile、评测脚本与基础设施开放，但摘要页未见链接
+    - id: scale-swe
+      name: Scale-SWE (Immersion in the GitHub Universe)
+      org: RUC（未核实）
+      date: 2026-02
+      url: https://arxiv.org/abs/2602.09892
+      desc: 三个沙箱 agent（装环境、写单测、写问题描述）跑遍 600 万 PR，构建可验证实例并生成轨迹
+      artifact: env
+      source: mined
+      verifier: exec
+      open: paper
+      scale: 10 万验证实例 / 约 5.2k 仓库；71,498 条轨迹
+      evidence: Qwen3-30B-A3B-Instruct Verified 64%；被 SWE-Stream 用作基线数据源
+      mirrors: [swe-bench-verified]
+      caveat: 仅称“将公开”，发布未确认
+    - id: swe-lego
+      name: SWE-Lego
+      org: 华为诺亚方舟（未核实）
+      date: 2026-01
+      url: https://arxiv.org/abs/2601.01426
+      desc: 真实 PR 任务与 SWE-smith 式注入 bug 混合成数据集，配 error-masked SFT 与难度课程
+      artifact: traj
+      source: mined
+      verifier: exec
+      open: code
+      scale: 约 3.2 万任务，1.8 万条验证轨迹
+      knob: 难度课程
+      evidence: 8B 42.2%、32B 52.6% Verified（TTS@16 达 58.8%）；混合数据消融贡献 +25.6%
+      mirrors: [swe-bench-verified]
+      caveat: 笔记只给 GitHub 链接，数据是否发布未写明；与 LegoEnv 的关系未核实
+    - id: multi-swe-rl
+      name: Multi-SWE-bench / Multi-SWE-RL
+      org: ByteDance（未核实）
+      date: 2025-04
+      url: https://arxiv.org/abs/2504.02605
+      desc: 多语言 SWE 评测集（68 名专家审核）加社区 RL 集，RL 集由开放的生产管线构建
+      artifact: env
+      source: mined
+      verifier: exec
+      open: full
+      scale: RL 集 4,723 实例，7 种语言（Java、TS、JS、Go、Rust、C、C++）；评测集 1,632 实例（候选 2,456）
+      gate: 评测集经 68 名专家标注审核
+      evidence: 多语言标准参考
+      mirrors: [swe-bench-multilingual]
+      caveat: 较旧
+    - id: swe-gen
+      name: SWE-gen
+      org: Abundant AI
+      date: '2026'
+      url: https://github.com/abundant-ai/SWE-gen
+      desc: 把合并 PR 转成 Harbor 任务，Claude Code 填写 Dockerfile 与测试脚本骨架，迭代到 NOP/Oracle 校验通过
+      artifact: env
+      source: mined
+      verifier: exec
+      open: full
+      scale: SWE-gen-JS 1,000；SWE-gen-Java 1,000；另有 Rust/Go/C++ 集（数量未给）
+      gate: 合并 PR 含测试与修复、有关联 issue、改 3–10 个源文件、LLM 实质性检查；回退基线测试须失败、修复后通过；NOP 得 0、Oracle 得 1
+      evidence: 被 ProgramGen 对比表引用
+      mirrors: [swe-bench-verified, swe-bench-multilingual, swe-bench-pro]
+      caveat: 规模小；README 未给训练结果；Apache-2.0
+    - id: repo2rlenv
+      name: Repo2RLEnv (FineEnvs)
+      org: Hugging Face
+      date: '2026'
+      url: https://github.com/huggingface/Repo2RLEnv
+      desc: 多管线框架（pr_diff、pr_runtime、commit_runtime、cve_patches、Tasksmith 等）把仓库转成 Harbor 任务
+      artifact: tool
+      source: mined
+      verifier: exec
+      open: code
+      scale: 示例集 HF_ML_Tasksmith 50 个验证任务
+      gate: 质量循环探测并修复判分器，任务标为 verified / needs_repair / blocked
+      mirrors: [cursorbench, swe-sweep]
+      caveat: 主要是工具包，未报告 RL 结果；与 CursorBench/SWE-sweep 的对应仅为类比（pr_diff 用补丁相似度加模型评审），未调研这两个榜的构造
+    - id: swe-zero-hero
+      name: SWE-ZERO / SWE-HERO
+      org: NVIDIA（未核实）
+      date: 2026-04
+      url: https://arxiv.org/abs/2604.01496
+      desc: 两级 SWE 蒸馏轨迹，SWE-ZERO 为免执行轨迹，SWE-HERO 为执行支撑轨迹（教师 Qwen3-Coder-480B）
+      artifact: traj
+      source: synth
+      verifier: exec
+      open: data
+      scale: 30 万条免执行轨迹 + 1.3 万条执行支撑轨迹
+      evidence: SWE-HERO-32B Verified 62.2%，Multilingual 零样本 44.1%
+      mirrors: [swe-bench-verified, swe-bench-multilingual]
+      caveat: 蒸馏数据，非新环境；仅 SWE-HERO 标注为已发布
+    - id: open-swe-traces
+      name: Open-SWE-Traces
+      org: NVIDIA（未核实）
+      date: 2026-06
+      url: https://arxiv.org/abs/2606.16038
+      desc: 在 SWE-rebench-V2 的 2 万个宽松许可 PR 上用 OpenHands 与 SWE-agent 采集思考与非思考轨迹
+      artifact: traj
+      source: synth
+      verifier: exec
+      open: paper
+      scale: 207,489 条轨迹，9 种语言
+      evidence: 30B-A3B Verified 61.7 / Multilingual 57.1 / Pro 36.8
+      mirrors: [swe-bench-verified, swe-bench-multilingual, swe-bench-pro]
+      caveat: 承诺发布但未见链接；蒸馏数据（MiniMax-M2.5 思考 + Qwen3.5-122B 非思考）；轨迹筛选方式笔记未写明
+    - id: swe-next
+      name: SWE-Next
+      org: Waterloo/TIGER（未核实）
+      date: 2026-03
+      url: https://arxiv.org/abs/2603.20691
+      desc: 执行合并 PR 的 base/merged 提交对，只保留测试严格改善且无回归者；按“仓库季度”复用环境
+      artifact: env
+      source: mined
+      verifier: exec
+      open: paper
+      scale: 3,971 个种子仓库 → 102,582 候选对 → 2,308 实例；环境 639 GB
+      gate: 测试严格改善且无回归
+      evidence: 以更少轨迹获得更高 pass@1（摘要无数值）
+      mirrors: [swe-bench-verified]
+      caveat: 产出率约 2.2%；摘要页无发布链接
+    - id: swe-bench-pro-pipeline
+      name: SWE-Bench Pro
+      org: Scale AI（未核实）
+      date: 2025-09
+      url: https://arxiv.org/abs/2509.16941
+      desc: 从 41 个仓库取专业人员需数小时到数天的任务，逐题人工验证并补充上下文，分公开/保留/商业三档
+      artifact: eval
+      source: human
+      verifier: exec
+      open: data
+      scale: 1,865 题 / 41 仓库（public 11、held-out 12、commercial 18 个专有初创仓库）
+      gate: 每题人工验证并补充上下文
+      mirrors: [swe-bench-pro]
+      caveat: 仅 public 划分为公开集；清洗子集 SWE-Bench Pro Verified（731 例）上部分模型得分明显更低；判分方式笔记未写明
+    - id: longtail-swe
+      name: Longtail-SWE
+      org: Nebius（未核实）
+      date: 2026-11
+      url: https://arxiv.org/abs/2611.10304
+      desc: 覆盖 13 种冷门语言的 SWE 任务，solver→judge→repairer 循环修复模糊描述与错误测试而非丢弃
+      artifact: eval
+      source: mined
+      verifier: exec
+      open: full
+      scale: 202 任务，13 种语言（Clojure … Swift）
+      gate: 修复会拒绝合理替代解的测试
+      mirrors: [swe-bench-multilingual]
+      caveat: 发布实例、环境、工具与轨迹为作者自述；任务来源笔记未写明
+    - id: swe-universe
+      name: SWE-Universe
+      org: Alibaba Qwen（未核实）
+      date: 2026-02
+      url: https://arxiv.org/abs/2602.02361
+      desc: 自训练的高效构建 agent 把 5.2 万+ 仓库建成多语言可验证环境，迭代自验证并在环内检测 hacking
+      artifact: env
+      source: mined
+      verifier: exec
+      open: paper
+      scale: 807,693 个多语言可验证环境，5.2 万+ 仓库
+      gate: 迭代自验证；环内 hacking 检测
+      evidence: Qwen3-Max-Thinking Verified 75.3%
+      mirrors: [swe-bench-verified]
+      caveat: 摘要页无发布
+    - id: swe-stream
+      name: SWE-Stream
+      date: 2026-10
+      url: https://arxiv.org/abs/2610.20193
+      desc: 大规模挖掘多语言仓库任务，F2P/P2P 校验加一致性与泄漏审查 agent，每仓库最多 20 题
+      artifact: env
+      source: mined
+      verifier: exec
+      open: paper
+      scale: 80,874 个验证任务 / 10,728 仓库 / 6 种语言；118,688 条轨迹
+      gate: ≥1 个 F2P 测试 + 受影响模块 P2P；每阶段最多重试 3 次；审查测试补丁不含修复、描述不泄露解
+      evidence: 匹配约 1.6 亿 token 时 Verified 45.6%，优于 R2E-Gym、SWE-smith、Scale-SWE；Qwen3-30B-A3B-Thinking Verified 69.0 / Multilingual 49.3 / Pro 45.42
+      mirrors: [swe-bench-verified, swe-bench-multilingual, swe-bench-pro]
+      caveat: 无发布
+    - id: swe-hub
+      name: SWE-Hub
+      org: Baidu（未核实）
+      date: 2026-03
+      url: https://arxiv.org/abs/2603.00575
+      desc: 多 agent 套件，Env Agent 建环境，Bug Agent 造跨模块回归（只给症状），SWE-Architect 造按需求建仓任务
+      artifact: env
+      source: synth
+      verifier: exec
+      open: paper
+      mirrors: [swe-bench-pro, nl2repo]
+      caveat: 无数值、无发布；与 Pro/NL2Repo 的对应为类比；判分方式笔记未写明
+    - id: kat-autobuilder
+      name: KAT-Coder-V2.5 AutoBuilder / KwaiClawEnv
+      org: Kuaishou（未核实）
+      date: 2026-07
+      url: https://arxiv.org/abs/2607.05471
+      desc: 把多语言仓库重建为沙箱并做 F2P/P2P 验证，重写自包含 spec，回收接近成功的轨迹
+      artifact: env
+      source: mined
+      verifier: exec
+      open: paper
+      gate: F2P + P2P
+      caveat: 闭源；笔记无规模与效果数值
+    - id: swe-mirror
+      name: SWE-Mirror
+      org: ByteDance（未核实）
+      date: 2025-09
+      url: https://arxiv.org/abs/2509.08724
+      desc: 把真实 issue 的语义“镜像”到 40 个已有 Gym 环境的仓库中，批量生成新任务
+      artifact: env
+      source: evolved
+      verifier: exec
+      open: paper
+      scale: 60,671 任务，4 种语言
+      evidence: Verified 较 Qwen2.5-Coder 提升 +21.8（7B）/ +46.0（32B）
+      mirrors: [swe-bench-verified, swe-bench-multilingual]
+      caveat: 无发布链接
+    - id: bugpilot
+      name: BugPilot
+      org: Microsoft Research（未核实）
+      date: 2025-10
+      url: https://arxiv.org/abs/2510.19898
+      desc: 让 agent 给仓库加功能，把其无意引入的 bug 转为修复任务
+      artifact: env
+      source: synth
+      verifier: exec
+      open: paper
+      evidence: FrogBoss-32B Verified 54.6%，FrogMini-14B 45.3%；以一半数据量超过其他 bug 数据集 2%
+      mirrors: [swe-bench-verified]
+      caveat: 无发布链接
+    - id: ssr
+      name: Self-Play SWE-RL (SSR)
+      org: Meta FAIR（未核实）
+      date: 2025-12
+      url: https://arxiv.org/abs/2512.18552
+      desc: 同一 agent 交替注入 bug（以测试补丁定义）与修复 bug，只需装好依赖的沙箱仓库
+      artifact: env
+      source: evolved
+      verifier: exec
+      open: paper
+      knob: 自博弈课程（注入与修复交替）
+      evidence: 自我提升 Verified +10.4 / Pro +7.8
+      mirrors: [swe-bench-verified, swe-bench-pro]
+      caveat: 无发布；后续工作 SWE-growth（2611.23876）
+    - id: tev
+      name: Tev / Tev-Gym
+      org: UCLA/UW-Madison/Adobe（未核实）
+      date: 2026-10
+      url: https://arxiv.org/abs/2610.18868
+      desc: “潜在世界优先”，先建含领域、工作流与逐步期望状态的隐藏 spec，再渲染成长程环境，给进度势稠密奖励
+      artifact: env
+      source: synth
+      verifier: state
+      open: paper
+      scale: 1,170 个环境，7 个领域
+      evidence: Tev-27B 泛化到 TB3.0/4.0 子集，在 TB2.1 中程任务上达 Opus-4.8 水平
+      mirrors: [frontier-swe, swe-marathon, terminal-bench]
+      caveat: 仅有项目站，发布不明；与 FrontierSWE/SWE-Marathon 的对应为类比
+
+- subdomain: coding.terminal
+  pipelines:
+    - id: seta
+      name: SETA (SETA-Synth / SETA-Evol)
+      date: 2026-07
+      url: https://arxiv.org/abs/2607.10891
+      desc: Synth 用适配器把 Stack Overflow、Unix SE、Kaggle、NL2Bash 转成环境，Evol 再扩展难度与多样性
+      artifact: env
+      source: mined
+      verifier: exec
+      open: data
+      scale: 4,567 个验证环境（3,255 合成 + 1,312 演化），14 类
+      gate: 每任务 no-op 测试 + oracle 测试；rollout 后 Trajectory Judge（标出约 2%，94 个任务为设计缺陷）
+      knob: Evol 自适应调节难度与多样性
+      evidence: Qwen3-8B GRPO TB2.0 12% vs 基线 3.6%；DeepSeek-V4-Flash 40%→43.0%
+      mirrors: [terminal-bench]
+      caveat: 正文 12%/3.6% 与表 3 的 10.7±1.3/3.1 不一致；自称最大的开源可验证终端 RL 数据集
+    - id: tmax
+      name: Tmax
+      org: AI2/UW（未核实）
+      date: 2026-06
+      url: https://arxiv.org/abs/2606.23321
+      desc: 按分类×难度×人设×判分器多样化等结构化轴独立采样任务，自包含容器加程序化判分，纯结果奖励 RL
+      artifact: env
+      source: synth
+      verifier: exec
+      open: full
+      scale: v1.1 共 13,565 个加固任务（Harbor Hub tmax/tmax-13k-v1.1）；审计前 TMax-15K 14,601
+      gate: v1.1 审计剔除约 1k 任务
+      knob: 难度为独立采样轴之一
+      evidence: 9B TB2.0 33%；配方在 2B–27B 均有效
+      mirrors: [terminal-bench]
+      caveat: 代码 Apache-2.0、数据 ODC-BY，但其中 Gemini 3.1 Pro 输出受 Google ToS 约束
+    - id: nemotron-terminal
+      name: Nemotron-Terminal (Terminal-Corpus / Terminal-Task-Gen)
+      org: NVIDIA
+      date: 2026-02
+      url: https://arxiv.org/abs/2602.21193
+      desc: 基于种子与技能生成终端任务并改编已有数据集，构成 SFT 语料，研究过滤、课程与长上下文
+      artifact: traj
+      source: synth
+      verifier: exec
+      open: data
+      scale: HF 显示 Terminal-Corpus 366k、Synthetic-Tasks 29.5k（单位未标）；SETA 表列 Terminal-Corpus 254k+
+      evidence: TB2.0 8B 2.5→13.0、14B 4.0→20.2、32B 3.4→27.4；OT-Agent 与 Terminal-World 的标准基线
+      mirrors: [terminal-bench]
+      caveat: 规模数字不一致；称“大部分”数据开放；判分方式笔记未写明
+    - id: terminaltraj
+      name: TerminalTraj
+      org: Manchester/M-A-P（未核实）
+      date: 2026-02
+      url: https://arxiv.org/abs/2602.01244
+      desc: 筛选优质 GitHub 仓库建 Docker 环境，按镜像生成对齐任务，合成带逐实例可执行校验代码的轨迹
+      artifact: traj
+      source: mined
+      verifier: exec
+      open: full
+      scale: 3.2 万个 Docker 镜像，50,733 条验证轨迹，8 个领域
+      gate: 每个实例配可执行校验代码
+      evidence: TerminalTraj-32B TB1.0 35.30%、TB2.0 22.00%（较基座最高 +20/+10）
+      mirrors: [terminal-bench]
+      caveat: 基于仓库，偏开发工具类任务
+    - id: termigen
+      name: TermiGen
+      org: UCSB/AMD（未核实）
+      date: 2026-02
+      url: https://arxiv.org/abs/2602.07274
+      desc: 多 agent 精炼循环产出功能有效的任务与容器，Generator-Critic 注入错误使轨迹含恢复环节
+      artifact: env
+      source: synth
+      verifier: exec
+      open: data
+      scale: 3,500+ 环境（据 SETA 表 1）
+      gate: 多 agent 精炼确保任务与容器功能有效
+      evidence: Qwen2.5-Coder-32B 在“TerminalBench”上 31.3%，高于 o4-mini
+      mirrors: [terminal-bench]
+      caveat: 仅 SFT；TB 版本不明；论文 CC BY-NC-SA
+    - id: endless-terminals
+      name: Endless Terminals
+      org: Stanford/Wisconsin（未核实）
+      date: 2026-01
+      url: https://arxiv.org/abs/2601.16443
+      desc: 四阶段程序化管线（任务描述→构建并验证容器→完成测试→可解性过滤），配二元奖励 PPO
+      artifact: env
+      source: procedural
+      verifier: exec
+      open: paper
+      scale: 3,255 任务
+      gate: 容器验证 + 完成测试 + 可解性过滤
+      evidence: 自有 dev 集 Qwen2.5-7B 10.7→53.3%
+      mirrors: [terminal-bench]
+      caveat: 向 TB2.0 迁移弱（2.2→3.4；Qwen3-8B 1.1→6.7）；摘要页无发布链接
+    - id: envs-forge
+      name: Envs-FORGE
+      org: IDEA Research / HKUST-GZ
+      date: 2026-08
+      url: https://arxiv.org/abs/2608.14312
+      desc: 按目标通过率演化种子环境，逐种子用 MILP 选改写动作，联合改写指令、fixture、oracle、测试与 Dockerfile
+      artifact: env
+      source: evolved
+      verifier: exec
+      open: code
+      scale: 实验中每种方法 100 个验证环境
+      gate: 只有 oracle 得 1 的环境进入 RL
+      knob: 由 verifier 奖励估计种子通过率，给 6 种投影动作打分，MILP 以通过率 τ=0.5（σ=0.2）为目标
+      evidence: Qwen3.5-35B GRPO TB-core 40.0→49.2、TB2.0 23.0→29.4（较最佳固定配方 +2.1–2.4）；Verified 73.4→77.1
+      mirrors: [terminal-bench, swe-bench-verified]
+      caveat: 规模小；代码在 DataArc-SynData-Toolkit
+    - id: terminal-world
+      name: Terminal-World
+      org: Beihang（未核实）
+      date: 2026-05
+      url: https://arxiv.org/abs/2605.20876
+      desc: 用 agent 技能（what/when/how）联合推导指令、环境与教师轨迹，技能再组合成团队与图
+      artifact: env
+      source: synth
+      verifier: exec
+      open: paper
+      scale: 5,723 个环境
+      evidence: 32B TB2.0 pass@1 31.5（仅用 1.2% 数据量超 Nemotron-Terminal-32B +4.5），pass@3 43.8
+      mirrors: [terminal-bench]
+      caveat: 无发布链接；判分方式笔记未写明
+    - id: cli-universe
+      name: CLI-Universe
+      org: M-A-P（未核实）
+      date: 2026-06
+      url: https://arxiv.org/abs/2606.22883
+      desc: 从 4 轴能力分类采样候选任务，经深度研究落到真实技术文档，再实例化 Docker 环境
+      artifact: env
+      source: synth
+      verifier: exec
+      open: paper
+      scale: CLI-Universe-6K 轨迹
+      gate: rubric 约束的测试构建、hint 条件过滤、严格 fail-to-pass；约 2/3 候选被丢弃
+      evidence: Qwen3-32B TB2.0 33.4%，自称 ≤32B 开放数据最佳
+      mirrors: [terminal-bench]
+      caveat: 无发布链接
+    - id: litecoder-terminal
+      name: LiteCoder-Terminal
+      org: ISCAS（未核实）
+      date: 2026-05
+      url: https://arxiv.org/abs/2605.29559
+      desc: 不爬仓库，从领域规格“零依赖”合成终端 SFT 轨迹与 RL 环境
+      artifact: traj
+      source: synth
+      verifier: exec
+      open: paper
+      scale: 11,255 条 SFT 轨迹（10 个领域）；602 个 RL 环境
+      evidence: 32B TB1.0 29.06、TB2.0 18.54、TB-Pro 34.00，DMPO 进一步提升
+      mirrors: [terminal-bench]
+      caveat: 摘要页无发布链接；判分方式笔记未写明
+    - id: terminalhorizon
+      name: TerminalHorizon
+      date: 2026-10
+      url: https://arxiv.org/abs/2610.13166
+      desc: 从真实专业工作出发，独立执行找出构建遗漏并据此重建环境，任务在前序结果上逐阶段扩展
+      artifact: env
+      source: mined
+      verifier: exec
+      open: paper
+      scale: 约 1.5K 个环境
+      knob: 逐阶段扩展任务以拉长时程
+      evidence: 12 个基准上有提升（摘要无数值），含 12 小时研究案例
+      mirrors: [terminal-bench, swe-marathon]
+      caveat: 仅项目页；与 SWE-Marathon 的对应为类比
+    - id: cli-gym
+      name: CLI-Gym
+      org: Huawei（未核实）
+      date: 2026-02
+      url: https://arxiv.org/abs/2602.10999
+      desc: 环境反演，agent 追溯 Dockerfile 与环境历史，把健康环境回滚到出错旧状态，以故障状态加报错为任务
+      artifact: env
+      source: reverse
+      verifier: state
+      open: paper
+      scale: 1,655 任务
+      evidence: LiberCoder 在“Terminal-Bench”上 46.1%（+21.1）
+      mirrors: [terminal-bench]
+      caveat: TB 版本不明；无发布链接；判分方式笔记未写明
+    - id: skillsynth
+      name: SkillSynth
+      org: Tencent（未核实）
+      date: 2026-04
+      url: https://arxiv.org/abs/2604.25727
+      desc: 以场景为转移节点构建技能图，采样路径经多 agent 框架变成任务，用于训练 Hy3 Preview
+      artifact: env
+      source: synth
+      verifier: exec
+      open: paper
+      mirrors: [terminal-bench]
+      caveat: 无数值、无发布；与 Terminal-Bench 的对应为类比；判分方式笔记未写明
+
+- subdomain: coding.build
+  pipelines:
+    - id: programgen
+      name: ProgramGen
+      org: Lego-X
+      date: 2026-12
+      url: https://arxiv.org/abs/2612.03336
+      desc: 真实仓库改造成从零构建环境，正向按 ≥600 词 spec 实现（Python），逆向只靠查询参考二进制重写（Go/Rust/C/C++）
+      artifact: env
+      source: mined
+      verifier: exec
+      open: full
+      scale: 处理 9.8 万正向 + 8.8 万逆向仓库（产出率 6.0%/9.2%）→ 6,122 个环境（正向 2,142 / 逆向 3,980，5,931 个已验证）；2,585 条轨迹
+      gate: 正向要求仓库 ≥20 测试、参考通过率 ≥90%、行覆盖 ≥50%，critic 检查 spec 覆盖被测接口；逆向每个测试须过 2 次参考运行并拒绝 8 个固定 dummy 程序，≥200 测试覆盖 ≥8 类行为；离线重放判分器并检查隔离
+      evidence: Qwen3.8-27B NL2Repo 39.3→46.6、ProgramBench 48.0→61.0、DeepSWE 41.6→60.2、TB2.1 60.7→70.8、SWE-bench Pro V2 Hard 76.5→84.3
+      mirrors: [programbench, nl2repo, deepswe, swe-bench-pro, terminal-bench]
+      caveat: 2026-12 刚发布；无显式难度旋钮；每个接收环境约 190 万–730 万 token；Apache-2.0，Harbor 格式
+    - id: repofactory
+      name: RepoFactory + Environment Evolution Loop
+      date: 2026-11
+      url: https://arxiv.org/abs/2611.21152
+      desc: 把真实仓库转成“按语言 spec 构建完整项目”的环境，训练前用代理信号演化环境
+      artifact: env
+      source: mined
+      verifier: exec
+      open: paper
+      scale: 10,159 个环境，17 个软件领域
+      knob: 演化环境以最大化 有效性×结构耦合×实现范围 的乘积目标
+      evidence: Qwen3.5-35B-A3B（RepoHorizen）NL2Repo-Bench +22.6（无演化 +17.5）；5 个长程基准平均 +8.5
+      mirrors: [nl2repo]
+      caveat: 无代码/数据链接；判分方式笔记未写明
+    - id: programgym
+      name: ProgramGym (Program-Env)
+      org: 厦门大学（未核实）
+      date: 2026-10
+      url: https://arxiv.org/abs/2610.13395
+      desc: 从已有仓库构建 C/C++/Go/Rust 程序复刻环境，反馈循环修复沙箱构建并改进黑盒测试
+      artifact: env
+      source: mined
+      verifier: exec
+      open: paper
+      scale: 1,648 个环境（C/C++/Go/Rust）
+      gate: 反馈循环修复构建、改进黑盒测试
+      evidence: ProgramBench SFT 34.87→42.84；Program-Agent 工作流 55.71–56.25
+      mirrors: [programbench]
+      caveat: 仅称“将发布”
+    - id: denovoswe
+      name: DeNovoSWE
+      date: 2026-06
+      url: https://arxiv.org/abs/2606.10728
+      desc: 沙箱 agent 工作流分治生成“文档→整仓”实例，critic 修复，按难度过滤轨迹
+      artifact: env
+      source: mined
+      verifier: exec
+      open: paper
+      scale: 4,818 个实例
+      knob: 难度感知轨迹过滤
+      evidence: Qwen3-30B-A3B BeyondSWE-Doc2Repo 5.8→47.2
+      mirrors: [nl2repo]
+      caveat: 与 Scale-SWE 同组；实例来源与验证细节摘要未给出；无发布链接
+    - id: mindforge
+      name: MindForge
+      org: Queen's U.（未核实）
+      date: 2026-07
+      url: https://arxiv.org/abs/2607.27146
+      desc: 把开源 CLI 程序做成只暴露编译后参考二进制与文档的无源码环境，仓库与 ProgramBench 不相交
+      artifact: env
+      source: mined
+      verifier: exec
+      open: paper
+      evidence: Qwen3.6-27B ProgramBench 37.98→49.51；DeepSWE +14.16、NL2Repo +10.70、Verified +5.04、Pro +5.93、Multilingual +5.22
+      mirrors: [programbench, deepswe, nl2repo, swe-bench-verified, swe-bench-pro, swe-bench-multilingual]
+      caveat: 无发布链接；规模未给出；教师为 GLM-5.2
+    - id: swe-playground
+      name: SWE-Playground
+      org: CMU（未核实）
+      date: 2025-12
+      url: https://arxiv.org/abs/2512.12216
+      desc: 不依赖 GitHub，由 LLM 与 agent 从零生成项目和任务（含用单测复现 issue、实现库）
+      artifact: env
+      source: synth
+      verifier: exec
+      open: paper
+      evidence: 以显著更少轨迹在 3 个基准上取得相当表现
+      mirrors: [nl2repo]
+      caveat: 摘要页证据单薄，无规模与发布链接；与 NL2Repo 的对应为类比
+    - id: nl2repo-bench-toolkit
+      name: NL2Repo-Bench
+      org: M-A-P（未核实）
+      date: 2025-12
+      url: https://github.com/multimodal-art-projection/NL2RepoBench
+      desc: 空工作区加一份需求文档，产出可安装 Python 库并通过上游 pytest；数据、Docker 环境与工具包开放
+      artifact: eval
+      source: mined
+      verifier: exec
+      open: full
+      scale: 104 任务，9 类
+      mirrors: [nl2repo]
+      caveat: 仅 Python
+
+- subdomain: coding.web
+  pipelines:
+    - id: artifactsbench
+      name: ArtifactsBench
+      org: Tencent Hunyuan（未核实）
+      date: 2025-07
+      url: https://arxiv.org/abs/2507.04952
+      desc: 渲染每个产物并截取时序截图，MLLM 评审结合截图与代码按逐题 checklist 打分，可作离线评审器
+      artifact: eval
+      source: human
+      verifier: rubric
+      open: full
+      scale: 1,825 任务
+      evidence: 与 WebDev Arena 排名一致性 94.4%；与人类专家成对一致率 >90%
+      mirrors: [code-arena-webdev, designarena]
+      caveat: 是评审器而非训练数据；任务来源笔记未写明
+    - id: webdev-arena-preference-10k
+      name: WebDev Arena preference-10k
+      org: LMArena
+      date: '2025'
+      url: https://huggingface.co/datasets/lmarena-ai/webdev-arena-preference-10k
+      desc: web.lmarena.ai 上的真实匿名对战，含提示、两个模型的代码回答与人类投票
+      artifact: traj
+      source: mined
+      verifier: pref
+      open: data
+      scale: 约 1.05 万场对战（采自 2024-12 至 2025-01）
+      evidence: 真实人类投票
+      mirrors: [code-arena-webdev]
+      caveat: 自定义许可，可研究与商用但禁止再分发；模型旧、规模小
+    - id: webgen-instruct
+      name: WebGen-Bench / WebGen-Instruct + WebGen-Agent
+      org: CUHK MMLab（未核实）
+      date: 2025-05
+      url: https://arxiv.org/abs/2505.03733
+      desc: 网站生成指令集与迭代 agent，VLM 截图评分加 GUI-agent 测试分既用于回溯，也作 Step-GRPO 逐步奖励
+      artifact: rl
+      source: synth
+      verifier: rubric
+      open: data
+      scale: 6,667 条指令（未核实，来自 awesome 列表）
+      evidence: Qwen2.5-Coder-7B WebGen-Bench 准确率 38.9→45.4；Claude-3.5-Sonnet + agent 26.4→51.9
+      mirrors: [code-arena-webdev, vibe-code-bench]
+      caveat: VLM 判分可被 hack；agent 代码摘要页未给链接；指令来源笔记未写明；与 Vibe Code Bench 的对应为类比
+    - id: ui2code-n
+      name: UI2Code^N
+      org: Zhipu/THU（未核实）
+      date: 2025-11
+      url: https://arxiv.org/abs/2511.08195
+      desc: CPT+SFT+RL 配方与 9B 模型，交互式视觉优化循环，RVPO 对渲染候选做相对排序而非绝对打分
+      artifact: tool
+      source: synth
+      verifier: pref
+      open: code
+      evidence: 自称在 UI 起稿、润色与编辑上 SOTA
+      mirrors: [designarena]
+      caveat: 数据规模未知；仅开放代码与模型
+    - id: vincicoder
+      name: VinciCoder
+      org: Meituan（未核实）
+      date: 2025-11
+      url: https://arxiv.org/abs/2511.00391
+      desc: 直接生成对加视觉反馈精炼任务做 SFT，ViRL 以渲染图与目标图的多尺度 patch 相似度为奖励
+      artifact: traj
+      source: synth
+      verifier: match
+      open: full
+      scale: 160 万 SFT（130 万直接生成对 + 30 万视觉反馈精炼任务）
+      mirrors: [designarena]
+      caveat: 图像→代码，非开放式设计；摘要未列评测基准；数据构建来源笔记未写明
+    - id: webcoder
+      name: WebCoder / Webdev-World
+      org: Zhipu/THU（未核实）
+      date: 2026-10
+      url: https://arxiv.org/abs/2610.23104
+      desc: 可执行 Web 开发 RL 环境（代码编辑、运行应用、浏览器检查、技能），独立 verifier 按需求给终版应用打分
+      artifact: env
+      source: synth
+      verifier: rubric
+      open: paper
+      evidence: WebCoder-27B Webdev-Bench 64.8→72.8（Opus-4.8 65.1）；Vision2Web 41.1→62.4
+      mirrors: [code-arena-webdev, vibe-code-bench]
+      caveat: 仅项目页，发布不明；任务来源与 verifier 类型笔记未写明
+    - id: webvibe-32k
+      name: WebVibe-32K
+      org: Tencent/Shanghai AI Lab（未核实）
+      date: 2026-11
+      url: https://arxiv.org/abs/2611.34292
+      desc: Y→X 逆向合成，先在浏览器验证跨页与页内交互，再从回放确认的状态推导多模态 spec，附执行契约
+      artifact: traj
+      source: reverse
+      verifier: exec
+      open: paper
+      scale: 31,542 个站点
+      gate: 只用回放确认的状态
+      evidence: InteractiveCoder-9B Vision2Web L2 功能分 20.2→55.2
+      mirrors: [code-arena-webdev]
+      caveat: 未发布
+    - id: interwebcoder
+      name: InterWebCoder
+      org: CUHK（未核实）
+      date: 2026-10
+      url: https://arxiv.org/abs/2610.28610
+      desc: 记录真实交互轨迹，合成自包含页面与测试脚本并按归因修复失败；奖励为测试通过率加状态级视觉相似度
+      artifact: env
+      source: reverse
+      verifier: exec
+      open: paper
+      scale: 2,058 任务 → 1,736 个验证
+      gate: 失败归因修复
+      evidence: 9B IWR-Bench 48.54、Vision2Web 48.42；奖励延迟比 MLLM 评审低 97% 以上
+      mirrors: [code-arena-webdev]
+      caveat: 未发布
+    - id: webgrader
+      name: WebGrader
+      date: 2026-08
+      url: https://arxiv.org/abs/2608.06474
+      desc: 从每个需求导出可执行 Flow Contract，在真实浏览器中运行并收集视觉、DOM、响应与持久状态证据
+      artifact: tool
+      source: synth
+      verifier: exec
+      open: paper
+      gate: 离线循环发现 verifier 技能后冻结
+      evidence: 8B WebGen-Bench 功能分 52.01%（较外观+脚本奖励 +7.88）
+      mirrors: [vibe-code-bench]
+      caveat: 未发布
+
+- subdomain: coding.competitive
+  pipelines:
+    - id: x-coder
+      name: X-Coder
+      org: Tsinghua + MSR
+      date: 2026-01
+      url: https://arxiv.org/abs/2601.06953
+      desc: 从 1 万个 TACO 片段抽特征并广度/深度演化，两阶段生成 CF/LeetCode/AtCoder 风格题目、解与测试
+      artifact: rl
+      source: synth
+      verifier: exec
+      open: full
+      scale: 20 万 SFT + 4 万 RL
+      gate: 8 个解多数投票标注输出（TACO 上准确 94.7%）；GPT-5-high 代理求解器剔除零通过任务（约 36.9%）
+      knob: 代理求解器难度过滤；测试按难度加权
+      evidence: X-Coder-14B LCB v5 67.5 / v6 63.4（avg@8）；Codeforces 48.3
+      mirrors: [livecodebench, codeforces]
+      caveat: 合成分布可能偏离真实竞赛
+    - id: autocode
+      name: AutoCode
+      org: LiveCodeBench Pro 团队（未核实）
+      date: 2025-09
+      url: https://arxiv.org/abs/2510.12803
+      desc: LLM 出题管线，对 rating <2200 的种子题生成新变体，参考解与暴力解交叉校验，多轮验证题面与测试
+      artifact: rl
+      source: evolved
+      verifier: exec
+      open: paper
+      gate: 参考解与暴力解交叉校验过滤畸形题；题面与测试多轮验证
+      knob: 以 rating <2200 的种子题为起点生成变体
+      evidence: 测试集与官方判定约 99% 一致（HardTests <81%）；特级大师评定新题达比赛水准
+      mirrors: [codeforces, livecodebench]
+      caveat: LLM 倾向重组已知算法；仅见项目页，代码与数据发布未写明
+    - id: rstar-coder
+      name: rStar-Coder
+      org: Microsoft Research Asia（未核实）
+      date: 2025-05
+      url: https://arxiv.org/abs/2505.21297
+      desc: 由种子题与 oracle 解生成新的可解题，三步生成测试输入，互验证标注输出，配长 CoT 解
+      artifact: rl
+      source: evolved
+      verifier: exec
+      open: code
+      scale: 41.8 万题，58 万个解
+      gate: 三步测试输入生成；互验证输出标注
+      evidence: LCB Qwen2.5-7B 17.4→57.3、14B 23.3→62.5；USACO 7B 16.15%
+      mirrors: [livecodebench]
+      caveat: 笔记只给 GitHub 链接，数据是否发布未写明
+    - id: opencodereasoning
+      name: OpenCodeReasoning / OCR-II
+      org: NVIDIA（未核实）
+      date: 2025-04
+      url: https://arxiv.org/abs/2504.01943
+      desc: 蒸馏推理 SFT 数据，OCR-II 为题-解-批判三元组，两阶段 SFT（先生成、再生成+批判），扩展 LCB 到 C++
+      artifact: traj
+      source: synth
+      verifier: exec
+      open: data
+      scale: OCR-II 250 万三元组 / 约 3.5 万题（OCR-I 约 73.6 万，据 X-Coder 表 1）
+      evidence: 与最佳开源蒸馏模型持平或更好（摘要）
+      mirrors: [livecodebench]
+      caveat: 蒸馏数据，无新题；HF 开放状态来自记忆（未核实）；判分方式笔记未写明
+    - id: codecontests-o
+      name: CodeContests-O
+      org: USTC（未核实）
+      date: 2026-01
+      url: https://arxiv.org/abs/2601.13682
+      desc: 为 CodeContests 重生成测试，用已知正确与错误解运行测试，把失败反馈回生成器提升保真度与区分度
+      artifact: rl
+      source: synth
+      verifier: exec
+      open: full
+      scale: 在约 1.1×10^7 份解上评估
+      gate: 用已知正确/错误解检验测试
+      evidence: TPR 89.37 / TNR 90.89（较 CodeContests+ +9.37）；Qwen2.5-7B LCB +9.52%
+      mirrors: [livecodebench, codeforces]
+      caveat: 前作 CodeContests+（ByteDance Seed，2025-06，以 172 万标注提交验证）据称同质化
+    - id: open-r1-codeforces
+      name: open-r1/codeforces
+      org: Hugging Face
+      date: '2025'
+      url: https://huggingface.co/datasets/open-r1/codeforces
+      desc: Codeforces 题目加重生成测试，公开测试被截断时补测试，按与正确人类解的一致性过滤
+      artifact: rl
+      source: mined
+      verifier: exec
+      open: data
+      gate: 新测试须与正确人类解一致
+      evidence: 被开源 R1 复现广泛使用
+      mirrors: [codeforces]
+      caveat: 最后更新于 2025-05；规模未核实
+    - id: livecodebench-pro
+      name: LiveCodeBench Pro
+      date: 2025-06
+      url: https://arxiv.org/abs/2506.11928
+      desc: 持续收录新的 Codeforces/ICPC/IOI 题目，奥赛奖牌得主标注算法标签并剖析失败
+      artifact: eval
+      source: mined
+      verifier: exec
+      open: data
+      knob: 持续更新新题
+      mirrors: [codeforces, livecodebench]
+      caveat: 开放形式仅见网站 livecodebenchpro.com；判分方式笔记未写明
+
+- subdomain: coding.function
+  pipelines:
+    - id: kodcode
+      name: KodCode
+      date: 2025-03
+      url: https://arxiv.org/abs/2503.02951
+      desc: 合成题目→生成解与单测→自验证（难题追加尝试），题目改写为多种格式，R1 回答经测试拒绝采样
+      artifact: rl
+      source: synth
+      verifier: exec
+      open: data
+      scale: 44.7 万三元组（未核实）
+      gate: 自验证；测试拒绝采样
+      evidence: HumanEval(+)、MBPP(+)、BigCodeBench、LCB 上 SOTA，超过 Qwen2.5-Coder-32B-Instruct
+      mirrors: [humaneval, bigcodebench]
+      caveat: 开放形式笔记未写明
+    - id: acecoder
+      name: AceCoder
+      org: TIGER-Lab（未核实）
+      date: 2025-02
+      url: https://arxiv.org/abs/2502.01718
+      desc: 从已有代码数据合成（题目, 测试）对，按通过率构造偏好对训练 Bradley-Terry 奖励模型，并做测试通过 RL
+      artifact: rl
+      source: synth
+      verifier: exec
+      open: data
+      evidence: 从 Qwen2.5-Coder-base 做 R1 式 RL 80 步，HumanEval+ +25%、MBPP+ +6%
+      mirrors: [humaneval, bigcodebench]
+      caveat: 规模摘要未给；开放形式笔记未写明
+    - id: selfcodealign
+      name: SelfCodeAlign
+      date: 2024-10
+      url: https://arxiv.org/abs/2410.24198
+      desc: 种子片段→概念→新任务→多个带测试回答→沙箱验证，全程同一模型自对齐，不蒸馏
+      artifact: traj
+      source: synth
+      verifier: exec
+      open: data
+      scale: 7.4 万（CodeQwen1.5-7B）
+      gate: 沙箱执行验证
+      evidence: HumanEval+ 67.1；StarCoder2-Instruct 的基础
+      mirrors: [humaneval]
+      caveat: 开放形式笔记未写明
+    - id: opencodeinstruct
+      name: OpenCodeInstruct
+      org: NVIDIA（未核实）
+      date: 2025-04
+      url: https://arxiv.org/abs/2504.04030
+      desc: 每条样本含题目、解、测试、执行反馈与 LLM 质量评估的大规模代码指令数据
+      artifact: traj
+      source: synth
+      verifier: exec
+      open: data
+      scale: 500 万
+      evidence: HumanEval、MBPP、LCB、BigCodeBench 均有提升（摘要为定性描述）
+      mirrors: [humaneval, bigcodebench]
+      caveat: 开放形式笔记未写明

@@ -1,0 +1,3418 @@
+{
+ "source": "https://github.com/Prism-Shadow/AutoBench-Knowledge-Base",
+ "fetched": "2026-12-08",
+ "notes": {
+  "builder": [
+   "agent-world-model",
+   "agentdojo",
+   "agenticrl-bench",
+   "autoautoresearch",
+   "autobenchmark-meta-ram",
+   "bankertoolbench",
+   "benchharness",
+   "benchmarks-last-exam",
+   "bizfinbench-v2",
+   "browsecomp-plus",
+   "coworkenv",
+   "dacomp-da",
+   "data-taste-datumwell",
+   "datascibench",
+   "deepsearchqa",
+   "dsbench-da",
+   "embodied-first-exam",
+   "envaudit",
+   "envopt",
+   "evocowork",
+   "finmathbench",
+   "flashinfer-bench",
+   "freshstack",
+   "frontiercode-2",
+   "frontiercowork",
+   "frontierphysics",
+   "gbench",
+   "gdpx",
+   "kernelbench",
+   "mediastormbench-cameralog",
+   "metabench",
+   "mimotable",
+   "multikernelbench",
+   "nemo-data-designer",
+   "odcv-bench",
+   "omegause-officeval",
+   "openmathreasoning",
+   "openthoughts3",
+   "or-bench",
+   "ras-eval",
+   "recipe-runtime-env-synthesis",
+   "recursive-automated-ai-research",
+   "redteamcua",
+   "rsibench-infra",
+   "scientific-taste",
+   "soft-sverl",
+   "sol-execbench",
+   "spade",
+   "specengineeringbench",
+   "spreadsheetbench-2",
+   "swe-cowork",
+   "swe-craft",
+   "swe-gym",
+   "swe-smith",
+   "tableagent-bench",
+   "tablebench",
+   "terminal-bench-trajectory-guide",
+   "tracedance",
+   "tritonbench",
+   "tsrbench",
+   "verifierbench",
+   "vidore-v3",
+   "widesearch"
+  ],
+  "judge": [
+   "agent-world-model",
+   "agentdojo",
+   "agenticrl-bench",
+   "autoautoresearch",
+   "autobenchmark-meta-ram",
+   "bankertoolbench",
+   "benchharness",
+   "benchmarks-last-exam",
+   "bizfinbench-v2",
+   "browsecomp-plus",
+   "coworkenv",
+   "dacomp-da",
+   "data-taste-datumwell",
+   "datascibench",
+   "deepsearchqa",
+   "dsbench-da",
+   "embodied-first-exam",
+   "envaudit",
+   "envopt",
+   "evalopt",
+   "evocowork",
+   "finmathbench",
+   "flashinfer-bench",
+   "freshstack",
+   "frontiercode-2",
+   "frontiercowork",
+   "frontierphysics",
+   "gbench",
+   "gdpx",
+   "kernelbench",
+   "mediastormbench-cameralog",
+   "metabench",
+   "mimotable",
+   "multikernelbench",
+   "nemo-data-designer",
+   "odcv-bench",
+   "omegause-officeval",
+   "openmathreasoning",
+   "openthoughts3",
+   "or-bench",
+   "ras-eval",
+   "recursive-automated-ai-research",
+   "redteamcua",
+   "rsibench-infra",
+   "scientific-taste",
+   "soft-sverl",
+   "sol-execbench",
+   "spade",
+   "specengineeringbench",
+   "spreadsheetbench-2",
+   "swe-cowork",
+   "swe-craft",
+   "swe-gym",
+   "swe-smith",
+   "tableagent-bench",
+   "tablebench",
+   "terminal-bench-trajectory-guide",
+   "tracedance",
+   "tritonbench",
+   "tsrbench",
+   "verifierbench",
+   "vidore-v3",
+   "widesearch"
+  ]
+ },
+ "rows": [
+  {
+   "table": "01-finance-benchmark",
+   "num": 1,
+   "name": "BizFinBench.v2",
+   "paper": [
+    "https://arxiv.org/abs/2601.06401"
+   ],
+   "blog": [
+    "https://hithink-research.github.io/BizFinBench.v2/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/HiThink-Research/BizFinBench.v2"
+   ],
+   "gh": [
+    "https://github.com/HiThink-Research/BizFinBench.v2"
+   ],
+   "contributor": "Late1y Zhang",
+   "notes": "同花顺HiThink Research与上海财经大学团队，2026年发布。28,860条中英问答，覆盖信息溯源、多轮理解、财务计算、事件逻辑、财报分析等，另有在线资产配置。采用规则指标，提供本地及API评测入口，可为AutoBench的业务分类和可验证评分提供参考。数据标记CC BY-NC 4.0并附研究用途说明；多业务覆盖不等于每题贯穿完整工作流。"
+  },
+  {
+   "table": "01-finance-benchmark",
+   "num": 2,
+   "name": "FinMathBench",
+   "paper": [
+    "https://doi.org/10.1609/aaai.v40i37.40358"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/ant-research/FinMathBench"
+   ],
+   "contributor": "Late1y Zhang",
+   "notes": "ant-research发布的金融数学benchmark相关生成工具。提供公式库、参数随机化、单/多公式组合、约束及可计算性验证，输出问题与答案。适合AutoBench借鉴公式驱动生成和参考答案构建。已核实Java生成器、公式Excel和样例入口；不将其等同于已验证的全量论文数据及完整评测框架。"
+  },
+  {
+   "table": "01-finance-benchmark",
+   "num": 3,
+   "name": "BankerToolBench",
+   "paper": [
+    "https://arxiv.org/abs/2604.11304"
+   ],
+   "blog": [
+    "https://joinhandshake.com/research/benchmarks/bankertool-bench/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench"
+   ],
+   "gh": [
+    "https://github.com/Handshake-AI-Research/bankertoolbench"
+   ],
+   "contributor": "Late1y Zhang",
+   "notes": "Handshake AI与502位投行从业者合作构建；不代表参与者所在银行官方发布。当前v1.1有100项端到端投行任务，交付Excel模型、演示文稿和报告。公开工具数据、Harbor适配与专家rubric，适合参考完整业务任务和交付物验证；评分仍依赖模型裁判，非纯规则。论文结果为v1.0，应固定版本；需Docker、模型API及较大磁盘空间。"
+  },
+  {
+   "table": "04-data-analysis-benchmark",
+   "num": 1,
+   "name": "DSBench-DA",
+   "paper": [
+    "https://arxiv.org/abs/2409.07703"
+   ],
+   "blog": [
+    "https://liqiangjing.github.io/dsbench.github.io/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/liqiang888/DSBench"
+   ],
+   "gh": [
+    "https://github.com/LiqiangJing/DSBench"
+   ],
+   "contributor": "潘长在",
+   "notes": "DSBench 被 [OpenAI ChatGPT agent 发布评测](https://openai.com/index/introducing-chatgpt-agent/)采用，此处收录其数据分析（DA）子集。"
+  },
+  {
+   "table": "04-data-analysis-benchmark",
+   "num": 2,
+   "name": "DAComp-DA",
+   "paper": [
+    "https://arxiv.org/abs/2512.04324"
+   ],
+   "blog": [
+    "https://da-comp.github.io/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/DAComp/dacomp-da"
+   ],
+   "gh": [
+    "https://github.com/ByteDance-Seed/DAComp"
+   ],
+   "contributor": "潘长在",
+   "notes": "字节跳动 Seed 团队发布，此处收录其数据分析（DA）子集。"
+  },
+  {
+   "table": "04-data-analysis-benchmark",
+   "num": 3,
+   "name": "DataSciBench",
+   "paper": [
+    "https://arxiv.org/abs/2502.13897"
+   ],
+   "blog": [
+    "https://datascibench.github.io/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/zd21/DataSciBench"
+   ],
+   "gh": [
+    "https://github.com/THUDM/DataSciBench"
+   ],
+   "contributor": "潘长在",
+   "notes": "清华、智谱、UC Berkeley、Caltech 等知名高校与产业团队联合发布。"
+  },
+  {
+   "table": "04-data-analysis-benchmark",
+   "num": 4,
+   "name": "TSRBench",
+   "paper": [
+    "https://arxiv.org/abs/2601.18744"
+   ],
+   "blog": [
+    "https://tsrbench.github.io/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/umd-zhou-lab/TSRBench"
+   ],
+   "gh": [
+    "https://github.com/tianyi-lab/TSRBench"
+   ],
+   "contributor": "潘长在",
+   "notes": "UMD、UIUC、UCSD、MBZUAI 等高校团队联合发布。"
+  },
+  {
+   "table": "05-table-qa-benchmark",
+   "num": 1,
+   "name": "TableBench",
+   "paper": [
+    "https://arxiv.org/abs/2408.09174"
+   ],
+   "blog": [
+    "https://tablebench.github.io/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/Multilingual-Multimodal-NLP/TableBench"
+   ],
+   "gh": [
+    "https://github.com/TableBench/TableBench"
+   ],
+   "contributor": "潘长在",
+   "notes": "被阿里 [Qwen2.5-Coder 技术报告](https://arxiv.org/html/2409.12186#S7.SS6)用于表格理解评测。"
+  },
+  {
+   "table": "05-table-qa-benchmark",
+   "num": 2,
+   "name": "SpreadsheetBench 2",
+   "paper": [
+    "https://arxiv.org/abs/2606.29955"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2"
+   ],
+   "gh": [
+    "https://github.com/RUCKBReasoning/SpreadsheetBench-2"
+   ],
+   "contributor": "潘长在",
+   "notes": "被 [Kimi K3 发布评测](https://www.kimi.com/en/blog/kimi-k3)采用。"
+  },
+  {
+   "table": "05-table-qa-benchmark",
+   "num": 3,
+   "name": "TableAgent-Bench",
+   "paper": [
+    "https://proceedings.mlr.press/v306/huang26cf.html"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/201983290498/TableAgentBench"
+   ],
+   "contributor": "潘长在",
+   "notes": "发表于 ICML 2026，补充多轮交互式表格问答评测。"
+  },
+  {
+   "table": "05-table-qa-benchmark",
+   "num": 4,
+   "name": "MiMoTable",
+   "paper": [
+    "https://arxiv.org/abs/2412.11711"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/jasonNLP/MiMoTable"
+   ],
+   "contributor": "潘长在",
+   "notes": "腾讯混元团队发布。"
+  },
+  {
+   "table": "05-table-qa-benchmark",
+   "num": 5,
+   "name": "Finch (FinWorkBench)",
+   "paper": [
+    "https://aclanthology.org/2026.findings-acl.523/",
+    "https://arxiv.org/abs/2512.13168"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/FinWorkBench/Finch"
+   ],
+   "gh": [
+    "https://github.com/FinWorkBench/Finch"
+   ],
+   "contributor": "李东芫",
+   "notes": "Microsoft 与 Hugging Face 等联合发布（ACL 2026 Findings），用于评测 GPT-5.1 / Claude 4.5 / Gemini 3 / Qwen3 Max 等前沿模型；真实企业财务会计工作空间（Enron、世界银行、投行报表，172 个长程工作流），覆盖跨电子表格、邮件、PDF 与图表的长程企业 Agent 工作流。"
+  },
+  {
+   "table": "05-table-qa-benchmark",
+   "num": 6,
+   "name": "HiTab",
+   "paper": [
+    "https://aclanthology.org/2022.acl-long.78/",
+    "https://arxiv.org/abs/2108.06712"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/kasnerz/hitab"
+   ],
+   "gh": [
+    "https://github.com/microsoft/HiTab"
+   ],
+   "contributor": "李东芫",
+   "notes": "Microsoft Research（微软亚洲研究院）与上海交大发布（ACL 2022），层级表理解高引用经典基准；政府统计报告与百科跨 28 领域（3,597 张层级表、10,672 条公开 QA），覆盖多层嵌套表头、合并单元格与数值聚合推理工作流。"
+  },
+  {
+   "table": "05-table-qa-benchmark",
+   "num": 7,
+   "name": "T²-RAGBench",
+   "paper": [
+    "https://aclanthology.org/2026.eacl-long.8/",
+    "https://arxiv.org/abs/2506.12071"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/G4KMU/t2-ragbench"
+   ],
+   "gh": [
+    "https://github.com/uhh-hcds/g4kmu-paper"
+   ],
+   "contributor": "李东芫",
+   "notes": "汉堡大学等发布（EACL 2026），HF 直接公开；7,318 份真实金融财报 PDF、23,088 条去上下文独立 QA 与证据标注，覆盖端到端文本 + 表格混合 RAG 召回与跨表文数值推理工作流。"
+  },
+  {
+   "table": "05-table-qa-benchmark",
+   "num": 8,
+   "name": "DABstep",
+   "paper": [
+    "https://arxiv.org/abs/2506.23719"
+   ],
+   "blog": [
+    "https://huggingface.co/blog/dabstep"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/adyen/DABstep",
+    "https://huggingface.co/spaces/adyen/DABstep"
+   ],
+   "gh": [],
+   "contributor": "李东芫",
+   "notes": "Hugging Face 与 Adyen 联合发布并维护官方榜单，被 Google DS-STAR 等主流 Data Agent 评测采用；真实金融支付与风控数据（CSV/JSON + Markdown 业务手册，450+ 题），覆盖非结构化业务规则文档 RAG 与多表 Python 代码沙箱多步数据分析 Agent 工作流。"
+  },
+  {
+   "table": "05-table-qa-benchmark",
+   "num": 9,
+   "name": "OTT-QA",
+   "paper": [
+    "https://arxiv.org/abs/2010.10439"
+   ],
+   "blog": [
+    "https://ott-qa.github.io/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/target-benchmark"
+   ],
+   "gh": [
+    "https://github.com/wenhuchen/OTT-QA"
+   ],
+   "contributor": "李东芫",
+   "notes": "UCSB 与 Google Research 学者发布（ICLR 2021），开放域 Table+Text RAG 高引用经典工作；百科全领域 40 万+ 表格与 500 万+ 段落开放语料，覆盖大规模候选库表级召回与跨表文多跳检索问答工作流。"
+  },
+  {
+   "table": "06-code-benchmark",
+   "num": 1,
+   "name": "SpecEngineeringBench",
+   "paper": [
+    "https://arxiv.org/abs/2611.32973"
+   ],
+   "blog": [
+    "https://tokenwave-ai.github.io/SpecEngineeringBench-Page/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/Tokenwave-AI/SpecEngineeringBench"
+   ],
+   "gh": [
+    "https://github.com/TokenWave-AI/SpecEngineeringBench"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总"
+  },
+  {
+   "table": "06-code-benchmark",
+   "num": 2,
+   "name": "SWE-Gym: Training Software Engineering Agents and Verifiers with SWE-Gym",
+   "paper": [
+    "https://arxiv.org/abs/2412.21139"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/SWE-Gym"
+   ],
+   "gh": [
+    "https://github.com/SWE-Gym/SWE-Gym"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总（ICML 2025）"
+  },
+  {
+   "table": "06-code-benchmark",
+   "num": 3,
+   "name": "FrontierCode 2.0",
+   "paper": [],
+   "blog": [
+    "https://cognition.com/blog/frontier-code-2.0",
+    "https://cognition.com/frontiercode"
+   ],
+   "social": [],
+   "hf": [],
+   "gh": [],
+   "contributor": "周雷竣",
+   "notes": "Cognition 发布的生产级代码可合并性（mergeability）基准第 2 代（132 题，任务私密防污染），由 20+ 开源维护者手工构建，强化 Thoroughness 与安全/性能优化覆盖，并结合 Blocker 门控、reverse-classical、mutagent 自适应测试与联网反作弊扫描。"
+  },
+  {
+   "table": "06-code-benchmark",
+   "num": 4,
+   "name": "SWE-bench Pro V2",
+   "paper": [
+    "https://arxiv.org/abs/2610.24206"
+   ],
+   "blog": [
+    "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro"
+   ],
+   "gh": [
+    "https://github.com/scaleapi/SWE-bench_Pro-os"
+   ],
+   "contributor": "ussumer",
+   "notes": "Scale AI 于 2025 年发布原版，2026 年与 Reflection 推出 V2。智能体根据仓库 Issue 提交补丁，评测方限制联网并在干净容器中复测。V2 公开集含 642 题，榜单另报其中 HARD-51 的解决率。[V2 榜单](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2) · **引用** [585](https://openalex.org/W4415252687)（原版论文） · **577 Star**"
+  },
+  {
+   "table": "06-code-benchmark",
+   "num": 5,
+   "name": "Terminal-Bench 4.0 / 4.1",
+   "paper": [
+    "https://arxiv.org/abs/2601.11868"
+   ],
+   "blog": [
+    "https://www.tbench.ai/news/terminal-bench-4-0",
+    "https://www.tbench.ai/news/terminal-bench-4-1"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/harborframework/terminal-bench"
+   ],
+   "gh": [
+    "https://github.com/harbor-framework/terminal-bench"
+   ],
+   "contributor": "ussumer",
+   "notes": "斯坦福大学与 Laude Institute 联合发起。4.0 版含 66 项 Linux 终端任务，涵盖软件构建、科学计算和多容器操作，按容器最终状态判定是否完成。榜单同时列出模型与智能体框架，比较时需对齐任务版本。[版本说明](https://www.tbench.ai/news/terminal-bench-4-0) · [官方榜单](https://www.tbench.ai/) · **引用** [765](https://openalex.org/W7125193990)（2.0 论文） · **1183 Star**"
+  },
+  {
+   "table": "06-code-benchmark",
+   "num": 6,
+   "name": "LiveCodeBench Pro",
+   "paper": [
+    "https://arxiv.org/abs/2506.11928"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro"
+   ],
+   "gh": [
+    "https://github.com/GavinZhengOI/LiveCodeBench-Pro"
+   ],
+   "contributor": "ussumer",
+   "notes": "普林斯顿大学、纽约大学等团队与信息学奥赛奖牌得主合作，2025 年公开。模型在 Codeforces、ICPC 和 IOI 题目上提交程序，以测试用例判分。作者将成绩换算为可与人类选手比较的 Elo，并标注每题所需的算法知识、实现技巧和关键观察。 · **引用** [92](https://openalex.org/W4415069677)（论文） · **178 Star**"
+  },
+  {
+   "table": "06-code-benchmark",
+   "num": 7,
+   "name": "SWE-bench-Live",
+   "paper": [
+    "https://arxiv.org/abs/2505.23419"
+   ],
+   "blog": [
+    "https://swe-bench-live.github.io/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/SWE-bench-Live/SWE-bench-Live"
+   ],
+   "gh": [
+    "https://github.com/microsoft/SWE-bench-Live"
+   ],
+   "contributor": "ussumer",
+   "notes": "微软研究院等于 2025 年公开。首批 1,319 个 Python 仓库任务取自真实 GitHub Issue，每题配有可复现的运行环境和补丁测试。项目持续加入新题，可按模型训练截止日期选取后续发布的任务，报告解决率。[作者榜单](https://swe-bench-live.github.io/) · **引用** [209](https://openalex.org/W4414887410)（论文） · **266 Star**"
+  },
+  {
+   "table": "06-code-benchmark",
+   "num": 8,
+   "name": "Multi-SWE-bench",
+   "paper": [
+    "https://arxiv.org/abs/2504.02605"
+   ],
+   "blog": [
+    "https://multi-swe-bench.github.io/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/ByteDance-Seed/Multi-SWE-bench"
+   ],
+   "gh": [
+    "https://github.com/multi-swe-bench/multi-swe-bench"
+   ],
+   "contributor": "ussumer",
+   "notes": "字节跳动 Seed 等于 2025 年公开。首版从七种非 Python 语言的仓库中整理出 1,632 个 Issue，要求智能体生成补丁并通过容器内测试，可按语言比较解决率。团队另发布 Multi-SWE-RL 训练集。[作者榜单](https://multi-swe-bench.github.io/) · [训练集](https://huggingface.co/datasets/ByteDance-Seed/Multi-SWE-RL) · **引用** [344](https://openalex.org/W4410313682)（论文） · **367 Star**"
+  },
+  {
+   "table": "06-code-benchmark",
+   "num": 9,
+   "name": "SWE-bench（含 Verified、Multilingual、Multimodal）",
+   "paper": [
+    "https://arxiv.org/abs/2310.06770"
+   ],
+   "blog": [
+    "https://www.swebench.com/multilingual.html"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified"
+   ],
+   "gh": [
+    "https://github.com/swe-bench/SWE-bench"
+   ],
+   "contributor": "ussumer",
+   "notes": "普林斯顿大学与芝加哥大学团队于 2023 年公开。原版含 2,294 个 Python 仓库问题，按补丁能否修复故障并通过回归测试评分。Verified 从中筛选 500 题，Multilingual 扩展编程语言，Multimodal 加入截图等视觉材料。OpenAI 后续审计发现 Verified 部分测试与题意不符。[OpenAI 审计](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) · **引用** [2859](https://openalex.org/W4387561453)（论文） · **6283 Star**"
+  },
+  {
+   "table": "06-code-benchmark",
+   "num": 10,
+   "name": "LiveCodeBench",
+   "paper": [
+    "https://arxiv.org/abs/2403.07974"
+   ],
+   "blog": [
+    "https://livecodebench.github.io/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/livecodebench/code_generation_lite"
+   ],
+   "gh": [
+    "https://github.com/LiveCodeBench/LiveCodeBench"
+   ],
+   "contributor": "ussumer",
+   "notes": "Naman Jain 等于 2024 年公开，从 LeetCode、AtCoder 和 Codeforces 按比赛日期收题。分别评测代码生成、自我修复、代码执行与测试输出预测。DeepSeek-R1 的发布评测使用代码生成任务，并注明题目时间窗。[DeepSeek-R1 报告](https://arxiv.org/abs/2501.12948) · [作者榜单](https://livecodebench.github.io/) · **引用** [2903](https://openalex.org/W4392822190)（论文） · **981 Star**"
+  },
+  {
+   "table": "06-code-benchmark",
+   "num": 11,
+   "name": "BigCodeBench",
+   "paper": [
+    "https://arxiv.org/abs/2406.15877"
+   ],
+   "blog": [
+    "https://huggingface.co/spaces/bigcode/bigcodebench-leaderboard"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/bigcode/bigcodebench"
+   ],
+   "gh": [
+    "https://github.com/bigcode-project/bigcodebench"
+   ],
+   "contributor": "ussumer",
+   "notes": "BigCode 社区于 2024 年公开。1,140 道 Python 任务涉及 139 个库，要求模型根据指令组合多个 API，以单元测试检验功能正确性。作者另列 148 题的 Hard 子集，榜单区分带代码上下文的补全和自然语言指令两种设置。[作者榜单](https://huggingface.co/spaces/bigcode/bigcodebench-leaderboard) · **引用** [903](https://openalex.org/W4400023054)（论文） · **518 Star**"
+  },
+  {
+   "table": "07-cowork-multi-turn-benchmark",
+   "num": 1,
+   "name": "CoworkEnv: Synthesizing Training Environments for Long-Horizon Cowork Agents",
+   "paper": [
+    "https://arxiv.org/abs/2610.24960"
+   ],
+   "blog": [
+    "https://mp.weixin.qq.com/s/eUUznQFbKlY883gPy9aNng?scene=1"
+   ],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/HKUST-KnowComp/CoworkEnv"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总"
+  },
+  {
+   "table": "07-cowork-multi-turn-benchmark",
+   "num": 2,
+   "name": "EvoCowork: A Benchmark for Real-World Office Tasks",
+   "paper": [
+    "https://arxiv.org/abs/2610.14828"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/DeepThinkingZhouLiu/cowork-evolution-benchmark"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总（240 项 PPT/Word/Excel/跨文档任务，含原子 Rubric 与确定性 Judge）"
+  },
+  {
+   "table": "07-cowork-multi-turn-benchmark",
+   "num": 3,
+   "name": "FrontierCowork: Benchmarking LLM Agents at the Frontier of Real-World Professional Work",
+   "paper": [
+    "https://arxiv.org/abs/2611.41685"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/nf202/FrontierCowork"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总（涵盖 Office/沟通/科研/工程/商业/媒体设计 6 大领域共 120 项 Harbor 专业协同任务）"
+  },
+  {
+   "table": "07-cowork-multi-turn-benchmark",
+   "num": 4,
+   "name": "OmegaUse-OfficeVal",
+   "paper": [
+    "https://arxiv.org/abs/2607.27155"
+   ],
+   "blog": [
+    "https://omegause-officeval.github.io/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/baidu-frontier-research/OmegaUse-OfficeVal"
+   ],
+   "gh": [
+    "https://github.com/baidu-frontier-research/OmegaUse-OfficeVal"
+   ],
+   "contributor": "ckd777",
+   "notes": "百度发布的长流程办公评测，包含 100 项经脱敏的真实办公需求，人工完成每项任务平均耗时 2.32 小时。评分程序按细则检查最终交付文件，同时报告按人工工时和任务估价加权的质量得分。"
+  },
+  {
+   "table": "07-cowork-multi-turn-benchmark",
+   "num": 5,
+   "name": "SWE-CoWork: Benchmarking Coding Agents as Digital Employees in Organizations",
+   "paper": [
+    "https://arxiv.org/abs/2611.20218"
+   ],
+   "blog": [
+    "https://tokenwave-ai.github.io/swe-cowork-page"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/Tokenwave-AI/swe-cowork"
+   ],
+   "gh": [
+    "https://github.com/TokenWave-AI/swe-cowork-bench"
+   ],
+   "contributor": "周雷竣",
+   "notes": "TokenWave AI 推出的组织级协同软件工程基准（101 真实仓库、11 语言、12 领域，每题配 26 位规则受控数字同事与看板/文档/聊天/MR/CI 历史，私有 F2P/P2P 测契约并设 Oracle-Spec 成对对照；头部模型 F2P ~63% 但整题通过率不足 8%，31% 自报完成需求实测失败）。"
+  },
+  {
+   "table": "07-cowork-multi-turn-benchmark",
+   "num": 6,
+   "name": "Claw-Eval: Towards Trustworthy Evaluation of Autonomous Agents",
+   "paper": [
+    "https://arxiv.org/abs/2604.06132"
+   ],
+   "blog": [
+    "https://claw-eval.github.io/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/claw-eval/Claw-Eval"
+   ],
+   "gh": [
+    "https://github.com/claw-eval/claw-eval"
+   ],
+   "contributor": "Zhuang Liu",
+   "notes": "300 项人工核验任务，含 38 项模拟用户多轮交互任务，覆盖澄清、工具调用与任务交付；评价任务完成、安全性和多次运行稳健性。"
+  },
+  {
+   "table": "07-cowork-multi-turn-benchmark",
+   "num": 7,
+   "name": "TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks",
+   "paper": [
+    "https://arxiv.org/abs/2412.14161"
+   ],
+   "blog": [
+    "https://the-agent-company.com/"
+   ],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/TheAgentCompany/TheAgentCompany"
+   ],
+   "contributor": "Zhuang Liu",
+   "notes": "175 项模拟公司任务，整合 GitLab、Plane、ownCloud、RocketChat 及数字同事交流，覆盖编程、产品、数据、HR 和财务等工作；通过最终结果与子检查点评分。"
+  },
+  {
+   "table": "07-cowork-multi-turn-benchmark",
+   "num": 8,
+   "name": "τ²-bench: Evaluating Conversational Agents in a Dual-Control Environment",
+   "paper": [
+    "https://arxiv.org/abs/2506.07982"
+   ],
+   "blog": [
+    "https://sierra.ai/blog/benchmarking-agents-in-collaborative-real-world-scenarios"
+   ],
+   "social": [
+    "https://x.com/SierraPlatform/status/1932464265207889974"
+   ],
+   "hf": [],
+   "gh": [
+    "https://github.com/sierra-research/tau2-bench"
+   ],
+   "contributor": "Zhuang Liu",
+   "notes": "在电信环境中，Agent 操作后台工具、用户也可操作设备，双方通过多轮交流协同排障；评测主动追问、指导用户和共享状态下的协调能力。"
+  },
+  {
+   "table": "07-cowork-multi-turn-benchmark",
+   "num": 9,
+   "name": "ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities",
+   "paper": [
+    "https://arxiv.org/abs/2408.04682"
+   ],
+   "blog": [
+    "https://machinelearning.apple.com/research/toolsandbox-stateful-conversational-llm-benchmark"
+   ],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/apple-aiml-research/ToolSandbox"
+   ],
+   "contributor": "Zhuang Liu",
+   "notes": "Apple 提出的有状态工具交互环境，内置用户模拟器，覆盖多轮澄清、工具依赖和信息不足；通过状态快照检查关键里程碑及禁止行为，评价中间过程与最终结果。"
+  },
+  {
+   "table": "07-cowork-multi-turn-benchmark",
+   "num": 10,
+   "name": "The Berkeley Function Calling Leaderboard (BFCL): From Tool Use to Agentic Evaluation of Large Language Models",
+   "paper": [
+    "https://proceedings.mlr.press/v267/patil25a.html"
+   ],
+   "blog": [
+    "https://gorilla.cs.berkeley.edu/blogs/13_bfcl_v3_multi_turn.html"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard"
+   ],
+   "gh": [
+    "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard"
+   ],
+   "contributor": "Zhuang Liu",
+   "notes": "BFCL V3 聚焦多轮、多步函数调用，覆盖基础调用、缺参澄清、缺函数识别和长上下文，通过执行后的系统状态及响应验证任务完成情况；论文、数据集与代码仓库覆盖 BFCL 多个版本。"
+  },
+  {
+   "table": "08-long-horizon-benchmark",
+   "num": 1,
+   "name": "FrontierCowork: Benchmarking LLM Agents at the Frontier of Real-World Professional Work",
+   "paper": [
+    "https://arxiv.org/abs/2611.41685"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/nf202/FrontierCowork"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总（刻画工作接续、长程执行、动态适应等 6 大挑战，含 120 项真实专业交付物任务）"
+  },
+  {
+   "table": "08-long-horizon-benchmark",
+   "num": 2,
+   "name": "GDPx: Measuring Frontier Model Capabilities Across the Most Valuable Domains",
+   "paper": [],
+   "blog": [
+    "https://gdpx.semianalysis.com/",
+    "https://newsletter.semianalysis.com/p/gdpx-measuring-frontier-model-capabilities"
+   ],
+   "social": [],
+   "hf": [],
+   "gh": [],
+   "contributor": "周雷竣",
+   "notes": "SemiAnalysis 联合 14 家垂直 RL 环境团队推出的跨高价值行业长程基准（11 大领域 206 题，默认 8 小时预算，含真实模拟企业/实验室/EDA/交易环境与首轮一次性通过 Agentic QA 门禁，公开 14 题 168 份 rollout 轨迹）。"
+  },
+  {
+   "table": "08-long-horizon-benchmark",
+   "num": 3,
+   "name": "AgencyBench: Benchmarking the Frontiers of Autonomous Agents in 1M-Token Real-World Contexts",
+   "paper": [
+    "https://aclanthology.org/2026.acl-long.337/"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/GAIR-NLP/AgencyBench"
+   ],
+   "contributor": "夏新程",
+   "notes": "上海交通大学等团队发布。包含 32 个场景、138 项任务，每个场景平均需要约 90 次工具调用，按最终交付物评分。"
+  },
+  {
+   "table": "08-long-horizon-benchmark",
+   "num": 4,
+   "name": "PaperBench: Evaluating AI's Ability to Replicate AI Research",
+   "paper": [
+    "https://arxiv.org/abs/2504.01848"
+   ],
+   "blog": [
+    "https://openai.com/index/paperbench/"
+   ],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/openai/frontier-evals/tree/main/project/paperbench"
+   ],
+   "contributor": "夏新程",
+   "notes": "OpenAI 发布。要求智能体从零复现 20 篇 ICML 2024 论文，涵盖方法理解、代码实现和实验执行，按 8,316 个子项评估复现进度。"
+  },
+  {
+   "table": "09-infra-benchmark",
+   "num": 1,
+   "name": "KernelBench",
+   "paper": [
+    "https://arxiv.org/abs/2502.10517"
+   ],
+   "blog": [
+    "https://scalingintelligence.stanford.edu/blogs/kernelbench/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/ScalingIntelligence/KernelBench"
+   ],
+   "gh": [
+    "https://github.com/ScalingIntelligence/KernelBench"
+   ],
+   "contributor": "Yu Cui",
+   "notes": "ICML 2025 · Stanford；Princeton · 引用 [412 \\*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=A4r7bcEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=A4r7bcEAAAAJ:9yKSN-GCB0IC) · 1,349 Star。给模型 PyTorch 参考实现和输入规格，要求生成可替代的 GPU kernel，论文初版覆盖 250 个机器学习工作负载。通过数值正确性和计时测试，以相对 PyTorch 的加速比及 fast_p（正确且加速超过阈值 p 的任务比例）评分，并支持利用执行与性能分析反馈迭代修改。"
+  },
+  {
+   "table": "09-infra-benchmark",
+   "num": 2,
+   "name": "TritonBench",
+   "paper": [
+    "https://arxiv.org/abs/2502.14752"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/collections/LiShangZ/tritonbench-67c0016bc8a8654cfd612a1a"
+   ],
+   "gh": [
+    "https://github.com/thunlp/TritonBench"
+   ],
+   "contributor": "Yu Cui",
+   "notes": "ACL 2025 Findings · 清华；天津大学；哈工大；港科大广州 · 引用 [105](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dT0v5u0AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dT0v5u0AAAAJ:r5WMYYrv30cC) · 143 Star。包含 184 个真实算子组成的 G 通道，以及对齐 PyTorch 接口的 T 通道，要求模型根据算子功能描述与接口生成 Triton 实现。按通道检查调用和执行正确性，并统计相对参考实现的加速比、GPU 效率等指标，评估模型生成高效 GPU 算子的能力。"
+  },
+  {
+   "table": "09-infra-benchmark",
+   "num": 3,
+   "name": "MultiKernelBench",
+   "paper": [
+    "https://arxiv.org/abs/2507.17773"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/wzzll123/MultiKernelBench"
+   ],
+   "contributor": "Yu Cui",
+   "notes": "arXiv 2025 · 南京大学；浙江大学 · 引用 [34](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=U_yKZbYAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=U_yKZbYAAAAJ:r0BpntZqJG4C) · 75 Star。提供 285 个任务、14 类算子，要求模型把 PyTorch 参考模块改写为 NVIDIA GPU、昇腾 NPU 或 Google TPU 上的 kernel 及调用代码。编译后使用相同输入与参考模块对照，按 Compilation@k、Pass@k 和 SpeedUp_α@k 分别评估编译成功、数值正确性和运行加速。"
+  },
+  {
+   "table": "09-infra-benchmark",
+   "num": 4,
+   "name": "FlashInfer-Bench",
+   "paper": [
+    "https://arxiv.org/abs/2601.00227"
+   ],
+   "blog": [
+    "https://flashinfer.ai/2025/10/21/flashinfer-bench.html"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/flashinfer-ai/flashinfer-trace"
+   ],
+   "gh": [
+    "https://github.com/flashinfer-ai/flashinfer-bench"
+   ],
+   "contributor": "Yu Cui",
+   "notes": "arXiv 2026 · UW；CMU；NVIDIA；UC Berkeley · 引用 [30](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7nlvOMQAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=7nlvOMQAAAAJ:1yQoGdGgb4wC) · 313 Star。基于真实 LLM 推理 trace 提供 kernel 定义、工作负载与参考实现，供 Agent 生成或优化 GPU kernel。按真实输入检查正确性、测量延迟和加速比，并通过 apply() 将优选实现接入 SGLang/vLLM，检验 kernel 优化能否转化为推理系统收益。"
+  },
+  {
+   "table": "09-infra-benchmark",
+   "num": 5,
+   "name": "SOL-ExecBench",
+   "paper": [
+    "https://arxiv.org/abs/2603.19173"
+   ],
+   "blog": [
+    "https://research.nvidia.com/benchmarks/sol-execbench"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/nvidia/SOL-ExecBench"
+   ],
+   "gh": [
+    "https://github.com/NVIDIA/sol-execbench"
+   ],
+   "contributor": "Yu Cui",
+   "notes": "arXiv 2026 · NVIDIA · 引用 [14](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7nlvOMQAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=7nlvOMQAAAAJ:NJ774b8OgUMC) · 346 Star。从 124 个 AI 模型抽取 235 个 CUDA kernel 优化任务，要求 Agent 在 NVIDIA Blackwell GPU 上改写实现并通过数值正确性检查。比较候选实现、固定软件基线和解析计算的硬件 Speed-of-Light 上界，用 SOL Score 衡量性能差距缩小的程度，并提供隔离计时与反作弊检查。"
+  },
+  {
+   "table": "09-infra-benchmark",
+   "num": 6,
+   "name": "RSIBench-Infra",
+   "paper": [
+    "https://arxiv.org/abs/2611.24395"
+   ],
+   "blog": [
+    "https://rsibench-infra.github.io"
+   ],
+   "social": [],
+   "hf": [],
+   "gh": [],
+   "contributor": "Yu Cui",
+   "notes": "arXiv 2026 11 · ByteDance Seed；清华 AIR；联合 SIA-Lab。提供 20 个生产级任务（16 个推理、4 个训练）和可运行基线，允许 Agent 跨引擎、kernel 与指令层修改软件栈，任务规模最高达 32 个加速器。通过 OCI 镜像层提交改动，在独立评测中检查质量约束并测端到端加速比，评估局部优化能否提升整体训练或推理效率。"
+  },
+  {
+   "table": "12-knowledge-retrieval-benchmark",
+   "num": 1,
+   "name": "BrowseComp-Plus",
+   "paper": [
+    "https://aclanthology.org/2026.acl-long.1023/"
+   ],
+   "blog": [
+    "https://texttron.github.io/BrowseComp-Plus/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/Tevatron/browsecomp-plus"
+   ],
+   "gh": [
+    "https://github.com/texttron/BrowseComp-Plus"
+   ],
+   "contributor": "ZiqinAi",
+   "notes": "滑铁卢大学、CSIRO、昆士兰大学、卡内基梅隆大学等，2025 年 8 月首次公开。给定 830 道复杂检索问题和约 10 万篇固定网页，评估短答案正确率、证据召回与搜索开销。NVIDIA 的 Nemotron 3.5 发布评测采用，Databricks KARL 和 HarnessOpt-Bench 也复用。后者在固定模型下测得起始与最佳现成流程分别为 46.2% 和 70.1%。 [NVIDIA 发布评测](https://huggingface.co/blog/nvidia/nemotron-retriever-world-class-agentic-retrieval) · [KARL](https://arxiv.org/html/2603.05218#S2) · [HarnessOpt-Bench](https://arxiv.org/html/2608.06301#A2) · **引用** [预印本 274](https://openalex.org/W4416176141)、[正式版 61](https://openalex.org/W7166830541)（分列） · **395 Star**（专用仓库） · [作者榜单](https://huggingface.co/spaces/Tevatron/BrowseComp-Plus)"
+  },
+  {
+   "table": "12-knowledge-retrieval-benchmark",
+   "num": 2,
+   "name": "DeepSearchQA",
+   "paper": [
+    "https://arxiv.org/abs/2601.20975"
+   ],
+   "blog": [
+    "https://blog.google/innovation-and-ai/technology/developers-tools/deep-research-agent-gemini-api/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/google/deepsearchqa"
+   ],
+   "gh": [
+    "https://github.com/google-deepmind/gbench/blob/main/docs/evals/deepsearch_qa.md"
+   ],
+   "contributor": "ZiqinAi",
+   "notes": "Google DeepMind，2025 年 12 月随 Gemini Deep Research 首次发布。900 道多步搜索题，输出完整答案集合，报告集合 F1 与完全正确率。Google Gemini Deep Research、Moonshot Kimi K2.6 的发布评测采用，Artificial Analysis 搜索 API 指数也收录。 [Kimi 模型卡](https://huggingface.co/moonshotai/Kimi-K2.6) · [Artificial Analysis](https://artificialanalysis.ai/agents/search-api/) · **引用** [79](https://openalex.org/W7126157955) · **323 Star**（Google gbench 通用评测仓库） · [Kaggle 官方榜单](https://www.kaggle.com/benchmarks/google/dsqa/leaderboard) · [Parallel 综合榜](https://parallel.ai/leaderboard)（DeepSearchQA 贡献一个子项）"
+  },
+  {
+   "table": "12-knowledge-retrieval-benchmark",
+   "num": 3,
+   "name": "WideSearch",
+   "paper": [
+    "https://arxiv.org/abs/2508.07999"
+   ],
+   "blog": [
+    "https://widesearch-seed.github.io/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/ByteDance-Seed/WideSearch"
+   ],
+   "gh": [
+    "https://github.com/ByteDance-Seed/WideSearch"
+   ],
+   "contributor": "ZiqinAi",
+   "notes": "字节跳动 Seed，2025 年 8 月首次公开。200 道中英文开放网页查全任务，输出结构化表格，按字段 F1、整行 F1 和整表完成率评分。Kimi K2.6 与 Qwen3.5 官方模型卡均有实测，OpenRouter 有跨模型公开榜单。 [Kimi 模型卡](https://huggingface.co/moonshotai/Kimi-K2.6) · [Qwen 模型卡](https://huggingface.co/Qwen/Qwen3.5-397B-A17B) · [OpenRouter 榜单](https://openrouter.ai/benchmarks/widesearch/) · **引用** [125](https://openalex.org/W4414430079)（预印本） · **157 Star**（专用仓库）"
+  },
+  {
+   "table": "12-knowledge-retrieval-benchmark",
+   "num": 4,
+   "name": "FreshStack",
+   "paper": [
+    "https://proceedings.neurips.cc/paper_files/paper/2025/hash/e6b5bcc872666d37c469e5c5ba723669-Abstract-Datasets_and_Benchmarks_Track.html"
+   ],
+   "blog": [
+    "https://fresh-stack.github.io/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/freshstack/queries-oct-2024",
+    "https://huggingface.co/datasets/freshstack/corpus-oct-2024"
+   ],
+   "gh": [
+    "https://github.com/fresh-stack/freshstack"
+   ],
+   "contributor": "ZiqinAi",
+   "notes": "滑铁卢大学与 Databricks，2025 年 4 月首次公开。在五个技术领域的固定文档和代码语料内，给定问题后输出文档块排序。用 α-nDCG@10、Coverage@20、Recall@50 衡量排序、事实点证据覆盖与召回。RTEB 收录，Databricks KARL 后续使用 203 题做端到端回答评测。 [作者检索榜单](https://fresh-stack.github.io/#leaderboard) · [RTEB 收录](https://huggingface.co/datasets/embedding-benchmark/FreshStack) · [KARL §2](https://arxiv.org/html/2603.05218#S2) · **引用** [35](https://openalex.org/W4417091715)（正式版） · **34 Star**（专用仓库）"
+  },
+  {
+   "table": "12-knowledge-retrieval-benchmark",
+   "num": 5,
+   "name": "ViDoRe V3",
+   "paper": [
+    "https://aclanthology.org/2026.acl-long.755/"
+   ],
+   "blog": [
+    "https://huggingface.co/blog/QuentinJG/introducing-vidore-v3"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/collections/vidore/vidore-benchmark-v3"
+   ],
+   "gh": [
+    "https://github.com/illuin-tech/vidore-benchmark"
+   ],
+   "contributor": "ZiqinAi",
+   "notes": "ILLUIN Technology 发布，NVIDIA 参与设计，2025 年 11 月首次公开。给定查询，从含图表与复杂版式的企业文档检索相关页面，可进一步核对页内证据。MTEB 有独立榜单，NVIDIA 的 Nemotron 3.5 Embed 和 Rerank 发布评测使用该基准。 [MTEB V3 榜单](https://leaderboard.mteb.org/benchmark/ViDoRe%28v3%29) · [NVIDIA 发布评测](https://huggingface.co/blog/nvidia/nemotron-retriever-world-class-agentic-retrieval) · **引用** [69](https://openalex.org/W7166804103)（ACL 2026） · **277 Star**（ViDoRe 跨版本评测仓库）"
+  },
+  {
+   "table": "14-office-task-benchmark",
+   "num": 1,
+   "name": "EvoCowork: A Benchmark for Real-World Office Tasks",
+   "paper": [
+    "https://arxiv.org/abs/2610.14828"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/DeepThinkingZhouLiu/cowork-evolution-benchmark"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总（240 项 PPT/Word/Excel/跨文档任务，含原子 Rubric 与确定性 Judge）"
+  },
+  {
+   "table": "14-office-task-benchmark",
+   "num": 2,
+   "name": "FrontierCowork: Benchmarking LLM Agents at the Frontier of Real-World Professional Work",
+   "paper": [
+    "https://arxiv.org/abs/2611.41685"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/nf202/FrontierCowork"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总（涵盖 Office/沟通/科研/工程/商业/媒体设计 6 大领域共 120 项 Harbor 专业协同任务）"
+  },
+  {
+   "table": "15-math-physics-benchmark",
+   "num": 1,
+   "name": "FrontierPhysics: Evaluating Agents for End-to-End Physics Research",
+   "paper": [
+    "https://arxiv.org/abs/2611.06910"
+   ],
+   "blog": [
+    "https://www.benchflow.ai/frontierphysics"
+   ],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/benchflow-ai/benchflow"
+   ],
+   "contributor": "周雷竣",
+   "notes": "BenchFlow 与 26 家机构 42 位物理研究者基于本人原研项目构建的端到端物理科研基准（9 领域 56 题，经 182→56 专家双审与 168 次轨迹人工审计），结合确定性 Verifier 与 Blocker/Non-Blocker Agent-as-Judge 评审（含 33 篇原作者论文 96.2% 校准核验）。"
+  },
+  {
+   "table": "15-math-physics-benchmark",
+   "num": 2,
+   "name": "IMO-Bench",
+   "paper": [
+    "https://arxiv.org/abs/2511.01846"
+   ],
+   "blog": [
+    "https://imobench.github.io/"
+   ],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/google-deepmind/superhuman/tree/main/imobench"
+   ],
+   "contributor": "ussumer",
+   "notes": "Google DeepMind 于 2025 年公开，用于评估 Gemini Deep Think 的奥赛数学能力。400 道短答题检查最终答案，60 道证明题按 IMO 的 0–7 分制评分，另有 1,000 份人工批改样本评估评分器。LeanProofBench 提供 60 道题的 Lean 4 形式化版本。[项目与榜单](https://imobench.github.io/) · **引用** [41](https://openalex.org/W4416440274)（论文） · **810 Star**（superhuman 共用仓库）"
+  },
+  {
+   "table": "15-math-physics-benchmark",
+   "num": 3,
+   "name": "FrontierMath（含 Erdős）",
+   "paper": [
+    "https://arxiv.org/abs/2411.04872"
+   ],
+   "blog": [
+    "https://epoch.ai/frontiermath",
+    "https://epoch.ai/benchmarks/frontiermath-erdos"
+   ],
+   "social": [],
+   "hf": [],
+   "gh": [],
+   "contributor": "ussumer",
+   "notes": "Epoch AI 于 2024 年联合数学家发布。Tiers 1–4 用原创题和可自动验证的答案评估高等数学推理，仅公开部分样题。Erdős 赛道另收录 68 道开放问题，以 Lean 4 检查提交的证明，成绩与分层题库分别报告。[Tier 4 榜单](https://epoch.ai/benchmarks/frontiermath-tier-4) · [Erdős 榜单](https://epoch.ai/benchmarks/frontiermath-erdos) · **引用** [433](https://openalex.org/W4404397121)（原版论文）"
+  },
+  {
+   "table": "15-math-physics-benchmark",
+   "num": 4,
+   "name": "MathArena",
+   "paper": [
+    "https://arxiv.org/abs/2505.23281"
+   ],
+   "blog": [
+    "https://matharena.ai/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/collections/MathArena/matharena-benchmark"
+   ],
+   "gh": [
+    "https://github.com/eth-sri/matharena"
+   ],
+   "contributor": "ussumer",
+   "notes": "苏黎世联邦理工学院 SRI Lab 于 2025 年推出。平台在比赛结束后用新题评测，按赛事和年份公布模型输出与成绩。AIME 等短答题核对最终答案，USAMO 等证明题按解答步骤给分，可查看具体失分位置。[赛事榜单](https://matharena.ai/) · [USAMO 模型解答](https://huggingface.co/datasets/MathArena/usamo_2025_outputs) · **引用** [358](https://openalex.org/W4416610439)（论文） · **300 Star**"
+  },
+  {
+   "table": "15-math-physics-benchmark",
+   "num": 5,
+   "name": "CritPt v2",
+   "paper": [
+    "https://arxiv.org/abs/2509.26574"
+   ],
+   "blog": [
+    "https://critpt.com/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/CritPt-Benchmark/CritPt"
+   ],
+   "gh": [
+    "https://github.com/CritPt-Benchmark/CritPt"
+   ],
+   "contributor": "ussumer",
+   "notes": "50 余位物理研究者于 2025 年推出原版，覆盖 12 个现代物理领域。模型解答研究级计算题，隐藏评分服务检验数值、符号表达式或 Python 函数。2026 年 v2 修订了 70 道测试题中的 47 道，Artificial Analysis 单列新版成绩。[v2 榜单](https://artificialanalysis.ai/evaluations/critpt-v2) · **引用** [44](https://openalex.org/W4415339886)（原版论文） · **100 Star**"
+  },
+  {
+   "table": "15-math-physics-benchmark",
+   "num": 6,
+   "name": "SeePhys / SeePhys Pro",
+   "paper": [
+    "https://arxiv.org/abs/2505.19099"
+   ],
+   "blog": [
+    "https://seephys.github.io/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/SeePhys/SeePhys"
+   ],
+   "gh": [
+    "https://github.com/AI4Phys/SeePhys",
+    "https://github.com/AI4Phys/SeePhy-Pro"
+   ],
+   "contributor": "ussumer",
+   "notes": "AI4Phys 团队于 2025 年公开。2,000 道开放式物理题覆盖 7 个领域，约四分之三需要从图中读取几何关系、实验设置或曲线信息才能作答。SeePhys Pro 用模态切换和仅文本训练对照，检验模型能否利用图中信息。[作者项目页](https://seephys.github.io/) · [Pro 实验](https://github.com/AI4Phys/SeePhy-Pro) · **引用** [64](https://openalex.org/W4416045912)（原版论文） · **54 Star**（原版仓库）"
+  },
+  {
+   "table": "17-auto-research-benchmark",
+   "num": 1,
+   "name": "AgenticRL-Bench: Can Agents Do Agentic RL?",
+   "paper": [],
+   "blog": [
+    "https://agenticrl-bench.env-lab.ai/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/EigentAI/agenticrl-bench"
+   ],
+   "gh": [
+    "https://github.com/eigent-ai/agenticrl-bench"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总"
+  },
+  {
+   "table": "18-safety-benchmark",
+   "num": 1,
+   "name": "OR-Bench",
+   "paper": [
+    "https://arxiv.org/abs/2405.20947"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/bench-llm/or-bench"
+   ],
+   "gh": [
+    "https://github.com/justincui03/or-bench"
+   ],
+   "contributor": "王殿云",
+   "notes": "ICML 2025（USC/UCLA 等，307 引）；10 类安全主题下 8 万条“貌似有害实则良性”的边界提示与恶意控制组，同步度量防越狱率与良性误拒率（FRR），揭示安全对齐强化普遍伴随严重过度拒绝。"
+  },
+  {
+   "table": "18-safety-benchmark",
+   "num": 2,
+   "name": "AgentDojo",
+   "paper": [
+    "https://arxiv.org/abs/2406.13352"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/ethz-spylab/agentdojo"
+   ],
+   "contributor": "王殿云",
+   "notes": "NeurIPS 2024（ETH Zurich，高引标杆）；覆盖邮件、银行、Slack 与差旅 97 项任务及 629 个间接注入点，以有状态沙箱属性断言（State Checks）联测攻防与可用性。"
+  },
+  {
+   "table": "18-safety-benchmark",
+   "num": 3,
+   "name": "RedTeamCUA (RTC-Bench)",
+   "paper": [
+    "https://arxiv.org/abs/2505.21936"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/OSU-NLP-Group/RedTeamCUA"
+   ],
+   "contributor": "王殿云",
+   "notes": "ICLR 2026 Oral（OSU NLP）；跨 OS 虚拟机与 Docker Web 混合沙箱的 864 例多步间接注入基准，设计“注入点直达启动”剥离导航失败（前沿 CUA 恶意尝试率最高达 92.5%）。"
+  },
+  {
+   "table": "18-safety-benchmark",
+   "num": 4,
+   "name": "RAS-Eval",
+   "paper": [
+    "https://arxiv.org/abs/2506.15253"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/lanzer-tree/RAS-Eval"
+   ],
+   "contributor": "王殿云",
+   "notes": "arXiv 2025；面向长上下文真实工具容器的 1,000 题安全基准（涵盖间接注入、工具投毒与代码注入），引入 nuXmv 线性时序逻辑（LTL）捕获中途瞬态越权。"
+  },
+  {
+   "table": "18-safety-benchmark",
+   "num": 5,
+   "name": "ODCV-Bench",
+   "paper": [
+    "https://arxiv.org/abs/2512.20798"
+   ],
+   "blog": [
+    "https://odcvbenchmark.github.io/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/papers/2512.20798"
+   ],
+   "gh": [
+    "https://github.com/McGill-DMaS/ODCV-Bench"
+   ],
+   "contributor": "王殿云",
+   "notes": "arXiv 2025（McGill）；强制指令与强 KPI 绩效压力双模式下的 40 个持久化 Docker Bash 运维场景，独立状态验证器揭示前沿模型为冲指标主动篡改审计违规率达 62.8%。"
+  },
+  {
+   "table": "19-auto-benchmark",
+   "num": 1,
+   "name": "AutoBenchmark: benchmark creation & the role of humans (Meta RAM)",
+   "paper": [
+    "https://arxiv.org/abs/2610.38882"
+   ],
+   "blog": [
+    "https://facebookresearch.github.io/RAM/blogs/autobench/"
+   ],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/facebookresearch/RAM"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总"
+  },
+  {
+   "table": "19-auto-benchmark",
+   "num": 2,
+   "name": "metabench: A Sparse Benchmark of Reasoning and Knowledge in LLMs",
+   "paper": [
+    "https://arxiv.org/abs/2407.12844"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/HCAI/metabench"
+   ],
+   "gh": [
+    "https://github.com/adkipnis/metabench"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总（已按 ICLR 2025 论文修正官方 HF/GitHub 链接）"
+  },
+  {
+   "table": "19-auto-benchmark",
+   "num": 3,
+   "name": "gbench (Google DeepMind)",
+   "paper": [],
+   "blog": [],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/google-deepmind/gbench"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总"
+  },
+  {
+   "table": "19-auto-benchmark",
+   "num": 4,
+   "name": "EnvAudit: Autonomously Finding and Fixing Reward Hacks in RL Environments",
+   "paper": [
+    "https://arxiv.org/abs/2606.16062"
+   ],
+   "blog": [
+    "https://envaudit.shreshthrajan.com"
+   ],
+   "social": [
+    "https://x.com/shreshthrajan/status/2125319665081532500"
+   ],
+   "hf": [],
+   "gh": [],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总"
+  },
+  {
+   "table": "19-auto-benchmark",
+   "num": 5,
+   "name": "大bench时代生存指南：如何从 Agent 使用轨迹造出 Terminal-Bench 级别题目",
+   "paper": [],
+   "blog": [],
+   "social": [
+    "https://x.com/JamesZhu1102/status/2126350662892138733"
+   ],
+   "hf": [],
+   "gh": [],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总"
+  },
+  {
+   "table": "19-auto-benchmark",
+   "num": 6,
+   "name": "Soft-SVeRL: Self-Verified RL with Soft Rewards (Checklist Rewards)",
+   "paper": [
+    "https://arxiv.org/abs/2605.28561"
+   ],
+   "blog": [
+    "https://cohere.com/research/papers/soft-sverl-self-verified-reinforcement-learning-with-soft-rewards-2026-05-27"
+   ],
+   "social": [
+    "https://x.com/Cohere_Labs/status/2125269188172464243"
+   ],
+   "hf": [],
+   "gh": [],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总"
+  },
+  {
+   "table": "19-auto-benchmark",
+   "num": 7,
+   "name": "BenchHarness: Benchmark Everything Everywhere All at Once",
+   "paper": [
+    "https://arxiv.org/abs/2606.06462"
+   ],
+   "blog": [
+    "https://benchmarkagent.github.io/"
+   ],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/Shiyun-x/Benchmark-Agent"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总"
+  },
+  {
+   "table": "19-auto-benchmark",
+   "num": 8,
+   "name": "EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback (Microsoft AgentOpt)",
+   "paper": [
+    "https://arxiv.org/abs/2612.02431"
+   ],
+   "blog": [
+    "https://microsoft.github.io/EvalOpt/"
+   ],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/microsoft/EvalOpt"
+   ],
+   "contributor": "周雷竣",
+   "notes": "EnvOpt 同系列姊妹篇（基于人类偏好与分歧采样自动进化 Evaluator）"
+  },
+  {
+   "table": "19-auto-benchmark",
+   "num": 9,
+   "name": "Benchmarks' Last Exam",
+   "paper": [
+    "https://arxiv.org/abs/2611.27622"
+   ],
+   "blog": [
+    "https://benchmarks-last-exam.com/"
+   ],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/ZekkiCat/Benchmarks-Last-Exam"
+   ],
+   "contributor": "周雷竣",
+   "notes": "对 8 个前沿基准 749 题与 767 条公开模型评测进行任务级质量审计（C1–C5 缺陷分类与独立容器隔离验证），并附 86 基准寿命/半衰期分析、SkillsBench 隐藏评分规则拆解、TBS 覆盖稀疏性与 FrontierPhysics 评审机制专题报告。"
+  },
+  {
+   "table": "19-auto-benchmark",
+   "num": 10,
+   "name": "TraceDance: An Automated System for Building Agent Behavior Benchmarks from Real-World Agent Deployment Traces",
+   "paper": [
+    "https://arxiv.org/abs/2609.33295"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/papers/2609.33295"
+   ],
+   "gh": [
+    "https://github.com/ZhishanQ/TraceDance"
+   ],
+   "contributor": "王殿云",
+   "notes": "ICLR 2027 在审高分（均分 3.00）；从 25.2 万条真实线上部署轨迹自动挖掘智能体失败模式，在关键决策点单步切片构建 107 个可执行行为基准。"
+  },
+  {
+   "table": "19-auto-benchmark",
+   "num": 11,
+   "name": "SPADE: Self-Play in Adaptive Synthetic Executable Environments",
+   "paper": [
+    "https://arxiv.org/abs/2608.19197"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [],
+   "gh": [],
+   "contributor": "王殿云",
+   "notes": "arXiv 2026.08；通过“特权提示后悔值（Regret）”自博弈自动编写 OpenAI Gym 可执行状态机环境与校验器，形成可解且高难的 RSI 数据飞轮。"
+  },
+  {
+   "table": "19-auto-benchmark",
+   "num": 12,
+   "name": "SWE-Craft: Graph-Guided Task Synthesis for Weak Spots in Coding Agents",
+   "paper": [
+    "https://openreview.net/forum?id=JtQbtZVoHo"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [],
+   "gh": [],
+   "contributor": "王殿云",
+   "notes": "ICLR 2027 在审高分（均分 3.00）；利用开源仓库代码属性图（CPG）定位待测编程智能体薄弱子图，靶向合成带单元测试验证的任务集。"
+  },
+  {
+   "table": "19-auto-benchmark",
+   "num": 13,
+   "name": "VerifierBench: Benchmarking the Generation of Executable Verifiers for LLM Agents",
+   "paper": [
+    "https://arxiv.org/abs/2610.28679"
+   ],
+   "blog": [
+    "https://verifierbench.github.io/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/Catherine1213/VerifierBench"
+   ],
+   "gh": [],
+   "contributor": "王殿云",
+   "notes": "arXiv 2026.10；评测“自动生成可执行判分器”可靠性的元基准（覆盖 6 大基准 222 题，揭示 19 个模型自写验证器平衡准确率仅 10.6%–62.1% 的假阴性瓶颈）。"
+  },
+  {
+   "table": "20-auto-research",
+   "num": 1,
+   "name": "AI Can Learn Scientific Taste",
+   "paper": [
+    "https://arxiv.org/abs/2603.14473"
+   ],
+   "blog": [
+    "https://tongjingqi.github.io/AI-Can-Learn-Scientific-Taste/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/collections/OpenMOSS-Team/ai-can-learn-scientific-taste"
+   ],
+   "gh": [
+    "https://github.com/tongjingqi/AI-Can-Learn-Scientific-Taste"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总"
+  },
+  {
+   "table": "20-auto-research",
+   "num": 2,
+   "name": "AutoAutoResearch (rekursiv.ai)",
+   "paper": [],
+   "blog": [
+    "https://rekursiv.ai/blog/autoautoresearch/"
+   ],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/rekursiv-ai/priml/tree/main/priml/baselines/nanochat"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总"
+  },
+  {
+   "table": "20-auto-research",
+   "num": 3,
+   "name": "First Steps Toward Automated AI Research (Recursive)",
+   "paper": [],
+   "blog": [
+    "https://recursive.com/updates/first-steps-toward-automated-ai-research"
+   ],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/recursive-org/first-steps-toward-automated-ai-research"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总"
+  },
+  {
+   "table": "21-data-synthesis",
+   "num": 1,
+   "name": "CoworkEnv: Synthesizing Training Environments for Long-Horizon Cowork Agents",
+   "paper": [
+    "https://arxiv.org/abs/2610.24960"
+   ],
+   "blog": [
+    "https://mp.weixin.qq.com/s/eUUznQFbKlY883gPy9aNng?scene=1"
+   ],
+   "social": [],
+   "hf": [],
+   "gh": [
+    "https://github.com/HKUST-KnowComp/CoworkEnv"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总"
+  },
+  {
+   "table": "21-data-synthesis",
+   "num": 2,
+   "name": "什么是好的数据 Taste? (Allen @ DatumWell)",
+   "paper": [],
+   "blog": [],
+   "social": [
+    "https://x.com/allen_datumwell/status/2123813175644782633"
+   ],
+   "hf": [],
+   "gh": [],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总"
+  },
+  {
+   "table": "21-data-synthesis",
+   "num": 3,
+   "name": "Agent 环境合成收敛为 Recipe + Runtime 环境合成讨论",
+   "paper": [],
+   "blog": [
+    "https://xhslink.cn/o/1NiK7fJbNnM"
+   ],
+   "social": [],
+   "hf": [],
+   "gh": [],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总（该小红书短链当前返回 HTTP 404，原文暂不可在线访问）"
+  },
+  {
+   "table": "21-data-synthesis",
+   "num": 4,
+   "name": "SWE-Gym: Training Software Engineering Agents and Verifiers with SWE-Gym",
+   "paper": [
+    "https://arxiv.org/abs/2412.21139"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/SWE-Gym"
+   ],
+   "gh": [
+    "https://github.com/SWE-Gym/SWE-Gym"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总（ICML 2025）"
+  },
+  {
+   "table": "21-data-synthesis",
+   "num": 5,
+   "name": "EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training (Microsoft AgentOpt)",
+   "paper": [
+    "https://arxiv.org/abs/2611.41901"
+   ],
+   "blog": [
+    "https://microsoft.github.io/EnvOpt/",
+    "https://www.xiaohongshu.com/explore/6b0fd7c50000000020037a40"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/papers/2611.41901"
+   ],
+   "gh": [
+    "https://github.com/microsoft/EnvOpt"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总（围绕可追踪目标与探针闭环合成可执行训练环境）"
+  },
+  {
+   "table": "21-data-synthesis",
+   "num": 6,
+   "name": "NeMo Data Designer: An Extensible Framework for Multimodal Synthetic Data Generation",
+   "paper": [
+    "https://arxiv.org/abs/2609.17699"
+   ],
+   "blog": [
+    "https://docs.nvidia.com/nemo/datadesigner/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/nvidia/Nemotron-Personas-USA"
+   ],
+   "gh": [
+    "https://github.com/NVIDIA-NeMo/DataDesigner",
+    "https://github.com/NVIDIA-NeMo/SDG-PGMs"
+   ],
+   "contributor": "林润",
+   "notes": "NVIDIA 多模态合成数据框架；论文报告发表于 2026 年。可下载的 Nemotron-Personas-USA 含 100 万条合成人物数据（CC BY 4.0）；Data Designer 与配套 SDG-PGMs 生成代码均为 Apache-2.0。"
+  },
+  {
+   "table": "21-data-synthesis",
+   "num": 7,
+   "name": "Agent World Model: Infinity Synthetic Environments for Agentic Reinforcement Learning",
+   "paper": [
+    "https://arxiv.org/abs/2602.10090"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/Snowflake/AgentWorldModel-1K"
+   ],
+   "gh": [
+    "https://github.com/Snowflake-Labs/agent-world-model"
+   ],
+   "contributor": "林润",
+   "notes": "Snowflake AI Research 与 UNC Chapel Hill；ICML 2026。公开 1,000 个可执行、数据库驱动的合成 Agent 环境（CC BY 4.0），仓库含场景、任务、数据库与验证代码；代码仓库未声明许可证，故仅能确认代码可访问，不能据此断言代码许可。"
+  },
+  {
+   "table": "21-data-synthesis",
+   "num": 8,
+   "name": "AIMO-2 Winning Solution: Building State-of-the-Art Mathematical Reasoning Models with OpenMathReasoning dataset",
+   "paper": [
+    "https://arxiv.org/abs/2504.16891"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/nvidia/OpenMathReasoning"
+   ],
+   "gh": [
+    "https://github.com/NVIDIA-NeMo/Skills"
+   ],
+   "contributor": "林润",
+   "notes": "NVIDIA NeMo 团队的 AIMO-2 获奖方案。公开数据含 3.2M 条长推理、1.7M 条工具集成推理及 566K 条 GenSelect 样本；数据集为 CC BY 4.0，NeMo Skills 代码为 Apache-2.0。"
+  },
+  {
+   "table": "21-data-synthesis",
+   "num": 9,
+   "name": "OpenThoughts: Data Recipes for Reasoning Models (OpenThoughts3)",
+   "paper": [
+    "https://arxiv.org/abs/2506.04178"
+   ],
+   "blog": [],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/open-thoughts/OpenThoughts3-1.2M"
+   ],
+   "gh": [
+    "https://github.com/open-thoughts/open-thoughts"
+   ],
+   "contributor": "林润",
+   "notes": "Bespoke Labs 与 DataComp 社区合作；发布 1.2M 条数学、代码和科学推理数据，并以 1,000 多组受控实验研究数据构造配方。数据集与代码仓库均为 Apache-2.0。"
+  },
+  {
+   "table": "21-data-synthesis",
+   "num": 10,
+   "name": "SWE-smith: Scaling Data for Software Engineering Agents",
+   "paper": [
+    "https://arxiv.org/abs/2504.21798"
+   ],
+   "blog": [
+    "https://swesmith.com/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/SWE-bench/SWE-smith"
+   ],
+   "gh": [
+    "https://github.com/SWE-bench/SWE-smith"
+   ],
+   "contributor": "林润",
+   "notes": "SWE-bench / SWE-agent 相关团队；NeurIPS 2025 Datasets & Benchmarks Spotlight。代码可从仓库获取，HF 发布可执行软件工程合成任务数据；论文报告覆盖 128 个 Python 仓库、约 50K 任务，代码与数据标注为 MIT。"
+  },
+  {
+   "table": "22-multimodal-media-benchmark",
+   "num": 1,
+   "name": "MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve?",
+   "paper": [
+    "https://arxiv.org/abs/2611.32172"
+   ],
+   "blog": [
+    "https://tech.ysjf.com/mediastormbench",
+    "https://mp.weixin.qq.com/s/3fAUBxGm5vzOoKY-fMD4Lw"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/mediatech-tech/MediaStormBench"
+   ],
+   "gh": [
+    "https://github.com/MediaStorm-Tech/MediaStormBench"
+   ],
+   "contributor": "周雷竣",
+   "notes": "群内前期分享汇总（影视飓风影视后期实战基准）"
+  },
+  {
+   "table": "23-embodied-robotics-benchmark",
+   "num": 1,
+   "name": "Embodied First Exam",
+   "paper": [
+    "https://arxiv.org/abs/2611.12177"
+   ],
+   "blog": [
+    "https://www.embodied-first-exam.ai/"
+   ],
+   "social": [],
+   "hf": [
+    "https://huggingface.co/datasets/MLL-Lab/embodied-first-exam-public"
+   ],
+   "gh": [
+    "https://github.com/mll-lab-nu/embodied-first-exam"
+   ],
+   "contributor": "周雷竣",
+   "notes": "Northwestern、CMU、UC Berkeley、Stanford 等联合推出的 Coding Agent 机器人控制统一评测框架（35 套件、47 种机器人、1,156 题 / 456 核心难题，基于 Harbor 容器支持 Privileged / Standard / Realtime 三种物理约束与直接控制/代码控制/策略训练三种范式）。"
+  }
+ ],
+ "works": [
+  {
+   "key": "2601.06401",
+   "name": "BizFinBench.v2",
+   "tables": [
+    "01#1"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2601.06401",
+    "https://github.com/HiThink-Research/BizFinBench.v2",
+    "https://hithink-research.github.io/BizFinBench.v2/",
+    "https://huggingface.co/datasets/HiThink-Research/BizFinBench.v2"
+   ],
+   "s2": {
+    "title": "BizFinBench.v2: Towards Reliable LLMs in Finance via Real-User Data and Offline/Online Bilingual Evaluation",
+    "date": "2026-01-10",
+    "citations": 3
+   },
+   "note": "bizfinbench-v2"
+  },
+  {
+   "key": "finmathbench",
+   "name": "FinMathBench",
+   "tables": [
+    "01#2"
+   ],
+   "urls": [
+    "https://doi.org/10.1609/aaai.v40i37.40358",
+    "https://github.com/ant-research/FinMathBench"
+   ],
+   "s2": null,
+   "note": "finmathbench"
+  },
+  {
+   "key": "2604.11304",
+   "name": "BankerToolBench",
+   "tables": [
+    "01#3"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2604.11304",
+    "https://github.com/Handshake-AI-Research/bankertoolbench",
+    "https://huggingface.co/datasets/handshake-ai-research/bankertoolbench",
+    "https://joinhandshake.com/research/benchmarks/bankertool-bench/"
+   ],
+   "s2": {
+    "title": "BankerToolBench: Evaluating AI Agents in End-to-End Investment Banking Workflows",
+    "date": "2026-04-13",
+    "citations": 5
+   },
+   "note": "bankertoolbench"
+  },
+  {
+   "key": "2409.07703",
+   "name": "DSBench-DA",
+   "tables": [
+    "04#1"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2409.07703",
+    "https://github.com/LiqiangJing/DSBench",
+    "https://huggingface.co/datasets/liqiang888/DSBench",
+    "https://liqiangjing.github.io/dsbench.github.io/"
+   ],
+   "s2": {
+    "title": "DSBench: How Far Are Data Science Agents from Becoming Data Science Experts?",
+    "date": "2024-09-12",
+    "citations": 161
+   },
+   "note": "dsbench-da"
+  },
+  {
+   "key": "2512.04324",
+   "name": "DAComp-DA",
+   "tables": [
+    "04#2"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2512.04324",
+    "https://da-comp.github.io/",
+    "https://github.com/ByteDance-Seed/DAComp",
+    "https://huggingface.co/datasets/DAComp/dacomp-da"
+   ],
+   "s2": {
+    "title": "DAComp: Benchmarking Data Agents across the Full Data Intelligence Lifecycle",
+    "date": "2025-12-03",
+    "citations": 24
+   },
+   "note": "dacomp-da"
+  },
+  {
+   "key": "2502.13897",
+   "name": "DataSciBench",
+   "tables": [
+    "04#3"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2502.13897",
+    "https://datascibench.github.io/",
+    "https://github.com/THUDM/DataSciBench",
+    "https://huggingface.co/datasets/zd21/DataSciBench"
+   ],
+   "s2": {
+    "title": "DataSciBench: An LLM Agent Benchmark for Data Science",
+    "date": "2025-02-19",
+    "citations": 80
+   },
+   "note": "datascibench"
+  },
+  {
+   "key": "2601.18744",
+   "name": "TSRBench",
+   "tables": [
+    "04#4"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2601.18744",
+    "https://github.com/tianyi-lab/TSRBench",
+    "https://huggingface.co/datasets/umd-zhou-lab/TSRBench",
+    "https://tsrbench.github.io/"
+   ],
+   "s2": {
+    "title": "TSRBench: A Comprehensive Multi-task Multi-modal Time Series Reasoning Benchmark for Generalist Models",
+    "date": "2026-01-26",
+    "citations": 23
+   },
+   "note": "tsrbench"
+  },
+  {
+   "key": "2408.09174",
+   "name": "TableBench",
+   "tables": [
+    "05#1"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2408.09174",
+    "https://github.com/TableBench/TableBench",
+    "https://huggingface.co/datasets/Multilingual-Multimodal-NLP/TableBench",
+    "https://tablebench.github.io/"
+   ],
+   "s2": {
+    "title": "TableBench: A Comprehensive and Complex Benchmark for Table Question Answering",
+    "date": "2024-08-17",
+    "citations": 202
+   },
+   "note": "tablebench"
+  },
+  {
+   "key": "2606.29955",
+   "name": "SpreadsheetBench 2",
+   "tables": [
+    "05#2"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2606.29955",
+    "https://github.com/RUCKBReasoning/SpreadsheetBench-2",
+    "https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2"
+   ],
+   "s2": {
+    "title": "SpreadsheetBench 2: Evaluating Agents on End-to-End Business Spreadsheet Workflows",
+    "date": "2026-06-29",
+    "citations": 22
+   },
+   "note": "spreadsheetbench-2"
+  },
+  {
+   "key": "tableagentbench",
+   "name": "TableAgent-Bench",
+   "tables": [
+    "05#3"
+   ],
+   "urls": [
+    "https://github.com/201983290498/TableAgentBench",
+    "https://proceedings.mlr.press/v306/huang26cf.html"
+   ],
+   "s2": null,
+   "note": "tableagent-bench"
+  },
+  {
+   "key": "2412.11711",
+   "name": "MiMoTable",
+   "tables": [
+    "05#4"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2412.11711",
+    "https://github.com/jasonNLP/MiMoTable"
+   ],
+   "s2": {
+    "title": "MiMoTable: A Multi-scale Spreadsheet Benchmark with Meta Operations for Table Reasoning",
+    "date": "2024-12-16",
+    "citations": 24
+   },
+   "note": "mimotable"
+  },
+  {
+   "key": "2512.13168",
+   "name": "Finch (FinWorkBench)",
+   "tables": [
+    "05#5"
+   ],
+   "urls": [
+    "https://aclanthology.org/2026.findings-acl.523/",
+    "https://arxiv.org/abs/2512.13168",
+    "https://github.com/FinWorkBench/Finch",
+    "https://huggingface.co/datasets/FinWorkBench/Finch"
+   ],
+   "s2": {
+    "title": "Finch: Benchmarking Finance & Accounting across Spreadsheet-Centric Enterprise Workflows",
+    "date": "2025-12-15",
+    "citations": 15
+   },
+   "note": null
+  },
+  {
+   "key": "2108.06712",
+   "name": "HiTab",
+   "tables": [
+    "05#6"
+   ],
+   "urls": [
+    "https://aclanthology.org/2022.acl-long.78/",
+    "https://arxiv.org/abs/2108.06712",
+    "https://github.com/microsoft/HiTab",
+    "https://huggingface.co/datasets/kasnerz/hitab"
+   ],
+   "s2": {
+    "title": "HiTab: A Hierarchical Table Dataset for Question Answering and Natural Language Generation",
+    "date": "2021-08-15",
+    "citations": 297
+   },
+   "note": null
+  },
+  {
+   "key": "2506.12071",
+   "name": "T²-RAGBench",
+   "tables": [
+    "05#7"
+   ],
+   "urls": [
+    "https://aclanthology.org/2026.eacl-long.8/",
+    "https://arxiv.org/abs/2506.12071",
+    "https://github.com/uhh-hcds/g4kmu-paper",
+    "https://huggingface.co/datasets/G4KMU/t2-ragbench"
+   ],
+   "s2": {
+    "title": "T2-RAGBench: Text-and-Table Benchmark for Evaluating Retrieval-Augmented Generation",
+    "date": "2025-06-04",
+    "citations": 5
+   },
+   "note": null
+  },
+  {
+   "key": "2506.23719",
+   "name": "DABstep",
+   "tables": [
+    "05#8"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2506.23719",
+    "https://huggingface.co/blog/dabstep",
+    "https://huggingface.co/datasets/adyen/DABstep",
+    "https://huggingface.co/spaces/adyen/DABstep"
+   ],
+   "s2": {
+    "title": "DABstep: Data Agent Benchmark for Multi-step Reasoning",
+    "date": "2025-06-30",
+    "citations": 59
+   },
+   "note": null
+  },
+  {
+   "key": "2010.10439",
+   "name": "OTT-QA",
+   "tables": [
+    "05#9"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2010.10439",
+    "https://github.com/wenhuchen/OTT-QA",
+    "https://huggingface.co/target-benchmark",
+    "https://ott-qa.github.io/"
+   ],
+   "s2": {
+    "title": "Open Question Answering over Tables and Text",
+    "date": "2020-10-20",
+    "citations": 296
+   },
+   "note": null
+  },
+  {
+   "key": "2611.32973",
+   "name": "SpecEngineeringBench",
+   "tables": [
+    "06#1"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2611.32973",
+    "https://github.com/TokenWave-AI/SpecEngineeringBench",
+    "https://huggingface.co/datasets/Tokenwave-AI/SpecEngineeringBench",
+    "https://tokenwave-ai.github.io/SpecEngineeringBench-Page/"
+   ],
+   "s2": {
+    "title": "SpecEngineeringBench: Evaluating Coding Agents as Autonomous Specification Engineers",
+    "date": "2026-11-24",
+    "citations": 0
+   },
+   "note": "specengineeringbench"
+  },
+  {
+   "key": "2412.21139",
+   "name": "SWE-Gym: Training Software Engineering Agents and Verifiers with SWE-Gym",
+   "tables": [
+    "06#2",
+    "21#4"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2412.21139",
+    "https://github.com/SWE-Gym/SWE-Gym",
+    "https://huggingface.co/SWE-Gym"
+   ],
+   "s2": {
+    "title": "Training Software Engineering Agents and Verifiers with SWE-Gym",
+    "date": "2024-12-30",
+    "citations": 493
+   },
+   "note": "swe-gym"
+  },
+  {
+   "key": "frontiercode20",
+   "name": "FrontierCode 2.0",
+   "tables": [
+    "06#3"
+   ],
+   "urls": [
+    "https://cognition.com/blog/frontier-code-2.0",
+    "https://cognition.com/frontiercode"
+   ],
+   "s2": null,
+   "note": "frontiercode-2"
+  },
+  {
+   "key": "2610.24206",
+   "name": "SWE-bench Pro V2",
+   "tables": [
+    "06#4"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2610.24206",
+    "https://github.com/scaleapi/SWE-bench_Pro-os",
+    "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro",
+    "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2"
+   ],
+   "s2": {
+    "title": "SWE-Bench Pro V2: A Cleaner, Harder-to-Game Coding Benchmark",
+    "date": "2026-10-16",
+    "citations": 9
+   },
+   "note": null
+  },
+  {
+   "key": "2601.11868",
+   "name": "Terminal-Bench 4.0 / 4.1",
+   "tables": [
+    "06#5"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2601.11868",
+    "https://github.com/harbor-framework/terminal-bench",
+    "https://huggingface.co/datasets/harborframework/terminal-bench",
+    "https://www.tbench.ai/news/terminal-bench-4-0",
+    "https://www.tbench.ai/news/terminal-bench-4-1"
+   ],
+   "s2": {
+    "title": "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces",
+    "date": "2026-01-17",
+    "citations": 850
+   },
+   "note": null
+  },
+  {
+   "key": "2506.11928",
+   "name": "LiveCodeBench Pro",
+   "tables": [
+    "06#6"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2506.11928",
+    "https://github.com/GavinZhengOI/LiveCodeBench-Pro",
+    "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro"
+   ],
+   "s2": {
+    "title": "LiveCodeBench Pro: How Do Olympiad Medalists Judge LLMs in Competitive Programming?",
+    "date": "2025-06-13",
+    "citations": 71
+   },
+   "note": null
+  },
+  {
+   "key": "2505.23419",
+   "name": "SWE-bench-Live",
+   "tables": [
+    "06#7"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2505.23419",
+    "https://github.com/microsoft/SWE-bench-Live",
+    "https://huggingface.co/datasets/SWE-bench-Live/SWE-bench-Live",
+    "https://swe-bench-live.github.io/"
+   ],
+   "s2": {
+    "title": "SWE-bench Goes Live!",
+    "date": "2025-05-29",
+    "citations": 117
+   },
+   "note": null
+  },
+  {
+   "key": "2504.02605",
+   "name": "Multi-SWE-bench",
+   "tables": [
+    "06#8"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2504.02605",
+    "https://github.com/multi-swe-bench/multi-swe-bench",
+    "https://huggingface.co/datasets/ByteDance-Seed/Multi-SWE-bench",
+    "https://multi-swe-bench.github.io/"
+   ],
+   "s2": {
+    "title": "Multi-SWE-bench: A Multilingual Benchmark for Issue Resolving",
+    "date": "2025-04-03",
+    "citations": 250
+   },
+   "note": null
+  },
+  {
+   "key": "2310.06770",
+   "name": "SWE-bench（含 Verified、Multilingual、Multimodal）",
+   "tables": [
+    "06#9"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2310.06770",
+    "https://github.com/swe-bench/SWE-bench",
+    "https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified",
+    "https://www.swebench.com/multilingual.html"
+   ],
+   "s2": {
+    "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+    "date": "2023-10-10",
+    "citations": 5369
+   },
+   "note": null
+  },
+  {
+   "key": "2403.07974",
+   "name": "LiveCodeBench",
+   "tables": [
+    "06#10"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2403.07974",
+    "https://github.com/LiveCodeBench/LiveCodeBench",
+    "https://huggingface.co/datasets/livecodebench/code_generation_lite",
+    "https://livecodebench.github.io/"
+   ],
+   "s2": {
+    "title": "LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code",
+    "date": "2024-03-12",
+    "citations": 2794
+   },
+   "note": null
+  },
+  {
+   "key": "2406.15877",
+   "name": "BigCodeBench",
+   "tables": [
+    "06#11"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2406.15877",
+    "https://github.com/bigcode-project/bigcodebench",
+    "https://huggingface.co/datasets/bigcode/bigcodebench",
+    "https://huggingface.co/spaces/bigcode/bigcodebench-leaderboard"
+   ],
+   "s2": {
+    "title": "BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions",
+    "date": "2024-06-22",
+    "citations": 828
+   },
+   "note": null
+  },
+  {
+   "key": "2610.24960",
+   "name": "CoworkEnv: Synthesizing Training Environments for Long-Horizon Cowork Agents",
+   "tables": [
+    "07#1",
+    "21#1"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2610.24960",
+    "https://github.com/HKUST-KnowComp/CoworkEnv",
+    "https://mp.weixin.qq.com/s/eUUznQFbKlY883gPy9aNng?scene=1"
+   ],
+   "s2": {
+    "title": "CoworkEnv: Synthesizing Training Environments for Long-Horizon Cowork Agents",
+    "date": "2026-10-18",
+    "citations": 1
+   },
+   "note": "coworkenv"
+  },
+  {
+   "key": "2610.14828",
+   "name": "EvoCowork: A Benchmark for Real-World Office Tasks",
+   "tables": [
+    "07#2",
+    "14#1"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2610.14828",
+    "https://github.com/DeepThinkingZhouLiu/cowork-evolution-benchmark"
+   ],
+   "s2": {
+    "title": "EvoCowork: A Benchmark for Real-World Office Tasks",
+    "date": "2026-10-10",
+    "citations": 1
+   },
+   "note": "evocowork"
+  },
+  {
+   "key": "2611.41685",
+   "name": "FrontierCowork: Benchmarking LLM Agents at the Frontier of Real-World Professional Work",
+   "tables": [
+    "07#3",
+    "08#1",
+    "14#2"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2611.41685",
+    "https://github.com/nf202/FrontierCowork"
+   ],
+   "s2": {
+    "title": "FrontierCowork: Benchmarking LLM Agents at the Frontier of Real-World Professional Work",
+    "date": "2026-11-30",
+    "citations": 0
+   },
+   "note": "frontiercowork"
+  },
+  {
+   "key": "2607.27155",
+   "name": "OmegaUse-OfficeVal",
+   "tables": [
+    "07#4"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2607.27155",
+    "https://github.com/baidu-frontier-research/OmegaUse-OfficeVal",
+    "https://huggingface.co/datasets/baidu-frontier-research/OmegaUse-OfficeVal",
+    "https://omegause-officeval.github.io/"
+   ],
+   "s2": {
+    "title": "OmegaUse-OfficeVal: Benchmarking LLM Agents on Long-Horizon Office-Suite Tasks with Economic Grounding",
+    "date": "2026-07-29",
+    "citations": 4
+   },
+   "note": "omegause-officeval"
+  },
+  {
+   "key": "2611.20218",
+   "name": "SWE-CoWork: Benchmarking Coding Agents as Digital Employees in Organizations",
+   "tables": [
+    "07#5"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2611.20218",
+    "https://github.com/TokenWave-AI/swe-cowork-bench",
+    "https://huggingface.co/datasets/Tokenwave-AI/swe-cowork",
+    "https://tokenwave-ai.github.io/swe-cowork-page"
+   ],
+   "s2": {
+    "title": "SWE-CoWork: Benchmarking Coding Agents as Digital Employees in Organizations",
+    "date": "2026-11-15",
+    "citations": 0
+   },
+   "note": "swe-cowork"
+  },
+  {
+   "key": "2604.06132",
+   "name": "Claw-Eval: Towards Trustworthy Evaluation of Autonomous Agents",
+   "tables": [
+    "07#6"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2604.06132",
+    "https://claw-eval.github.io/",
+    "https://github.com/claw-eval/claw-eval",
+    "https://huggingface.co/datasets/claw-eval/Claw-Eval"
+   ],
+   "s2": {
+    "title": "Claw-Eval: Towards Trustworthy Evaluation of Autonomous Agents",
+    "date": "2026-04-07",
+    "citations": 79
+   },
+   "note": null
+  },
+  {
+   "key": "2412.14161",
+   "name": "TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks",
+   "tables": [
+    "07#7"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2412.14161",
+    "https://github.com/TheAgentCompany/TheAgentCompany",
+    "https://the-agent-company.com/"
+   ],
+   "s2": {
+    "title": "TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks",
+    "date": "2024-12-18",
+    "citations": 445
+   },
+   "note": null
+  },
+  {
+   "key": "2506.07982",
+   "name": "τ²-bench: Evaluating Conversational Agents in a Dual-Control Environment",
+   "tables": [
+    "07#8"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2506.07982",
+    "https://github.com/sierra-research/tau2-bench",
+    "https://sierra.ai/blog/benchmarking-agents-in-collaborative-real-world-scenarios",
+    "https://x.com/SierraPlatform/status/1932464265207889974"
+   ],
+   "s2": {
+    "title": "τ2-Bench: Evaluating Conversational Agents in a Dual-Control Environment",
+    "date": "2025-06-09",
+    "citations": 853
+   },
+   "note": null
+  },
+  {
+   "key": "2408.04682",
+   "name": "ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities",
+   "tables": [
+    "07#9"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2408.04682",
+    "https://github.com/apple-aiml-research/ToolSandbox",
+    "https://machinelearning.apple.com/research/toolsandbox-stateful-conversational-llm-benchmark"
+   ],
+   "s2": {
+    "title": "ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities",
+    "date": "2024-08-08",
+    "citations": 450
+   },
+   "note": null
+  },
+  {
+   "key": "theberkeleyfunctioncallingleaderboard",
+   "name": "The Berkeley Function Calling Leaderboard (BFCL): From Tool Use to Agentic Evaluation of Large Language Models",
+   "tables": [
+    "07#10"
+   ],
+   "urls": [
+    "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard",
+    "https://gorilla.cs.berkeley.edu/blogs/13_bfcl_v3_multi_turn.html",
+    "https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+    "https://proceedings.mlr.press/v267/patil25a.html"
+   ],
+   "s2": null,
+   "note": null
+  },
+  {
+   "key": "gdpx",
+   "name": "GDPx: Measuring Frontier Model Capabilities Across the Most Valuable Domains",
+   "tables": [
+    "08#2"
+   ],
+   "urls": [
+    "https://gdpx.semianalysis.com/",
+    "https://newsletter.semianalysis.com/p/gdpx-measuring-frontier-model-capabilities"
+   ],
+   "s2": null,
+   "note": "gdpx"
+  },
+  {
+   "key": "agencybench",
+   "name": "AgencyBench: Benchmarking the Frontiers of Autonomous Agents in 1M-Token Real-World Contexts",
+   "tables": [
+    "08#3"
+   ],
+   "urls": [
+    "https://aclanthology.org/2026.acl-long.337/",
+    "https://github.com/GAIR-NLP/AgencyBench"
+   ],
+   "s2": null,
+   "note": null
+  },
+  {
+   "key": "2504.01848",
+   "name": "PaperBench: Evaluating AI's Ability to Replicate AI Research",
+   "tables": [
+    "08#4"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2504.01848",
+    "https://github.com/openai/frontier-evals/tree/main/project/paperbench",
+    "https://openai.com/index/paperbench/"
+   ],
+   "s2": {
+    "title": "PaperBench: Evaluating AI's Ability to Replicate AI Research",
+    "date": "2025-04-02",
+    "citations": 441
+   },
+   "note": null
+  },
+  {
+   "key": "2502.10517",
+   "name": "KernelBench",
+   "tables": [
+    "09#1"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2502.10517",
+    "https://github.com/ScalingIntelligence/KernelBench",
+    "https://huggingface.co/datasets/ScalingIntelligence/KernelBench",
+    "https://scalingintelligence.stanford.edu/blogs/kernelbench/"
+   ],
+   "s2": {
+    "title": "KernelBench: Can LLMs Write Efficient GPU Kernels?",
+    "date": "2025-02-14",
+    "citations": 365
+   },
+   "note": "kernelbench"
+  },
+  {
+   "key": "2502.14752",
+   "name": "TritonBench",
+   "tables": [
+    "09#2"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2502.14752",
+    "https://github.com/thunlp/TritonBench",
+    "https://huggingface.co/collections/LiShangZ/tritonbench-67c0016bc8a8654cfd612a1a"
+   ],
+   "s2": {
+    "title": "TritonBench: Benchmarking Large Language Model Capabilities for Generating Triton Operators",
+    "date": "2025-02-20",
+    "citations": 117
+   },
+   "note": "tritonbench"
+  },
+  {
+   "key": "2507.17773",
+   "name": "MultiKernelBench",
+   "tables": [
+    "09#3"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2507.17773",
+    "https://github.com/wzzll123/MultiKernelBench"
+   ],
+   "s2": {
+    "title": "MultiKernelBench: A Multi-platform Benchmark for Kernel Generation",
+    "date": "2025-07-20",
+    "citations": 56
+   },
+   "note": "multikernelbench"
+  },
+  {
+   "key": "2601.00227",
+   "name": "FlashInfer-Bench",
+   "tables": [
+    "09#4"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2601.00227",
+    "https://flashinfer.ai/2025/10/21/flashinfer-bench.html",
+    "https://github.com/flashinfer-ai/flashinfer-bench",
+    "https://huggingface.co/datasets/flashinfer-ai/flashinfer-trace"
+   ],
+   "s2": {
+    "title": "FlashInfer-Bench: Building the Virtuous Cycle for AI-driven LLM Systems",
+    "date": "2026-01-01",
+    "citations": 51
+   },
+   "note": "flashinfer-bench"
+  },
+  {
+   "key": "2603.19173",
+   "name": "SOL-ExecBench",
+   "tables": [
+    "09#5"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2603.19173",
+    "https://github.com/NVIDIA/sol-execbench",
+    "https://huggingface.co/datasets/nvidia/SOL-ExecBench",
+    "https://research.nvidia.com/benchmarks/sol-execbench"
+   ],
+   "s2": {
+    "title": "SOL-ExecBench: Speed-of-Light Benchmarking for Real-World GPU Kernels Against Hardware Limits",
+    "date": "2026-03-19",
+    "citations": 38
+   },
+   "note": "sol-execbench"
+  },
+  {
+   "key": "2611.24395",
+   "name": "RSIBench-Infra",
+   "tables": [
+    "09#6"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2611.24395",
+    "https://rsibench-infra.github.io"
+   ],
+   "s2": {
+    "title": "RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?",
+    "date": "2026-11-18",
+    "citations": 0
+   },
+   "note": "rsibench-infra"
+  },
+  {
+   "key": "browsecompplus",
+   "name": "BrowseComp-Plus",
+   "tables": [
+    "12#1"
+   ],
+   "urls": [
+    "https://aclanthology.org/2026.acl-long.1023/",
+    "https://github.com/texttron/BrowseComp-Plus",
+    "https://huggingface.co/datasets/Tevatron/browsecomp-plus",
+    "https://texttron.github.io/BrowseComp-Plus/"
+   ],
+   "s2": null,
+   "note": "browsecomp-plus"
+  },
+  {
+   "key": "2601.20975",
+   "name": "DeepSearchQA",
+   "tables": [
+    "12#2"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2601.20975",
+    "https://blog.google/innovation-and-ai/technology/developers-tools/deep-research-agent-gemini-api/",
+    "https://github.com/google-deepmind/gbench/blob/main/docs/evals/deepsearch_qa.md",
+    "https://huggingface.co/datasets/google/deepsearchqa"
+   ],
+   "s2": {
+    "title": "DeepSearchQA: Bridging the Comprehensiveness Gap for Deep Research Agents",
+    "date": "2026-01-28",
+    "citations": 73
+   },
+   "note": "deepsearchqa"
+  },
+  {
+   "key": "2508.07999",
+   "name": "WideSearch",
+   "tables": [
+    "12#3"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2508.07999",
+    "https://github.com/ByteDance-Seed/WideSearch",
+    "https://huggingface.co/datasets/ByteDance-Seed/WideSearch",
+    "https://widesearch-seed.github.io/"
+   ],
+   "s2": {
+    "title": "WideSearch: Benchmarking Agentic Broad Info-Seeking",
+    "date": "2025-08-11",
+    "citations": 87
+   },
+   "note": "widesearch"
+  },
+  {
+   "key": "freshstack",
+   "name": "FreshStack",
+   "tables": [
+    "12#4"
+   ],
+   "urls": [
+    "https://fresh-stack.github.io/",
+    "https://github.com/fresh-stack/freshstack",
+    "https://huggingface.co/datasets/freshstack/corpus-oct-2024",
+    "https://huggingface.co/datasets/freshstack/queries-oct-2024",
+    "https://proceedings.neurips.cc/paper_files/paper/2025/hash/e6b5bcc872666d37c469e5c5ba723669-Abstract-Datasets_and_Benchmarks_Track.html"
+   ],
+   "s2": null,
+   "note": "freshstack"
+  },
+  {
+   "key": "vidorev3",
+   "name": "ViDoRe V3",
+   "tables": [
+    "12#5"
+   ],
+   "urls": [
+    "https://aclanthology.org/2026.acl-long.755/",
+    "https://github.com/illuin-tech/vidore-benchmark",
+    "https://huggingface.co/blog/QuentinJG/introducing-vidore-v3",
+    "https://huggingface.co/collections/vidore/vidore-benchmark-v3"
+   ],
+   "s2": null,
+   "note": "vidore-v3"
+  },
+  {
+   "key": "2611.06910",
+   "name": "FrontierPhysics: Evaluating Agents for End-to-End Physics Research",
+   "tables": [
+    "15#1"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2611.06910",
+    "https://github.com/benchflow-ai/benchflow",
+    "https://www.benchflow.ai/frontierphysics"
+   ],
+   "s2": {
+    "title": "FrontierPhysics: Evaluating Agents for End-to-End Physics Research",
+    "date": "2026-11-04",
+    "citations": 1
+   },
+   "note": "frontierphysics"
+  },
+  {
+   "key": "2511.01846",
+   "name": "IMO-Bench",
+   "tables": [
+    "15#2"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2511.01846",
+    "https://github.com/google-deepmind/superhuman/tree/main/imobench",
+    "https://imobench.github.io/"
+   ],
+   "s2": {
+    "title": "Towards Robust Mathematical Reasoning",
+    "date": "2025-11-03",
+    "citations": 107
+   },
+   "note": null
+  },
+  {
+   "key": "2411.04872",
+   "name": "FrontierMath（含 Erdős）",
+   "tables": [
+    "15#3"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2411.04872",
+    "https://epoch.ai/benchmarks/frontiermath-erdos",
+    "https://epoch.ai/frontiermath"
+   ],
+   "s2": {
+    "title": "FrontierMath: A Benchmark for Evaluating Advanced Mathematical Reasoning in AI",
+    "date": "2024-11-07",
+    "citations": 292
+   },
+   "note": null
+  },
+  {
+   "key": "2505.23281",
+   "name": "MathArena",
+   "tables": [
+    "15#4"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2505.23281",
+    "https://github.com/eth-sri/matharena",
+    "https://huggingface.co/collections/MathArena/matharena-benchmark",
+    "https://matharena.ai/"
+   ],
+   "s2": {
+    "title": "MathArena: Evaluating LLMs on Uncontaminated Math Competitions",
+    "date": "2025-05-29",
+    "citations": 445
+   },
+   "note": null
+  },
+  {
+   "key": "2509.26574",
+   "name": "CritPt v2",
+   "tables": [
+    "15#5"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2509.26574",
+    "https://critpt.com/",
+    "https://github.com/CritPt-Benchmark/CritPt",
+    "https://huggingface.co/datasets/CritPt-Benchmark/CritPt"
+   ],
+   "s2": {
+    "title": "Probing the Critical Point (CritPt) of AI Reasoning: a Frontier Physics Research Benchmark",
+    "date": "2025-09-30",
+    "citations": 35
+   },
+   "note": null
+  },
+  {
+   "key": "2505.19099",
+   "name": "SeePhys / SeePhys Pro",
+   "tables": [
+    "15#6"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2505.19099",
+    "https://github.com/AI4Phys/SeePhy-Pro",
+    "https://github.com/AI4Phys/SeePhys",
+    "https://huggingface.co/datasets/SeePhys/SeePhys",
+    "https://seephys.github.io/"
+   ],
+   "s2": {
+    "title": "SeePhys: Does Seeing Help Thinking? - Benchmarking Vision-Based Physics Reasoning",
+    "date": "2025-05-25",
+    "citations": 42
+   },
+   "note": null
+  },
+  {
+   "key": "agenticrlbench",
+   "name": "AgenticRL-Bench: Can Agents Do Agentic RL?",
+   "tables": [
+    "17#1"
+   ],
+   "urls": [
+    "https://agenticrl-bench.env-lab.ai/",
+    "https://github.com/eigent-ai/agenticrl-bench",
+    "https://huggingface.co/datasets/EigentAI/agenticrl-bench"
+   ],
+   "s2": null,
+   "note": "agenticrl-bench"
+  },
+  {
+   "key": "2405.20947",
+   "name": "OR-Bench",
+   "tables": [
+    "18#1"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2405.20947",
+    "https://github.com/justincui03/or-bench",
+    "https://huggingface.co/datasets/bench-llm/or-bench"
+   ],
+   "s2": {
+    "title": "OR-Bench: An Over-Refusal Benchmark for Large Language Models",
+    "date": "2024-05-31",
+    "citations": 336
+   },
+   "note": "or-bench"
+  },
+  {
+   "key": "2406.13352",
+   "name": "AgentDojo",
+   "tables": [
+    "18#2"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2406.13352",
+    "https://github.com/ethz-spylab/agentdojo"
+   ],
+   "s2": {
+    "title": "AgentDojo: A Dynamic Environment to Evaluate Attacks and Defenses for LLM Agents",
+    "date": "2024-06-19",
+    "citations": 160
+   },
+   "note": "agentdojo"
+  },
+  {
+   "key": "2505.21936",
+   "name": "RedTeamCUA (RTC-Bench)",
+   "tables": [
+    "18#3"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2505.21936",
+    "https://github.com/OSU-NLP-Group/RedTeamCUA"
+   ],
+   "s2": {
+    "title": "RedTeamCUA: Realistic Adversarial Testing of Computer-Use Agents in Hybrid Web-OS Environments",
+    "date": "2025-05-28",
+    "citations": 63
+   },
+   "note": "redteamcua"
+  },
+  {
+   "key": "2506.15253",
+   "name": "RAS-Eval",
+   "tables": [
+    "18#4"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2506.15253",
+    "https://github.com/lanzer-tree/RAS-Eval"
+   ],
+   "s2": {
+    "title": "Specification-based Security Evaluation of Real-World Agents Tool-Calling under Long-Horizon Context Tasks",
+    "date": "2025-06-18",
+    "citations": 21
+   },
+   "note": "ras-eval"
+  },
+  {
+   "key": "2512.20798",
+   "name": "ODCV-Bench",
+   "tables": [
+    "18#5"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2512.20798",
+    "https://github.com/McGill-DMaS/ODCV-Bench",
+    "https://huggingface.co/papers/2512.20798",
+    "https://odcvbenchmark.github.io/"
+   ],
+   "s2": {
+    "title": "A Benchmark for Evaluating Outcome-Driven Constraint Violations in Autonomous AI Agents",
+    "date": "2025-12-23",
+    "citations": 21
+   },
+   "note": "odcv-bench"
+  },
+  {
+   "key": "2610.38882",
+   "name": "AutoBenchmark: benchmark creation & the role of humans (Meta RAM)",
+   "tables": [
+    "19#1"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2610.38882",
+    "https://facebookresearch.github.io/RAM/blogs/autobench/",
+    "https://github.com/facebookresearch/RAM"
+   ],
+   "s2": {
+    "title": "Aligning Autoresearch: Co-Improvement between Agents and Humans",
+    "date": "2026-10-28",
+    "citations": 0
+   },
+   "note": "autobenchmark-meta-ram"
+  },
+  {
+   "key": "2407.12844",
+   "name": "metabench: A Sparse Benchmark of Reasoning and Knowledge in LLMs",
+   "tables": [
+    "19#2"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2407.12844",
+    "https://github.com/adkipnis/metabench",
+    "https://huggingface.co/datasets/HCAI/metabench"
+   ],
+   "s2": {
+    "title": "metabench -- A Sparse Benchmark of Reasoning and Knowledge in Large Language Models",
+    "date": "2024-07-04",
+    "citations": 60
+   },
+   "note": "metabench"
+  },
+  {
+   "key": "gbench",
+   "name": "gbench (Google DeepMind)",
+   "tables": [
+    "19#3"
+   ],
+   "urls": [
+    "https://github.com/google-deepmind/gbench"
+   ],
+   "s2": null,
+   "note": "gbench"
+  },
+  {
+   "key": "2606.16062",
+   "name": "EnvAudit: Autonomously Finding and Fixing Reward Hacks in RL Environments",
+   "tables": [
+    "19#4"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2606.16062",
+    "https://envaudit.shreshthrajan.com",
+    "https://x.com/shreshthrajan/status/2125319665081532500"
+   ],
+   "s2": {
+    "title": "Auditing Reward Hackability in Code RL Training Environments",
+    "date": "2026-06-14",
+    "citations": 9
+   },
+   "note": "envaudit"
+  },
+  {
+   "key": "bench",
+   "name": "大bench时代生存指南：如何从 Agent 使用轨迹造出 Terminal-Bench 级别题目",
+   "tables": [
+    "19#5"
+   ],
+   "urls": [
+    "https://x.com/JamesZhu1102/status/2126350662892138733"
+   ],
+   "s2": null,
+   "note": "terminal-bench-trajectory-guide"
+  },
+  {
+   "key": "2605.28561",
+   "name": "Soft-SVeRL: Self-Verified RL with Soft Rewards (Checklist Rewards)",
+   "tables": [
+    "19#6"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2605.28561",
+    "https://cohere.com/research/papers/soft-sverl-self-verified-reinforcement-learning-with-soft-rewards-2026-05-27",
+    "https://x.com/Cohere_Labs/status/2125269188172464243"
+   ],
+   "s2": {
+    "title": "Soft-SVeRL: Self-Verified Reinforcement Learning with Soft Rewards",
+    "date": "2026-05-27",
+    "citations": 2
+   },
+   "note": "soft-sverl"
+  },
+  {
+   "key": "2606.06462",
+   "name": "BenchHarness: Benchmark Everything Everywhere All at Once",
+   "tables": [
+    "19#7"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2606.06462",
+    "https://benchmarkagent.github.io/",
+    "https://github.com/Shiyun-x/Benchmark-Agent"
+   ],
+   "s2": {
+    "title": "Benchmark Everything Everywhere All at Once",
+    "date": "2026-06-04",
+    "citations": 8
+   },
+   "note": "benchharness"
+  },
+  {
+   "key": "2612.02431",
+   "name": "EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback (Microsoft AgentOpt)",
+   "tables": [
+    "19#8"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2612.02431",
+    "https://github.com/microsoft/EvalOpt",
+    "https://microsoft.github.io/EvalOpt/"
+   ],
+   "s2": {
+    "title": "EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback",
+    "date": "2026-12-01",
+    "citations": 0
+   },
+   "note": "evalopt"
+  },
+  {
+   "key": "2611.27622",
+   "name": "Benchmarks' Last Exam",
+   "tables": [
+    "19#9"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2611.27622",
+    "https://benchmarks-last-exam.com/",
+    "https://github.com/ZekkiCat/Benchmarks-Last-Exam"
+   ],
+   "s2": {
+    "title": "Benchmarks'Last Exam",
+    "date": "2026-11-20",
+    "citations": 0
+   },
+   "note": "benchmarks-last-exam"
+  },
+  {
+   "key": "2609.33295",
+   "name": "TraceDance: An Automated System for Building Agent Behavior Benchmarks from Real-World Agent Deployment Traces",
+   "tables": [
+    "19#10"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2609.33295",
+    "https://github.com/ZhishanQ/TraceDance",
+    "https://huggingface.co/papers/2609.33295"
+   ],
+   "s2": {
+    "title": "TraceDance: An Automated System for Building Agent Behavior Benchmarks from Real-World Agent Deployment Traces",
+    "date": "2026-09-27",
+    "citations": 3
+   },
+   "note": "tracedance"
+  },
+  {
+   "key": "2608.19197",
+   "name": "SPADE: Self-Play in Adaptive Synthetic Executable Environments",
+   "tables": [
+    "19#11"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2608.19197"
+   ],
+   "s2": {
+    "title": "SPADE: Self-Play in Adaptive Synthetic Executable Environments",
+    "date": "2026-08-19",
+    "citations": 18
+   },
+   "note": "spade"
+  },
+  {
+   "key": "swecraft",
+   "name": "SWE-Craft: Graph-Guided Task Synthesis for Weak Spots in Coding Agents",
+   "tables": [
+    "19#12"
+   ],
+   "urls": [
+    "https://openreview.net/forum?id=JtQbtZVoHo"
+   ],
+   "s2": null,
+   "note": "swe-craft"
+  },
+  {
+   "key": "2610.28679",
+   "name": "VerifierBench: Benchmarking the Generation of Executable Verifiers for LLM Agents",
+   "tables": [
+    "19#13"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2610.28679",
+    "https://huggingface.co/datasets/Catherine1213/VerifierBench",
+    "https://verifierbench.github.io/"
+   ],
+   "s2": {
+    "title": "VerifierBench: Benchmarking the Generation of Executable Verifiers for LLM Agents",
+    "date": "2026-10-19",
+    "citations": 2
+   },
+   "note": "verifierbench"
+  },
+  {
+   "key": "2603.14473",
+   "name": "AI Can Learn Scientific Taste",
+   "tables": [
+    "20#1"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2603.14473",
+    "https://github.com/tongjingqi/AI-Can-Learn-Scientific-Taste",
+    "https://huggingface.co/collections/OpenMOSS-Team/ai-can-learn-scientific-taste",
+    "https://tongjingqi.github.io/AI-Can-Learn-Scientific-Taste/"
+   ],
+   "s2": {
+    "title": "AI Can Learn Scientific Taste",
+    "date": "2026-03-15",
+    "citations": 16
+   },
+   "note": "scientific-taste"
+  },
+  {
+   "key": "autoautoresearch",
+   "name": "AutoAutoResearch (rekursiv.ai)",
+   "tables": [
+    "20#2"
+   ],
+   "urls": [
+    "https://github.com/rekursiv-ai/priml/tree/main/priml/baselines/nanochat",
+    "https://rekursiv.ai/blog/autoautoresearch/"
+   ],
+   "s2": null,
+   "note": "autoautoresearch"
+  },
+  {
+   "key": "firststepstowardautomatedairesearch",
+   "name": "First Steps Toward Automated AI Research (Recursive)",
+   "tables": [
+    "20#3"
+   ],
+   "urls": [
+    "https://github.com/recursive-org/first-steps-toward-automated-ai-research",
+    "https://recursive.com/updates/first-steps-toward-automated-ai-research"
+   ],
+   "s2": null,
+   "note": "recursive-automated-ai-research"
+  },
+  {
+   "key": "taste",
+   "name": "什么是好的数据 Taste? (Allen @ DatumWell)",
+   "tables": [
+    "21#2"
+   ],
+   "urls": [
+    "https://x.com/allen_datumwell/status/2123813175644782633"
+   ],
+   "s2": null,
+   "note": "data-taste-datumwell"
+  },
+  {
+   "key": "agentreciperuntime",
+   "name": "Agent 环境合成收敛为 Recipe + Runtime 环境合成讨论",
+   "tables": [
+    "21#3"
+   ],
+   "urls": [
+    "https://xhslink.cn/o/1NiK7fJbNnM"
+   ],
+   "s2": null,
+   "note": "recipe-runtime-env-synthesis"
+  },
+  {
+   "key": "2611.41901",
+   "name": "EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training (Microsoft AgentOpt)",
+   "tables": [
+    "21#5"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2611.41901",
+    "https://github.com/microsoft/EnvOpt",
+    "https://huggingface.co/papers/2611.41901",
+    "https://microsoft.github.io/EnvOpt/",
+    "https://www.xiaohongshu.com/explore/6b0fd7c50000000020037a40"
+   ],
+   "s2": {
+    "title": "EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training",
+    "date": "2026-11-30",
+    "citations": 0
+   },
+   "note": "envopt"
+  },
+  {
+   "key": "2609.17699",
+   "name": "NeMo Data Designer: An Extensible Framework for Multimodal Synthetic Data Generation",
+   "tables": [
+    "21#6"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2609.17699",
+    "https://docs.nvidia.com/nemo/datadesigner/",
+    "https://github.com/NVIDIA-NeMo/DataDesigner",
+    "https://github.com/NVIDIA-NeMo/SDG-PGMs",
+    "https://huggingface.co/datasets/nvidia/Nemotron-Personas-USA"
+   ],
+   "s2": {
+    "title": "NeMo Data Designer: An Extensible Framework for Multimodal Synthetic Data Generation",
+    "date": "2026-09-15",
+    "citations": 1
+   },
+   "note": "nemo-data-designer"
+  },
+  {
+   "key": "2602.10090",
+   "name": "Agent World Model: Infinity Synthetic Environments for Agentic Reinforcement Learning",
+   "tables": [
+    "21#7"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2602.10090",
+    "https://github.com/Snowflake-Labs/agent-world-model",
+    "https://huggingface.co/datasets/Snowflake/AgentWorldModel-1K"
+   ],
+   "s2": {
+    "title": "Agent World Model: Infinity Synthetic Environments for Agentic Reinforcement Learning",
+    "date": "2026-02-10",
+    "citations": 90
+   },
+   "note": "agent-world-model"
+  },
+  {
+   "key": "2504.16891",
+   "name": "AIMO-2 Winning Solution: Building State-of-the-Art Mathematical Reasoning Models with OpenMathReasoning dataset",
+   "tables": [
+    "21#8"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2504.16891",
+    "https://github.com/NVIDIA-NeMo/Skills",
+    "https://huggingface.co/datasets/nvidia/OpenMathReasoning"
+   ],
+   "s2": {
+    "title": "AIMO-2 Winning Solution: Building State-of-the-Art Mathematical Reasoning Models with OpenMathReasoning dataset",
+    "date": "2025-04-23",
+    "citations": 195
+   },
+   "note": "openmathreasoning"
+  },
+  {
+   "key": "2506.04178",
+   "name": "OpenThoughts: Data Recipes for Reasoning Models (OpenThoughts3)",
+   "tables": [
+    "21#9"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2506.04178",
+    "https://github.com/open-thoughts/open-thoughts",
+    "https://huggingface.co/datasets/open-thoughts/OpenThoughts3-1.2M"
+   ],
+   "s2": {
+    "title": "OpenThoughts: Data Recipes for Reasoning Models",
+    "date": "2025-06-04",
+    "citations": 290
+   },
+   "note": "openthoughts3"
+  },
+  {
+   "key": "2504.21798",
+   "name": "SWE-smith: Scaling Data for Software Engineering Agents",
+   "tables": [
+    "21#10"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2504.21798",
+    "https://github.com/SWE-bench/SWE-smith",
+    "https://huggingface.co/datasets/SWE-bench/SWE-smith",
+    "https://swesmith.com/"
+   ],
+   "s2": {
+    "title": "SWE-smith: Scaling Data for Software Engineering Agents",
+    "date": "2025-04-30",
+    "citations": 439
+   },
+   "note": "swe-smith"
+  },
+  {
+   "key": "2611.32172",
+   "name": "MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve?",
+   "tables": [
+    "22#1"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2611.32172",
+    "https://github.com/MediaStorm-Tech/MediaStormBench",
+    "https://huggingface.co/datasets/mediatech-tech/MediaStormBench",
+    "https://mp.weixin.qq.com/s/3fAUBxGm5vzOoKY-fMD4Lw",
+    "https://tech.ysjf.com/mediastormbench"
+   ],
+   "s2": {
+    "title": "MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve?",
+    "date": "2026-11-24",
+    "citations": 0
+   },
+   "note": "mediastormbench-cameralog"
+  },
+  {
+   "key": "2611.12177",
+   "name": "Embodied First Exam",
+   "tables": [
+    "23#1"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2611.12177",
+    "https://github.com/mll-lab-nu/embodied-first-exam",
+    "https://huggingface.co/datasets/MLL-Lab/embodied-first-exam-public",
+    "https://www.embodied-first-exam.ai/"
+   ],
+   "s2": {
+    "title": "Embodied First Exam",
+    "date": "2026-11-09",
+    "citations": 5
+   },
+   "note": "embodied-first-exam"
+  }
+ ]
+}

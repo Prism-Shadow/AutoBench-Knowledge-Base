@@ -1,0 +1,684 @@
+- subdomain: agents.tool
+  pipelines:
+    - id: davinci-tool
+      name: Davinci-Tool / Davinci-ToolData
+      org: Shanghai Innovation Institute, Tongji University, USTC, Southeast University
+      date: "2026-10"
+      url: https://arxiv.org/abs/2610.16867
+      desc: 两条管线（从独立系统执行反推任务 EGTS + 可审计环境合成 EES）产出可复原状态、轨迹与执行校验器
+      artifact: traj
+      source: synth
+      verifier: state
+      open: full
+      scale: 30,395 条验证轨迹，覆盖 2,260 个被调用工具名
+      gate: 执行校验器确认结果达成；保留可复原状态与执行痕迹；复用 EES 状态与校验器比较候选动作构造 DPO 偏好
+      evidence: Qwen3-Coder-30B-A3B τ² 52.4→88.2、BFCL v4 多轮 30.4→62.8、MCP-Atlas 16.9→56.2，三项均超 480B 同族模型
+      mirrors: [tau-bench, bfcl, mcp-atlas]
+      caveat: HF 数据集许可证标为 other；README 称在其设定下超 Toucan-1.5M 7.4/18.7/30.3 分（作者自报）
+    - id: weft
+      name: WEFT
+      org: East China Normal University, Fudan University, Shanghai Innovation Institute, Renmin University of China, Shanghai Qiji Zhifeng
+      date: "2026-09"
+      url: https://arxiv.org/abs/2609.36887
+      desc: 把环境、任务、harness 与评估器当整体系统扩展，用执行轨迹与状态证据归因失败并迭代修订对应组件
+      artifact: env
+      source: synth
+      verifier: state
+      open: paper
+      gate: 每轮修订用新 rollout 验证；前缀保留拒绝采样只重采失败原子任务；按校验器可靠性筛 RL 任务；MegaMCP 隔离每条 rollout 的数据库与工作区状态
+      knob: 环境广度、任务复杂度、任务披露视角与 harness 多样性
+      evidence: WEFT-14B 较 Agent-World-14B 在 BFCL V4/τ²/Claw-Eval 高 6.41/2.23/12.27 pp；WEFT-35B-A3B Toolathlon-Verified 45.99%、AutomationBench 26.50%
+      mirrors: [bfcl, tau-bench, toolathlon, automationbench]
+      caveat: 论文未见代码或数据发布声明；Toolathlon 结果为 Toolathlon-Verified 版本
+    - id: seed-evolve-x
+      name: Seed-Evolve-X
+      org: Ant Group
+      date: "2026-11"
+      url: https://arxiv.org/abs/2611.38911
+      desc: Agent 借助网页资源演化种子生成策略，以种子池多样性增益为反馈，再实例化为可执行任务并用产物对比 rubric 判分
+      artifact: env
+      source: evolved
+      verifier: rubric
+      open: paper
+      scale: 50 个演化策略生成任务，4,026 条验证轨迹
+      gate: Artifact-Contrastive Rubrics 比较多次 rollout 的最终产物与应用状态找共识/分歧/共同遗漏，独立评审按验收标准保留轨迹
+      knob: 策略演化以种子池多样性变化为反馈
+      evidence: Qwen3.6-35B-A3B Toolathlon-Verified Pass@1 36.7→49.1，AutomationBench 8.5→20.5，JobBench 21.8→34.3
+      mirrors: [toolathlon, automationbench, jobbench]
+      caveat: 定位"working agents"，与 work.* 交叉；Toolathlon 为 Verified 版本
+    - id: stateforge
+      name: StateForge
+      org: Beijing Institute of Technology, Huawei, Peking University
+      date: "2026-11"
+      url: https://arxiv.org/abs/2611.38108
+      desc: 在显式状态空间环境中执行依赖引导的工具流得到可达状态变化目标，据此反推任务，以精确状态差过滤 SFT 并给 RL 奖励
+      artifact: env
+      source: reverse
+      verifier: state
+      open: paper
+      scale: 544 个环境、1,697 个任务，平均每任务 69 次工具调用
+      gate: 任务-目标一致性检查；精确状态变化匹配；RL 奖励惩罚非预期修改
+      knob: 三种轨迹模式 Direct / Progressive（分阶段揭示目标）/ Recovery（可恢复扰动）
+      evidence: 4B 模型 τ² 宏平均成功率 91.17%，BFCL-v3 多轮 27.25%
+      mirrors: [tau-bench, bfcl]
+    - id: toolspace
+      name: ToolSpace
+      org: Renmin University of China, Fudan University, Shanghai Jiao Tong University
+      date: "2026-11"
+      url: https://arxiv.org/abs/2611.05036
+      desc: 从真实 MCP 服务与开放 agent 语料的执行轨迹中用确定性规则挖调用依赖，聚类成环境，状态感知随机游走反编译出带断言的任务
+      artifact: env
+      source: mined
+      verifier: state
+      open: code
+      gate: 依赖边须有执行见证（非 LLM 判断）；仅保留能从初始状态成功重放的样本；只对改写状态的环境合成数据库
+      knob: 随机游走长度与回滚；可生成 AutomationBench 与 τ³-Bench Banking 的 Pro 难版本（7 个前沿模型最多降 38.2 分）
+      evidence: Qwen3.6-35B-A3B 七个长程工具基准均分 23.0→41.0（加 RL 43.2），GLM-5.2 44.6→56.6
+      mirrors: [automationbench, tau-bench]
+      caveat: 仓库只以 AutomationBench（47 服务、758 端点）示例发布管线，完整工具图未发布；默认在线评测依赖第三方 API
+    - id: skillgym-ecnu
+      name: SkillGym (ECNU)
+      org: East China Normal University, Shanghai AI Laboratory
+      date: "2026-09"
+      url: https://arxiv.org/abs/2609.27717
+      desc: 把人写 agent skill 转成可执行可验证训练环境：skill→任务实例化、代码检查器判分、对比执行评估 skill 依赖度
+      artifact: env
+      source: synth
+      verifier: exec
+      open: full
+      scale: 2,756 个环境（12 类）、8,364 条成功轨迹，平均 49 次工具调用
+      gate: 代码检查器判定结果；有/无 skill 对比执行确认任务确实依赖该 skill
+      evidence: Claude Code 下 Qwen3.5-35B-A3B SFT 后 SkillsBench v1.1 +28.13（有 skill）/+12.38（无 skill），Terminal-Bench 2.1 +19.10，GDPval-AA v2 +199 Elo
+      mirrors: [skillsbench, terminal-bench, gdpval]
+      caveat: 与 MBZUAI 的同名 SkillGym（2609.37539）是不同工作；HF 数据集许可证标为 other
+    - id: skillgym-mbzuai
+      name: SkillGym (MBZUAI)
+      org: MBZUAI
+      date: "2026-09"
+      url: https://arxiv.org/abs/2609.37539
+      desc: 爬取网上 skill 并保留可离线复现者，builder-reviewer 构造带参考解与可执行校验器、难度可控的四类任务
+      artifact: env
+      source: synth
+      verifier: exec
+      open: full
+      scale: 6.8K 个环境、19,053 条验证成功轨迹
+      gate: skill 工作流须离线可复现；每个任务配参考解与可执行校验器
+      knob: 难度可控，四类任务
+      evidence: 2B–122B 模型在四个 skill 使用基准（含 SkillsBench）上提升；Qwen3.5-9B SFT 在其中两个超未训练 397B；读取相关 skill 比例 28%→96%
+      mirrors: [skillsbench]
+      caveat: 与 ECNU 的同名 SkillGym 不同；SkillsBench 具体增幅摘要未给
+    - id: skillcorpus
+      name: SkillCorpus
+      org: EverMind
+      date: "2026-07"
+      url: https://arxiv.org/abs/2607.15557
+      desc: 聚合约 82.1 万个公开 SKILL 文件，多阶段策展为带 16 类分类与效用/鲁棒/安全质量维度的技能库，配检索选择模型
+      artifact: tool
+      source: mined
+      verifier: rubric
+      open: code
+      scale: 约 82.1 万→96,401 个技能（论文）；README 称在线目录 114,190 个，10 月版 300,473 个
+      gate: 多阶段过滤加安全与许可证闸门
+      evidence: SkillsBench +7.5 pp，GDPval、QwenClawBench 亦有提升
+      mirrors: [skillsbench, gdpval]
+      caveat: 完整语料 HF 发布标为 coming soon，仅 1K demo 可下载；各技能保留上游许可证
+    - id: gais
+      name: GAIS (Grounded Agentic Interaction Synthesis)
+      org: Renmin University of China, Tencent, Peking University
+      date: "2026-06"
+      url: https://arxiv.org/abs/2606.02001
+      desc: 以真实 MCP 服务器为锚构建协议化环境，再用结构引导规划强制逻辑依赖与对抗策略，生成复杂长程任务
+      artifact: traj
+      source: mined
+      verifier: state
+      open: full
+      gate: 同一初始状态下执行 agent 序列与参考轨迹比对终态；只读任务改用响应须覆盖参考轨迹的校验
+      evidence: BFCL、τ²、ACEBench 上显著超 SOTA 合成数据基线，基座模型可达到或超过官方指令版
+      mirrors: [bfcl, tau-bench]
+    - id: prove
+      name: PROVE
+      org: IBM Research
+      date: "2026-06"
+      url: https://arxiv.org/abs/2606.03892
+      desc: 20 个有状态 MCP 服务器供实时执行 RL，状态机合成管线基于实时采样的服务器状态生成多轮工具调用轨迹
+      artifact: env
+      source: synth
+      verifier: match
+      open: paper
+      scale: 20 个 MCP 服务器、343 个工具，约 1.3 万训练样本
+      gate: 查询引用的实体须真实存在于采样状态；会话级状态隔离；多组件程序化奖励加自适应效率惩罚
+      evidence: 4 个模型（Qwen3-4B/8B、Qwen2.5-7B、Granite-4.1-8B）GRPO 后 BFCL 多轮最高 +10.2、τ² +6.8、T-Eval +6.5
+      mirrors: [bfcl, tau-bench]
+      caveat: 未见代码或服务器库发布链接
+    - id: firefly
+      name: FireFly
+      org: Northeastern University
+      date: "2026-05"
+      url: https://arxiv.org/abs/2605.17558
+      desc: 强模型沿工具图采样的 DAG 探索真实 MCP API，再从观测结果反推任务；检索增强模拟器缓存回放支持离线 RL
+      artifact: rl
+      source: reverse
+      verifier: match
+      open: paper
+      scale: 5,144 个验证任务，240 个服务器、993 个工具
+      gate: 任务由已观测结果反推，标签正确性由构造保证；缓存回放应对真实 API 漂移
+      evidence: 4B GRPO 模型在自建测试集追平 Claude Sonnet 4.6，并在 τ²、MCPMark、MCP-Atlas 上提升
+      mirrors: [tau-bench, mcpmark, mcp-atlas]
+      caveat: 外部基准具体增幅摘要未给；多数作者署名为独立研究者
+    - id: midtool
+      name: MidTool / MidTool-Mix
+      org: Snowflake, University of Washington, UNC Chapel Hill
+      date: "2026-08"
+      url: https://arxiv.org/abs/2608.20314
+      desc: 面向工具使用的中训练语料：web、PDF、代码数据结合真实 API、MCP 技能与文档工作流合成的监督
+      artifact: traj
+      source: synth
+      verifier: rubric
+      open: data
+      evidence: Qwen3-4B/8B-Base 中训练后，后续 SFT 与 RL 在 BFCL、τ²、MCP-Universe 上均优于基线
+      mirrors: [bfcl, tau-bench]
+      caveat: HF 已发布 MidTool-Mix 与模型；合成监督的校验方式未核实；数据集许可证标为 other
+    - id: toolverse
+      name: ToolVerse (GUST)
+      org: Meituan LongCat Interaction Team
+      date: "2026-07"
+      url: https://arxiv.org/abs/2607.15660
+      desc: 由近 400 个真实 MCP 自动搭建可执行环境，按工具依赖图动态解锁采样生成长程任务（GUST 数据集）
+      artifact: env
+      source: mined
+      verifier: state
+      open: paper
+      scale: 约 400 个 MCP、约 4,500 个工具
+      gate: 用 LangGraph 回放确认参考轨迹在有状态数据库更新下可执行；教师 agent Pass@8 过滤
+      evidence: Qwen2.5-7B BFCL-v3 多轮 12.88→20.00%、τ² 16.00→29.87%；Qwen3-8B ACEBench-Agent +15.15
+      mirrors: [bfcl, tau-bench]
+    - id: toolloop
+      name: ToolLoop
+      org: vivo AI Lab
+      date: "2026-09"
+      url: https://arxiv.org/abs/2609.09072
+      desc: 三阶段闭环合成：采样函数组合为真值→反推用户查询→正向推导工具调用，每阶段动态自反馈
+      artifact: traj
+      source: reverse
+      verifier: match
+      open: paper
+      scale: 1.1 万条合成样本
+      evidence: 4B 模型 BFCL 86.40%（剔除与 BFCL 重叠函数后 86.07%），ACEBench 72.1%，仅用基线 18.3% 数据；EMNLP 2026 主会
+      mirrors: [bfcl]
+    - id: data-turnstile
+      name: Data Turnstile
+      org: Amazon AGI
+      date: "2026-07"
+      url: https://arxiv.org/abs/2607.29250
+      desc: 从用户 API 定义出发，把多轮工具交互拆成受约束的逐步生成并配校验与错误反馈回路的函数调用数据框架
+      artifact: traj
+      source: synth
+      verifier: match
+      open: full
+      scale: 1,025 个 API、100,262 条多轮交互
+      knob: 可控 API 多样性与对话复杂度
+      evidence: Qwen3-0.6B BFCL 单轮 75.9%（基座开思考 67.4%）；Qwen3-1.7B τ² Telecom pass^1 6.6→31.1%
+      mirrors: [bfcl, tau-bench]
+      caveat: 数据集 CC BY-NC 4.0（非商用）；代码仓库只带 42 个 demo API，不接受 PR
+    - id: synthtools
+      name: SynthTools
+      date: "2025-11"
+      url: https://arxiv.org/abs/2511.09572
+      desc: 全 LLM 管线：自顶向下分层生成领域工具环境，模拟并校验工具，自底向上生成可验证任务与多步轨迹
+      artifact: env
+      source: synth
+      verifier: state
+      open: full
+      scale: 73,883 个验证工具、6,800 个环境、100 个领域，79,925 个可验证任务
+      gate: 过滤无法可靠模拟的工具；任务记录初始/最终环境状态
+      knob: 难度、长度、轨迹组成与领域可控
+      evidence: 多尺寸 Qwen3 训练后在多个工具基准（含真实 API 基准，如 ACEBench）上提升
+      caveat: 工具由 LLM 模拟；数据以仓库内 task_content.jsonl 发布
+    - id: astra
+      name: ASTRA
+      org: Beike Language and Intelligence (Lianjia)
+      date: "2026-01"
+      url: https://arxiv.org/abs/2601.21558
+      desc: 基于 MCP 工具调用图拓扑合成 SFT 轨迹，并把分解后的问答轨迹转成代码可执行、规则可验证的多轮 RL 环境
+      artifact: env
+      source: synth
+      verifier: match
+      open: full
+      gate: 问题分解→工具必要性检查→验证→环境合成→工具合并；轨迹级奖励兼顾完成度与交互效率
+      evidence: ASTRA-14B/32B-Thinking 在 BFCL-v3 多轮等工具基准上达同尺寸 SOTA，亦评 ACEBench
+      mirrors: [bfcl]
+      caveat: 代码 Apache-2.0；HF 只见 ASTRA-SFT-1k 与 ASTRA-RL-1k 样本集，完整数据规模未核实
+    - id: autoforge
+      name: AutoForge
+      org: Tongyi Lab, Alibaba Group
+      date: "2025-12"
+      url: https://arxiv.org/abs/2512.22857
+      desc: 自动化可扩展地合成带高难度、易验证任务的模拟环境，并提出环境级 RL 算法缓解模拟用户不稳定
+      artifact: env
+      source: synth
+      verifier: state
+      open: paper
+      evidence: τ-bench、τ²-Bench、VitaBench 上有效，并泛化到 ACEBench
+      mirrors: [tau-bench]
+      caveat: 摘要无具体数字；未见代码发布；EnvCraft 对比表称其奖励为 LLM 评审，与此处 state 归类存疑
+    - id: toolace-mt
+      name: ToolACE-MT
+      org: Huawei, Shanghai Jiao Tong University, HIT Shenzhen
+      date: "2025-08"
+      url: https://arxiv.org/abs/2508.12685
+      desc: 非自回归迭代生成多轮 agent 对话：先搭粗粒度骨架，再 mask-and-fill 迭代精化，最后规则+模型离线校验
+      artifact: traj
+      source: synth
+      verifier: rubric
+      open: paper
+      scale: 实验训练集 8,000 条
+      gate: 规则与模型双重离线校验
+      knob: 迭代精化次数
+      evidence: Llama3.1-8B 训练后 τ-bench 整体 20.6（多智能体模拟基线 15.9），ACEBench 多轮 51.0（基线 48.0），并评 BFCL-v3；ICLR 2026
+      mirrors: [bfcl, tau-bench]
+      caveat: 未见数据或代码发布；规模与增益较小
+    - id: synthagent
+      name: SYNTHAGENT (Mock Worlds, Real Skills)
+      org: University of Science and Technology of China
+      date: "2026-01"
+      url: https://arxiv.org/abs/2601.22511
+      desc: 教师模型合成任务与工具生态并改写为刻意欠指定指令；LLM 用户模拟器给私有信息，mock 工具稳定返回，任务级 rubric 奖励
+      artifact: rl
+      source: synth
+      verifier: rubric
+      open: code
+      gate: rubric 覆盖必需子目标、用户交互与禁止行为
+      evidence: 14 个数学/搜索/工具数据集（含 BFCL、τ²）上小模型超更大基线
+      mirrors: [bfcl]
+      caveat: 仓库仅提供部分合成任务与 rubric
+    - id: inftool
+      name: InfTool
+      org: Sichuan University, IQuest Research, Beihang University
+      date: "2025-12"
+      url: https://arxiv.org/abs/2512.23611
+      desc: 只给原始 API 规格，用户模拟器、调用助手与 MCP 服务器三智能体生成已验证轨迹，GRPO 训练后再生成，闭环迭代
+      artifact: traj
+      source: synth
+      verifier: rubric
+      open: paper
+      gate: GRPO 门控奖励；改进后模型针对能力缺口再合成
+      evidence: 32B 基座 BFCL 19.8→70.9%（全合成数据，无人工标注）
+      mirrors: [bfcl]
+    - id: terrarium
+      name: Terrarium
+      org: Peking University, Tencent WeChat, Fudan University
+      date: "2026-10"
+      url: https://arxiv.org/abs/2610.14860
+      desc: 把公开网页信息与应用内观察整理成 App 规格，合成状态可变可重置的 App World，并生成带结果 rubric 的任务包
+      artifact: env
+      source: mined
+      verifier: rubric
+      open: paper
+      scale: 275 个 App World、13,344 个任务
+      gate: 通过 agent rollout 迭代校验与修补环境和任务；rubric 只评结果不规定参考轨迹
+      evidence: Qwen3 4B/8B/14B 平均 τ² +18.34 pp、AppWorld +10.94 pp
+      mirrors: [tau-bench]
+    - id: davinci-agency
+      name: daVinci-Agency
+      org: GAIR, Shanghai Innovation Institute, Shanghai Jiao Tong University, PolyU
+      date: "2026-02"
+      url: https://arxiv.org/abs/2602.02619
+      desc: 从真实仓库的 PR 链挖长程监督：连续提交做渐进任务分解，统一功能目标保持一致，bug 修复历史提供可验证精化
+      artifact: traj
+      source: mined
+      verifier: exec
+      open: full
+      scale: 239 条轨迹，平均 8.5 万 token、116 次工具调用
+      evidence: GLM-4.6 仅用 239 条样本微调，Toolathlon 相对提升 47%
+      mirrors: [toolathlon]
+      caveat: 数据源为软件 PR，与 coding.swe 交叉；HF 数据集许可证标为 other
+    - id: envopt
+      name: EnvOpt
+      org: Microsoft Research
+      date: "2026-11"
+      url: https://arxiv.org/abs/2611.41901
+      desc: 数据 agent 把策略失败整理成可追溯行为图，规划并迭代构建针对性工具使用环境，随目标模型变化闭环更新
+      artifact: env
+      source: evolved
+      verifier: exec
+      open: code
+      gate: 内层 build-review 循环检查环境是否忠实实现训练目标
+      evidence: Qwen3-4B/8B/30B-A3B 上 10 轮持续提升 τ²、BFCL-v4 多轮与 AppWorld，原生 Codex 数据 agent 无一致提升
+      mirrors: [tau-bench, bfcl]
+      caveat: 代码 MIT 已发布，模型检查点 coming soon
+    - id: behaviorpilot
+      name: BehaviorPilot
+      org: PICO, Peking University
+      date: "2026-11"
+      url: https://arxiv.org/abs/2611.39666
+      desc: 从开源轨迹归纳层级化工具使用行为分类，按目标行为组合合成可执行任务，并按各行为失败率分配合成预算补弱
+      artifact: traj
+      source: synth
+      verifier: state
+      open: paper
+      gate: 保留通过任务校验且覆盖目标行为的 rollout
+      knob: 按行为均衡验证集上的逐行为失败率分配合成预算
+      evidence: Qwen3-8B 在 VitaBench、BFCL V4 多轮、τ² 上基准均分为所比基线最佳，整体超 Qwen3-32B
+      mirrors: [bfcl, tau-bench]
+      caveat: 数据与模型"将发布"
+    - id: compoworld
+      name: CompoWorld
+      org: AllSpark Research
+      date: "2026-09"
+      url: https://arxiv.org/abs/2609.33665
+      desc: 编码 agent 把工具规格实现为带类型状态与共享接口的可验证服务，难实现者由世界模型代管，随机游走跨服务组合任务
+      artifact: env
+      source: synth
+      verifier: rubric
+      open: paper
+      scale: 448 个服务、10,130 个工具；3K SFT 轨迹 + 1K RL 任务
+      gate: 服务须通过验证；跨服务任务可生成且可验证
+      evidence: Qwen3.6-35B-A3B 八个基准均分 +9.17；AutomationBench 超 Claude Opus 4.6
+      mirrors: [automationbench]
+      caveat: 论文给出的 GitHub 仓库访问返回 404；RL 用 Completion-Focused Rubric Reward
+    - id: turtle
+      name: TURTLE
+      org: Stanford University, Google DeepMind, University of Washington
+      date: "2026-10"
+      url: https://arxiv.org/abs/2610.27307
+      desc: 无监督环境设计演化现有工具任务：proposer 按 solver 实测表现获奖励出难而可解的题，反馈生成器总结轨迹供其利用
+      artifact: eval
+      source: evolved
+      verifier: state
+      open: paper
+      knob: proposer 奖励瞄准目标难度区间
+      evidence: Gemma 4 31B-it 下 AppWorld 难题占比 +165%，在 AppWorld、τ-Bench、AutomationBench 上提高任务多样性并引出更多失败模式
+      mirrors: [tau-bench, automationbench]
+      caveat: 主要用于评测集再生成，未报告训练增益
+    - id: clawloop
+      name: ClawLoop
+      date: "2026-10"
+      url: https://arxiv.org/abs/2610.14118
+      desc: 无外部教师的 harness 原生自改进循环：两类例程合成任务并按诊断增长难度，双重校验后训练，诊断报告反馈下一轮
+      artifact: env
+      source: evolved
+      verifier: rubric
+      open: paper
+      gate: agent-free 与 agent-based 双重任务校验
+      knob: 基于诊断的难度增长
+      evidence: Qwen3.6-27B 在 SkillsBench、Claw-Eval-Live、ClawGym-Bench 上持续提升；迭代任务迁移到 Qwen3.5-4B/9B 仍全面提升
+      mirrors: [skillsbench]
+    - id: evosyn
+      name: EvoSyn
+      org: AWS AI, University of Southern California
+      date: "2026-10"
+      url: https://arxiv.org/abs/2610.12593
+      desc: 用可修订的合成状态显式定义可控交互因素与预算分配，多智能体把学习者反馈转成合成修订并扩展合成空间
+      artifact: traj
+      source: evolved
+      verifier: exec
+      open: paper
+      knob: Designer 分配合成方向，新发现因素提升为显式生成控制
+      evidence: τ²-Bench 与 CAR-Bench 平均任务成功率较最强合成基线 +13.3
+      mirrors: [tau-bench]
+    - id: trace-agentic
+      name: TRACE (Capability-Targeted Agentic Training)
+      org: Stanford University
+      date: "2026-04"
+      url: https://arxiv.org/abs/2604.05336
+      desc: 对比成功与失败轨迹识别缺失能力，为每项能力合成奖励该能力的定向环境，各训 LoRA 后组合成 MoE
+      artifact: env
+      source: synth
+      verifier: rubric
+      open: code
+      evidence: τ² +15.3、SWE-bench Verified Pass@1 +15.0，分别超 GEPA、SWE-RL 8.6、8.4 分；rollout 用量不到基线四分之一
+      mirrors: [tau-bench, swe-bench-verified]
+    - id: looptool
+      name: LoopTool
+      org: Shanghai Jiao Tong University, Xiaohongshu
+      date: "2025-11"
+      url: https://arxiv.org/abs/2511.09148
+      desc: 模型感知的闭环数据演化：贪心能力探测定位短板，开源评审模型纠正标注错误，按失败扩展新难样本
+      artifact: traj
+      source: evolved
+      verifier: rubric
+      open: full
+      scale: LoopTool-23k
+      gate: Judgement-Guided Label Verification 逐轮纠错
+      evidence: 8B 模型超过其 32B 数据生成器，BFCL-v3 与 ACEBench 同尺寸 SOTA
+      mirrors: [bfcl]
+      caveat: 全流程只用开源模型
+    - id: toolweave
+      name: ToolWeave
+      org: IBM Research
+      date: "2026-04"
+      url: https://arxiv.org/abs/2605.12521
+      desc: 构造带内建依赖的工具并按用户目标过滤工作流，细粒度规划显式追踪参数来源，降低参数与工具名幻觉
+      artifact: traj
+      source: synth
+      verifier: rubric
+      open: paper
+      evidence: Llama-3.1-70B 微调后 BFCL-V3 多轮 39.75%（ToolFlow 数据 23.50%）；多步交互占 45%
+      mirrors: [bfcl]
+    - id: gem-text2traj
+      name: GEM
+      org: Meituan, Renmin University of China
+      date: "2026-01"
+      url: https://arxiv.org/abs/2601.10355
+      desc: 从文本语料挖多步问题求解经验，经相关性过滤、工作流与工具抽取、轨迹落地、复杂度精化生成轨迹，并蒸馏为合成器
+      artifact: traj
+      source: mined
+      verifier: rubric
+      open: paper
+      evidence: GEM-32B BFCL V3 多轮 +16.5%；部分超过用 τ-bench 航空/零售域内数据训练的模型
+      mirrors: [bfcl, tau-bench]
+    - id: coevolve
+      name: CoEvolve
+      org: AMAP, Alibaba Group
+      date: "2026-04"
+      url: https://arxiv.org/abs/2604.15840
+      desc: 从 rollout 提取遗忘与不确定性信号定位易错交互模式，引导 LLM 合成任务，经环境交互验证后更新数据分布
+      artifact: rl
+      source: evolved
+      verifier: exec
+      open: code
+      evidence: AppWorld 与 BFCL 上 Qwen2.5-7B / Qwen3-4B / Qwen3-30B-A3B 绝对提升 19.43 / 15.58 / 18.14%；ACL 2026
+      mirrors: [bfcl]
+    - id: genenv
+      name: GenEnv
+      org: Princeton University, ByteDance Seed
+      date: "2025-12"
+      url: https://arxiv.org/abs/2512.19682
+      desc: agent 与生成式环境模拟器难度对齐共演化，模拟器作为动态课程按 α-Curriculum 奖励生成贴合当前能力的任务
+      artifact: gen
+      source: synth
+      verifier: sim
+      open: code
+      knob: α-Curriculum Reward 对齐任务难度与当前能力
+      evidence: API-Bank、ALFWorld、BFCL、Bamboogle、TravelPlanner 上较 7B 基线最高 +40.3%；比 Gemini 2.5 Pro 离线增广少用 3.3 倍数据
+      mirrors: [bfcl]
+      caveat: 仓库标注 NeurIPS 2026
+    - id: spade
+      name: SPADE
+      date: "2026-08"
+      url: https://arxiv.org/abs/2608.19197
+      desc: 单一 LLM 兼任环境设计者（写 Gym 式 reset/step 的长程有状态环境代码）与求解者，以有无特权提示的回报差估计遗憾自博弈
+      artifact: gen
+      source: synth
+      verifier: exec
+      open: full
+      scale: 已发布 7,872 个验证过的 Python 环境（GPT-5.5 静态语料）及 4B/8B/30B-A3B 检查点
+      knob: 遗憾信号驱动设计者瞄准能力边缘；以预训练文档为设计依据并累积环境记忆
+      evidence: 30B 规模较最强固定环境基线：BFCL-v4 多轮 +5.7、ACEBench-Agent +13.9；8 个推理基准均值 +5.3
+      mirrors: [bfcl]
+      caveat: 作者标注 work in progress
+    - id: sap
+      name: SAP (State-Guided Data Synthesis with Argument Provenance)
+      date: "2026-09"
+      url: https://arxiv.org/abs/2609.06124
+      desc: 在工具 FSM 上加权随机游走，绑定每个参数的来源（provenance）并逐组执行、逐轮校验，合成长程参数依赖的多轮轨迹
+      artifact: traj
+      source: synth
+      verifier: exec
+      open: full
+      gate: 参数须绑定到已执行历史；逐轮校验
+      evidence: SAP-4B 在 τ² 上匹配或超过多数 8B 基线；EMNLP 2026
+      mirrors: [tau-bench, bfcl]
+      caveat: README 自述 BFCL v4 上 4B 落后 8B 基线
+    - id: dive
+      name: DIVE
+      org: Fudan University, MiniMax
+      date: "2026-03"
+      url: https://arxiv.org/abs/2603.11076
+      desc: 反转合成顺序：先执行多样真实工具收集证据，再反推严格由轨迹蕴含的任务，沿工具池覆盖与单任务工具组合两轴扩多样性
+      artifact: traj
+      source: reverse
+      verifier: match
+      open: paper
+      scale: 5 个领域 373 个工具；4.8 万 SFT + 3.2K RL
+      knob: 工具池覆盖度与单任务工具组合多样性
+      evidence: Qwen3-8B 九个 OOD 基准均分 +22，超最强 8B 基线 68；Toolathlon 由近零升到 8.3
+      mirrors: [toolathlon]
+      caveat: 多样性扩展胜过数量扩展（4 倍少数据）为作者自报
+    - id: logigen
+      name: LOGIGEN
+      org: Baidu, Tsinghua University
+      date: "2026-02"
+      url: https://arxiv.org/abs/2603.00540
+      desc: 三智能体：Architect 把自然语言政策编译为数据库硬约束，Set Designer 设边界状态触发冲突，Explorer 搜因果解路径
+      artifact: env
+      source: synth
+      verifier: state
+      open: paper
+      scale: 8 个领域 2 万个复杂任务
+      gate: 精确状态等价检查保证有效性；RL 用稠密状态奖励
+      evidence: LOGIGEN-32B(RL) τ² 成功率 79.5%（基座 40.7%）
+      mirrors: [tau-bench]
+    - id: toumaii
+      name: TOUMAII / TOUMAII-Gen
+      org: Technical University of Munich (TUM.ai), IBM Research
+      date: "2026-11"
+      url: https://arxiv.org/abs/2611.26722
+      desc: 以现有工具调用 SFT 数据为源，用模型自然产生的调用失败构造并校验 DPO 偏好对的源无关生成管线
+      artifact: traj
+      source: synth
+      verifier: match
+      open: full
+      scale: 约 450 万对（由 Toucan-1.5M 三个子集派生）+ ToolACE 派生 100,846 对
+      evidence: 3B 模型 DPO 后与其他高质量工具调用偏好数据集持平
+      caveat: workshop 论文；增益仅为与已有偏好数据持平
+    - id: mimesis
+      name: MIMESIS
+      org: Meta Superintelligence Labs
+      date: "2026-10"
+      url: https://arxiv.org/abs/2610.09484
+      desc: 用人类对话加显式推理监督与 13 种真实用户行为模式训练用户模拟器，冻结后作为多轮 RL 训练环境
+      artifact: tool
+      source: mined
+      verifier: sim
+      open: code
+      evidence: 9B 模拟器 SOUL-Index 65.7 超最强前沿模型；用其训练的 agent 在 9 个未见模拟器下均优于用 GPT-5.5 作模拟用户训练
+      caveat: 下游 8 个交互环境是否含 τ-bench 未核实
+    - id: hardgen
+      name: HardGen
+      org: Inclusion AI (Ant Group), Zhejiang University
+      date: "2026-01"
+      url: https://arxiv.org/abs/2601.01498
+      desc: 基于 agent 失败案例构建动态 API 图采样困难轨迹，据此实例化抽象高级工具与困难查询，生成可验证 CoT 并闭环精化
+      artifact: traj
+      source: evolved
+      verifier: rubric
+      open: paper
+      evidence: 4B 模型在 BFCLv3 上超 GPT-5.2、Gemini-3-Pro、Claude-Opus-4.5 等（作者自报）
+      mirrors: [bfcl]
+      caveat: 代码、模型、数据"将开源"；与已收录 FunReason-MT 同团队
+    - id: sentinel
+      name: SENTINEL
+      org: Northeastern University
+      date: "2026-06"
+      url: https://arxiv.org/abs/2606.12908
+      desc: 跟踪每个训练任务结果并持续生成针对当前策略弱点的新任务：已掌握的加难、从未解的造简化变体、部分解失败转为新任务
+      artifact: rl
+      source: evolved
+      verifier: state
+      open: paper
+      knob: 按任务掌握度加难或降难
+      evidence: SFT+SENTINEL 使 Qwen3.5-27B τ-Knowledge 25.0→60.8%；三个域上通过率优于 GRPO
+      mirrors: [tau-bench]
+- subdomain: agents.general
+  pipelines:
+    - id: clawgym
+      name: ClawGym
+      org: Renmin University of China (Gaoling School of AI), IQuest Research, Beihang University
+      date: "2026-04"
+      url: https://arxiv.org/abs/2604.26904
+      desc: 面向 Claw 式个人 agent：由 persona 意图与 skill 操作合成任务，配真实感 mock 工作区与代码+rubric 混合校验
+      artifact: env
+      source: synth
+      verifier: exec
+      open: data
+      scale: ClawGym-SynData 13.5K 过滤后任务；ClawGym-Bench 200 题
+      gate: 代码校验与 rubric 校验混合；校验质量评估与可解性检查；基准经自动过滤和人机复核
+      evidence: 任务与轨迹被 RES、HarnessBandit、ClawLoop 等后续工作用于训练或评测
+      caveat: HF 已见 ClawGym-Task 与 ClawGym-Trajectory，未标许可证；未对 Agent Arena 报告结果
+    - id: clawenvkit
+      name: ClawEnvKit / Auto-ClawEval
+      date: "2026-04"
+      url: https://arxiv.org/abs/2604.18543
+      desc: 从自然语言描述按需生成 Claw 式 agent 环境：解析器抽参数，生成器产出任务规格、工具接口与评分配置，校验器查一致性
+      artifact: gen
+      source: synth
+      verifier: rubric
+      open: full
+      scale: Auto-ClawEval 1,040 个环境、24 类
+      gate: 校验器检查可行性、多样性、结构有效性与内部一致性
+      evidence: 一致性与清晰度达到或超过人工环境，成本低约 13,800 倍；评测覆盖 4 个模型家族、8 种 harness
+      caveat: 主要用于评测；按需生成训练环境为作者主张，未报告训练增益
+    - id: envcraft
+      name: EnvCraft (ClawForge)
+      org: Harbin Institute of Technology
+      date: "2026-09"
+      url: https://arxiv.org/abs/2609.05576
+      desc: 环境合成引擎构建沙箱隔离工作区（状态+工具+文档），拓扑感知数据引擎按工具依赖图采样生成连贯多轮任务
+      artifact: env
+      source: synth
+      verifier: exec
+      open: full
+      scale: 139 个交互环境、19,777 个任务
+      gate: 静态 AST 分析加运行期双阶段审计；代码检查判分
+      evidence: Qwen3/3.5 8B–32B RL 后 Claw 式基准最高 +11.9%、通用工具基准最高 +8.0%，推理 token 成本下降
+      caveat: GitHub README 项目名为 ClawForge，与论文名不一致；org 依通讯作者邮箱推定
+    - id: recursive-env-scaling
+      name: Recursive Environment Scaling (RES)
+      date: "2026-10"
+      url: https://arxiv.org/abs/2610.16397
+      desc: 保持任务目标不变，proposer 递归改变信息获取、资源关系与执行依赖，经执行校验后跨轮继承，用于加难评测并采训练轨迹
+      artifact: env
+      source: evolved
+      verifier: exec
+      open: paper
+      knob: 递归继承轮数与依赖组合
+      evidence: Claw-Eval-Live 上 6 个模型成功率降 57.14–77.14 pp；等量轨迹 SFT 在 9 组模型-基准比较中均胜原轨迹 7.00–14.61 pp
+      caveat: 代码仓库仅占位"to be released"；种子任务来自 ClawGym 等现有基准
+    - id: qwen-agentworld
+      name: Qwen-AgentWorld
+      org: Qwen Team, Alibaba
+      date: "2026-06"
+      url: https://arxiv.org/abs/2606.24597
+      desc: 用 1000 万+ 条 7 个领域真实环境交互轨迹经 CPT/SFT/RL 训练语言世界模型，作为可控环境模拟器供 agentic RL
+      artifact: tool
+      source: mined
+      verifier: sim
+      open: data
+      scale: 训练用 1000 万+ 条交互轨迹，7 个领域；发布 35B-A3B 模型与 AgentWorldBench
+      evidence: 作为解耦环境模拟器支撑数千个环境的 agentic RL，增益超过仅用真实环境训练；世界模型训练作热身提升 7 个 agentic 基准
+      caveat: 只发布 35B-A3B 权重与评测集 AgentWorldBench（Apache 2.0），训练轨迹与 397B 模型未发布
+    - id: plan-rewardbench
+      name: Plan-RewardBench
+      org: Nanjing University, AMAP (Alibaba Group)
+      date: "2026-04"
+      url: https://arxiv.org/abs/2604.08178
+      desc: 工具使用场景的轨迹级偏好基准：多模型自然 rollout 作正例，规则扰动与最小编辑 LLM 扰动构造易混淆难负例
+      artifact: eval
+      source: synth
+      verifier: pref
+      open: full
+      scale: 四类任务族（安全拒绝、工具无关/不可用、复杂规划、错误恢复）
+      gate: 正例经验证；难负例由规则扰动与最小编辑扰动生成
+      evidence: 生成式、判别式与 LLM-as-Judge 三类评估器均吃力，长轨迹上明显退化；ACL 2026 主会
+      caveat: 是奖励模型评测集而非 Agent Arena 式真实会话；作者称可作为构造 agentic 偏好数据的蓝图；数据 CC BY 4.0

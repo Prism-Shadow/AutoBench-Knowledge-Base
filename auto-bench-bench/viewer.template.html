@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Benchmark Tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference catalogue engineers scan and filter
+   IDEA a pharmacy box label: blocks of colour carry the counts, the leaflet inside carries the detail
+   PICTURE the domain strip: every benchmark is one cell, grouped by domain, coloured by status
+   COLOUR white ground, black ink, emerald #00a86b for frontier, pale pink #ffd6e0 block, night #04140d
+   TYPE Schibsted Grotesk 800 for titles, 400/600 for text
+   LAYOUT laptop: emerald title block + pink strip block side by side, tree below; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0f0d,#e8f3ee);--mute:light-dark(#5b6660,#93a89d);--rule:light-dark(#e3e8e5,#173126);--em:#00a86b;--em-ink:light-dark(#007a4e,#3ad49a);--pink:light-dark(#ffd6e0,#3a1d26);--pink-ink:light-dark(#8a1f3d,#ffb3c6);--card:light-dark(#f6faf8,#0a1f16)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+a{color:var(--em-ink)}
+.box{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.lab{background:var(--em);color:#fff;padding:clamp(24px,4vw,48px) max(4vw,16px)}
+.lab h1{font-weight:800;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.lab p{margin:0 0 18px;max-width:34em;opacity:.95}
+.nums{display:flex;flex-wrap:wrap;gap:6px 28px}
+.nums b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1.1}
+.nums span{font-size:14px}
+.strip{background:var(--pink);padding:clamp(24px,4vw,48px) max(4vw,16px);display:flex;flex-direction:column;gap:10px}
+.strip h2{margin:0;font-size:17px;font-weight:600;color:var(--pink-ink)}
+.drow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2.2em;gap:10px;align-items:center;text-decoration:none;color:var(--ink);border-radius:6px;padding:2px 4px}
+.drow:hover,.drow:focus-visible{background:color-mix(in srgb,var(--bg) 55%,transparent);outline:none}
+.drow .n{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drow .c{font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.cells{display:flex;flex-wrap:wrap;gap:2px}
+.cells i{width:10px;height:14px;border-radius:2px;background:var(--ink);opacity:.85}
+.cells i.frontier{background:var(--em);opacity:1}
+.cells i.saturated{opacity:.35}
+.cells i.candidate{background:none;border:1.5px solid var(--em);box-sizing:border-box}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--pink-ink);margin-top:4px}
+.key i{display:inline-block;width:10px;height:12px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:-1px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule);padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar input,.bar select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:8px;padding:9px 12px;min-height:44px}
+.bar input{flex:1 1 16em}
+.bar input:focus-visible,.bar select:focus-visible,.bar button:focus-visible{outline:2px solid var(--em);outline-offset:1px}
+.bar button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:var(--bg);color:var(--ink);cursor:pointer}
+.bar button:hover{border-color:var(--em)}
+.bar .hits{font-size:14px;color:var(--mute);white-space:nowrap}
+main{padding:8px max(4vw,16px) 64px;max-width:1240px}
+.dom{padding-top:28px}
+.dom>h2{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0}
+.dom>h2 small{font-size:16px;font-weight:400;color:var(--mute);margin-left:10px;letter-spacing:0}
+.dom .desc{margin:6px 0 4px;max-width:70ch}
+.dom .labels{font-size:14px;color:var(--mute);margin:0 0 8px}
+.sub{margin:14px 0 0 6px;padding-left:18px;border-left:2px solid var(--rule)}
+.sub>h3{position:relative;font-size:18px;font-weight:600;margin:0 0 6px}
+.sub>h3::before{content:"";position:absolute;left:-20px;top:.75em;width:14px;border-top:2px solid var(--rule)}
+.sub>h3 small{font-weight:400;color:var(--mute);font-size:14px;margin-left:6px}
+.leaf{display:grid;grid-template-columns:minmax(10em,15em) minmax(0,1fr) auto;gap:4px 16px;padding:8px 0;border-top:1px solid var(--rule);align-items:baseline}
+.leaf .nm{font-weight:600}
+.leaf .nm a{color:var(--ink);text-decoration-color:color-mix(in srgb,var(--em) 60%,transparent);text-underline-offset:3px}
+.leaf .vs{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.leaf .ds{font-size:15px}
+.leaf .src{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.tag{font-size:13px;padding:1px 8px;border-radius:99px;white-space:nowrap;border:1px solid currentColor}
+.tag.frontier{color:var(--em-ink)}
+.tag.active{color:var(--ink)}
+.tag.saturated{color:var(--pink-ink)}
+.tag.candidate{color:var(--em-ink);border-style:dashed}
+.empty{padding:40px 0;color:var(--mute)}
+footer{border-top:1px solid var(--rule);padding:20px max(4vw,16px) 40px;font-size:14px;color:var(--mute)}
+footer li{margin:2px 0}
+@media(max-width:900px){.box{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bar{position:static}.drow{grid-template-columns:6.5em minmax(0,1fr) 2em}.leaf{grid-template-columns:minmax(0,1fr) auto}.leaf .ds{grid-column:1/-1;grid-row:2}.sub{margin-left:0;padding-left:12px}.sub>h3::before{left:-14px;width:10px}}
+</style>
+</head>
+<body>
+<section class="box">
+  <div class="lab">
+    <h1 id="title">LLM Benchmark Tree</h1>
+    <p id="lede">主流大模型评测基准的分类树：root → domain → 子类 → benchmark。Domain 取 9 家厂商 2026 下半年旗舰发布评测表分组的共识，冲突时以 Anthropic 为先。</p>
+    <div class="nums" id="nums"></div>
+  </div>
+  <div class="strip">
+    <h2>每格一个 benchmark，按 domain 分组</h2>
+    <div id="strip"></div>
+    <div class="key"><span><i style="background:var(--em)"></i>frontier 旗舰发布表在用</span><span><i style="background:none;border:1.5px solid var(--em);box-sizing:border-box"></i>candidate 新评测待观察</span><span><i></i>active 在用但未进旗舰表</span><span><i style="opacity:.35"></i>saturated 饱和</span></div>
+  </div>
+</section>
+<div class="bar">
+  <input id="q" type="search" placeholder="搜索 benchmark、说明或子类…" aria-label="搜索">
+  <select id="st" aria-label="状态"><option value="">全部状态</option><option value="frontier">frontier</option><option value="candidate">candidate</option><option value="active">active</option><option value="saturated">saturated</option></select>
+  <select id="sr" aria-label="来源"><option value="">全部来源</option></select>
+  <button id="reset" type="button">重置</button>
+  <span class="hits" id="hits"></span>
+</div>
+<main id="tree"></main>
+<footer><b>来源</b><ul id="srcs"></ul><p id="upd"></p></footer>
+<script>
+{
+const T = /*__DATA__*/null;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const srcs = Object.fromEntries(T.sources.map(s => [s.id, s]));
+const doms = T.children;
+const all = doms.flatMap(d => d.children.flatMap(s => s.children));
+const nSub = doms.reduce((a, d) => a + d.children.length, 0);
+const nFront = all.filter(b => b.status === "frontier").length;
+
+$("nums").innerHTML = [[doms.length, "domain"], [nSub, "子类"], [all.length, "benchmark"], [nFront, "frontier"]]
+  .map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+$("strip").innerHTML = doms.map(d => {
+  const bs = d.children.flatMap(s => s.children);
+  return `<a class="drow" href="#${esc(d.id)}"><span class="n">${esc(d.name)}</span><span class="cells">${bs.map(b => `<i class="${esc(b.status)}" title="${esc(b.name)}"></i>`).join("")}</span><span class="c">${bs.length}</span></a>`;
+}).join("");
+$("sr").innerHTML += T.sources.map(s => `<option value="${esc(s.id)}">${esc(s.short)}</option>`).join("");
+$("srcs").innerHTML = T.sources.map(s => `<li><b>${esc(s.short)}</b>：${esc(s.name)}${s.url ? ` — <a href="${esc(s.url)}">${esc(s.url)}</a>` : ""}</li>`).join("");
+$("upd").textContent = `更新于 ${T.meta.updated}。由 taxonomy.yaml 经 build.py 生成。另有 ${T.archive.length} 个已退场的 benchmark 移入归档，见 TREE.md。`;
+
+const leaf = b => {
+  const nm = b.url ? `<a href="${esc(b.url)}">${esc(b.name)}</a>` : esc(b.name);
+  const cited = (b.cited_by || []).map(c => esc(srcs[c].short)).join(" · ");
+  return `<div class="leaf"><div class="nm">${nm}${b.version ? `<span class="vs">${esc(b.version)}</span>` : ""}</div>
+    <div class="ds">${esc(b.desc)}${cited ? `<span class="src">见于 ${cited}</span>` : ""}</div>
+    <span class="tag ${esc(b.status)}">${esc(b.status)}</span></div>`;
+};
+
+const render = () => {
+  const q = $("q").value.trim().toLowerCase(), st = $("st").value, sr = $("sr").value;
+  const hit = (b, s) => (!st || b.status === st) && (!sr || (b.cited_by || []).includes(sr)) &&
+    (!q || [b.name, b.version, b.desc, s.name, s.name_en, ...(b.aliases || [])].join(" ").toLowerCase().includes(q));
+  let n = 0;
+  const html = doms.map(d => {
+    const subs = d.children.map(s => {
+      const bs = s.children.filter(b => hit(b, s));
+      n += bs.length;
+      return bs.length ? `<div class="sub"><h3>${esc(s.name)}<small>${esc(s.name_en)}</small></h3>${bs.map(leaf).join("")}</div>` : "";
+    }).join("");
+    if (!subs) return "";
+    const labels = Object.entries(d.labels || {}).map(([k, v]) => `${esc(srcs[k].short)}「${esc(v)}」`).join("，");
+    return `<section class="dom" id="${esc(d.id)}"><h2>${esc(d.name)}<small>${esc(d.name_en)}</small></h2>
+      ${d.desc ? `<p class="desc">${esc(d.desc)}</p>` : ""}${labels ? `<p class="labels">厂商原始分组：${labels}</p>` : ""}${subs}</section>`;
+  }).join("");
+  $("tree").innerHTML = html || `<p class="empty">没有匹配的 benchmark，换个关键词或清空筛选。</p>`;
+  $("hits").textContent = `${n} / ${all.length}`;
+};
+
+["q", "st", "sr"].forEach(id => $(id).addEventListener("input", render));
+$("reset").addEventListener("click", () => { $("q").value = ""; $("st").value = ""; $("sr").value = ""; render(); });
+render();
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+</script>
+</body>
+</html>

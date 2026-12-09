@@ -1,0 +1,4 @@
+$ abk pipes osworld --verifier execution
+# exit 2
+# stderr
+error: --verifier must be one of exec, state, formal, match, sim, rubric, human, pref; got 'execution' (did you mean exec?)

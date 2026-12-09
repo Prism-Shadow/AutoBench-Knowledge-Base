@@ -1,0 +1,5 @@
+$ abk find --status frontier --open full
+# exit 2
+# stderr
+error: --status filters benchmarks but --open filters pipelines; use one kind per query
+hint: for pipelines of matching benchmarks use: abk pipes <bench-id> [facet filters]

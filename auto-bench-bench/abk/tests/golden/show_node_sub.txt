@@ -1,0 +1,8 @@
+$ abk show work.data
+# exit 0
+work.data  Data Analysis & Tables  [work]  bench 4 · pipes 0 placed here · gaps 4  as_of 2026-12-08
+  dacomp           candidate 0/9  DAComp  pipes 0
+  dabstep          active    0/9  DABstep  pipes 0
+  tableagent-bench active    0/9  TableAgent-Bench  pipes 0
+  tsrbench         active    0/9  TSRBench  pipes 0
+next: abk tree work.data | abk gaps work.data

@@ -1,0 +1,5 @@
+$ abk show osworld-v
+# exit 3
+# stderr
+error: no benchmark or pipeline 'osworld-v'
+did you mean: osworld | worldvqa | jedi-osworld-g

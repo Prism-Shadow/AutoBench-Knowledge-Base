@@ -1,0 +1,19 @@
+$ abk pipes osworld --since 2026-07 --sort date
+# exit 0
+pipes osworld  13 of 31 match --since 2026-07  sort: newest first  as_of 2026-12-08
+  cua-master       2026-11 traj/evolved/state/code CUA-Master
+  autoguiworld     2026-10 traj/synth/sim/paper    AutoGUIWorld
+  mage-cua-forge   2026-10 traj/synth/rubric/paper Mage-CUA-Forge / Mage-VL-Cowork
+  mai-gym          2026-10 env/synth/state/full    MAI-Gym
+  os-helix         2026-10 traj/synth/state/data   OS-Helix
+  os-wizard        2026-10 traj/synth/rubric/paper OS-Wizard
+  softwaregym      2026-10 env/synth/rubric/code   SoftwareGym
+  wildawm          2026-10 env/synth/rubric/code   WildAWM (Agent World Model in the Wild)
+  cua-universe     2026-09 env/synth/rubric/data   CUA-Universe
+  hybridcua        2026-09 traj/synth/state/full   HybridCUA
+  qwen-cua         2026-08 env/synth/exec/paper    Qwen-CUA
+  qwen-ui-agent    2026-07 env/synth/state/paper   Qwen-UI-Agent
+  scalecua-verigen 2026-07 rl/synth/state/full     SCALECUA / VeriGen
+  without --since: 31
+! no edge cites a source yet; 'mirrors' is curated per pipeline, not verified per edge
+next: abk show cua-master autoguiworld mage-cua-forge | abk pipes osworld

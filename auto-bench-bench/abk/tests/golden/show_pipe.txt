@@ -1,0 +1,8 @@
+$ abk show mai-gym
+# exit 0
+mai-gym  MAI-Gym  [pipe · env/synth/state/full · agents.computer]  2026-10  as_of 2026-12-08
+  先构建人设与场景驱动的互联文件/应用记录世界再出题；golden 代码与 verifier 由两次独立合成生成
+  Alibaba Tongyi MAI-UI team · https://arxiv.org/html/2610.20939v1
+  mirrors: mobileworld (frontier 1/9), osworld (frontier 5/9)  [0/2 edges cite a source]
+  ! caveat: 无显式难度分级；任务许可未确认
+next: abk pipes mobileworld --artifact env | abk find --sub agents.computer --kind pipe

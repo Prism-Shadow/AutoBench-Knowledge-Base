@@ -1,0 +1,10 @@
+$ abk pipes osworld --open full --verifier exec,state
+# exit 0
+pipes osworld  4 of 31 match --verifier exec,state --open full  sort: open, then newest  as_of 2026-12-08
+  mai-gym          2026-10 env/synth/state/full      MAI-Gym
+  hybridcua        2026-09 traj/synth/state/full     HybridCUA
+  scalecua-verigen 2026-07 rl/synth/state/full       SCALECUA / VeriGen
+  harbor           2025-08 tool/procedural/exec/full Harbor (+ Harbor Hub, adapters, registr…
+  without --verifier: 8 · --open: 12
+! no edge cites a source yet; 'mirrors' is curated per pipeline, not verified per edge
+next: abk show mai-gym hybridcua scalecua-verigen | abk pipes osworld --verifier exec,state

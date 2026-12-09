@@ -1,0 +1,11 @@
+$ abk pipes lvbench videomme
+# exit 0
+pipes lvbench videomme  6 of 6 match  sort: open, then newest  as_of 2026-12-08
+  videochat3       2026-07 traj/synth/match/full       VideoChat3  → lvbench,videomme
+  molmo2-data      2025-12 traj/human/match/full       Molmo2 数据  → lvbench,videomme
+  plm-data         2025-04 traj/human/match/full       PerceptionLM (PLM) 数据  → videomme
+  llava-video-178k 2024-10 traj/synth/match/data       LLaVA-Video-178K  → videomme
+  longvitu         2025-01 traj/synth/match/paper      LongViTU  → lvbench,videomme
+  vista-400k       2024-12 traj/procedural/match/paper VISTA-400K  → lvbench,videomme
+! no edge cites a source yet; 'mirrors' is curated per pipeline, not verified per edge
+next: abk show videochat3 molmo2-data plm-data | abk pipes lvbench videomme --open full

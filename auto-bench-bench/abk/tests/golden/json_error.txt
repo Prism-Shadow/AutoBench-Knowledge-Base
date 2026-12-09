@@ -1,0 +1,4 @@
+$ abk show zzz --json
+# exit 3
+# stderr
+{"schema": "abk/1", "error": "no benchmark or pipeline 'zzz'", "code": 3, "hints": ["try: abk find zzz"]}

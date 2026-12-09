@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto-Bench-Bench 阶段汇报</title>
+<meta name="claude:search" content="Auto-Bench-Bench 阶段汇报页：一张按领域排列的 benchmark 覆盖地图，标出还没有数据管线的空白；下面是 abk 命令行工具的真实输出、实验室镜像下载状态、E1 试点评测结果，以及它对 builder agent 的用处和下一步。风格像一张测绘地图，浅蓝海面上排着陆地色方块，品红色标出空白。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a stage report shown to colleagues, dense and exact
+   IDEA a survey atlas: benchmarks are land on a sea of tasks, gaps are marked like unsurveyed ground
+   PICTURE coverage map of all 189 benchmarks by domain, shaded by pipeline count, gaps in magenta, with a legend panel
+   COLOUR sea #bfe3ee, land #fbfbf2, contour brown #a8551b, ink #13242e, route magenta #d6127e; night #0d1c24
+   TYPE Overpass 800 + Overpass, CJK falls back to PingFang / Noto Sans SC
+   LAYOUT title and figures across the top, the map full width on a sea band with the legend at its right; phone stacks title, map, legend */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e4eef1);--sea:light-dark(#bfe3ee,#123441);--land:light-dark(#fbfbf2,#1b3a46);--brown:light-dark(#a8551b,#e0955c);--mag:light-dark(#d6127e,#ff5fae);--muted:color-mix(in srgb,var(--ink) 62%,var(--bg));--rule:color-mix(in srgb,var(--ink) 16%,var(--bg));--panel:light-dark(#ffffff,#10262f);--term:light-dark(#13242e,#061219);--termink:#e6f1f3}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Overpass,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4.2vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:17px;color:var(--muted);max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:0;margin-top:22px;border-top:2px solid var(--ink)}
+.fg{padding:10px 14px 4px 0;border-right:1px solid var(--rule)}
+.fg:last-child{border-right:0}
+.fg b{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.fg span{font-size:14px;color:var(--muted)}
+.fg.gap b{color:var(--mag)}
+.sea{background:var(--sea)}
+.atlas{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.dom{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.dom h3{margin:0;font-size:13px;font-weight:600;line-height:1.25}
+.dom h3 small{display:block;color:var(--muted);font-weight:400}
+.tiles{display:flex;flex-wrap:wrap;gap:4px}
+.t{width:22px;height:22px;border-radius:3px;border:0;padding:0;cursor:pointer;position:relative;background:var(--land);box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--ink) 12%,transparent)}
+.t.p1{background:color-mix(in srgb,var(--brown) 30%,var(--land))}
+.t.p2{background:color-mix(in srgb,var(--brown) 62%,var(--land))}
+.t.p3{background:var(--brown)}
+.t.g0{background:var(--land);outline:2px solid var(--mag);outline-offset:-2px}
+.t.fr::after{content:"";position:absolute;left:8px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.t.p3.fr::after{background:var(--land)}
+.t:focus-visible,.t.on{outline:3px solid var(--ink);outline-offset:1px;z-index:1}
+.legend{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px;position:sticky;top:16px}
+.legend h3{margin:0 0 8px;font-size:15px}
+.key{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px 10px;align-items:center;font-size:14px;margin-bottom:14px}
+.key .t{cursor:default}
+.sel{border-top:1px solid var(--rule);padding-top:12px;font-size:14px}
+.sel b{font-size:17px;display:block;line-height:1.3}
+.sel code,.cmd code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.tabs button{font:600 15px Overpass,"PingFang SC",sans-serif;min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible,.copy:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.term{background:var(--term);color:var(--termink);border-radius:8px;overflow:hidden}
+.cmd{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #ffffff22;flex-wrap:wrap}
+.cmd code{font-size:14px;color:#ffd0e6}
+.copy{font:600 13px Overpass,sans-serif;min-height:36px;padding:6px 12px;border-radius:6px;border:1px solid #ffffff44;background:transparent;color:var(--termink);cursor:pointer}
+.term pre{margin:0;padding:14px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;max-height:440px}
+.q{font-size:16px;margin:0 0 10px;min-height:1.6em}
+.row{display:grid;grid-template-columns:5.2em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar{display:flex;height:18px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.bar i{display:block;height:100%}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.keys{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted);margin-top:8px}
+.def{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.def span:first-child{overflow-wrap:anywhere}
+.e1{position:relative;margin-top:34px}
+.e1 .row{grid-template-columns:9.5em minmax(0,1fr) 3.5em}
+.gate{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed var(--mag)}
+.gate span{position:absolute;top:-22px;left:6px;font-size:13px;color:var(--mag);white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:10px;white-space:nowrap}
+.c2{background:color-mix(in srgb,var(--brown) 22%,transparent);color:var(--ink)}
+.c1{background:color-mix(in srgb,var(--brown) 10%,transparent);color:var(--ink);outline:1px solid color-mix(in srgb,var(--brown) 45%,transparent)}
+.c0{background:color-mix(in srgb,var(--mag) 14%,transparent);color:var(--ink);outline:1px solid var(--mag)}
+ol{margin:0;padding-left:1.3em}
+li{margin:0 0 8px}
+.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--rule)}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.atlas{grid-template-columns:minmax(0,1fr)}.legend{position:static}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.dom{grid-template-columns:minmax(0,1fr);gap:4px}.t{width:20px;height:20px}.t.fr::after{left:7px;top:7px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);flex:0 0 5.5em;color:var(--muted);font-size:13px}.def{grid-template-columns:minmax(0,1fr) 5em}.def .bar{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:no-preference){.t{transition:transform .12s}.t:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1 id="title">189 个 benchmark 里，56 个还没有任何数据管线</h1>
+    <p class="lede">Auto-Bench-Bench 把 benchmark 与能为它们造数据的管线做成两棵互相连接的树，用只读 CLI <code>abk</code> 让 agent 一条命令查到现状、对标管线和空白；资源库把每个 benchmark 的论文、代码、数据下载到实验室服务器。下图每个方块是一个 benchmark。</p>
+    <div class="figs" id="figs"></div>
+  </div>
+</header>
+
+<section class="band sea" aria-label="覆盖地图">
+  <div class="wrap atlas">
+    <div id="map"></div>
+    <aside class="legend">
+      <h3>图例</h3>
+      <div class="key">
+        <span class="t g0"></span><span>没有管线（空白）</span>
+        <span class="t p1"></span><span>1–2 条管线</span>
+        <span class="t p2"></span><span>3–9 条</span>
+        <span class="t p3"></span><span>10 条以上</span>
+        <span class="t fr"></span><span>frontier：仍在旗舰发布表里</span>
+      </div>
+      <div class="sel" id="sel" aria-live="polite"></div>
+    </aside>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>abk 一条命令回答一类问题</h2>
+    <p>下面都是 <code>abk</code> 对当前数据的真实输出。每条输出第一行带 <code>as_of</code>，末尾的 <code>next:</code> 给出可以原样运行的后续命令；加 <code>--json</code> 得到结构化结果。</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <p class="q" id="q"></p>
+    <div class="term">
+      <div class="cmd"><code id="cmd"></code><button class="copy" id="copy" type="button">复制命令</button></div>
+      <pre id="out"></pre>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:color-mix(in srgb,var(--sea) 45%,var(--bg))">
+  <div class="wrap cols">
+    <div>
+      <h2 id="mtitle">资源库：已把链接下载到实验室服务器</h2>
+      <p>论文和代码在本机下载后推送到服务器，Hugging Face 数据在服务器上经 hf-mirror 下载。按链接去重存一份，再按 benchmark 建 <code>bench/&lt;id&gt;/</code> 视图。代码只存放，不执行。</p>
+      <div id="kinds"></div>
+      <div class="keys" id="kkeys"></div>
+      <p style="margin-top:14px;font-size:14px;color:var(--muted)" id="mnote"></p>
+    </div>
+    <div>
+      <h2>超过 20 GB 的数据等人批准</h2>
+      <p>单个数据集超过 20 GB 时不下载，只记大小。共享盘要保留至少 1 TB 空闲。</p>
+      <div id="def"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>E1 试点：token 没过门槛</h2>
+      <p>同一批 dev 题，B 组让 agent 用 shell 和 python 直接读仓库里的 JSON，C 组用 <code>abk</code>。两组 F1 都是 1.00，没有编造 id。预先定下的门槛是"F1 持平，且 token 不超过 B 的 50%"。</p>
+      <div class="e1" id="e1"></div>
+      <p style="margin-top:18px;font-size:14px;color:var(--muted)">C 组 token 占 B 组的比例。冷启动：每题新开一个 haiku agent，6 题平均；固定开销约 43k token。只有一个模型家族，每格只跑 1 次。</p>
+    </div>
+    <div>
+      <h2>结论：价值不在省 token</h2>
+      <p>题目是"函数可算"的，B 组写几行 python 就能算出同样答案，所以准确率分不出高下；一次答 20 题时，B 读懂数据结构的成本被摊薄，C 几乎不省。</p>
+      <p>对一个要跑几个小时的 builder agent，查资料多花几千 token 无关紧要。<code>abk</code> 真正给出的是模型和网页给不了的三样东西：带日期的现状判断（frontier、发布表引用），benchmark 与管线之间带类型的关系，以及空白清单。再加上校园网连不上 GitHub 和 Hugging Face，服务器上的镜像是 agent 拿到原始材料的唯一途径。</p>
+      <p>所以下一版 E1 要改成"构建任务"评测：给定目标 benchmark，比较有无知识库和镜像时，agent 造出的题能否通过目标自己的判分检查、要多久、是否和测试集重叠。</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:color-mix(in srgb,var(--sea) 30%,var(--bg))">
+  <div class="wrap">
+    <h2>对 builder agent：选目标已经够用，"怎么造"还缺材料</h2>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>builder 的步骤</th><th>需要什么</th><th>现在能给</th><th>状态</th></tr></thead>
+        <tbody id="flow"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>下一步</h2>
+      <ol>
+        <li>为 10–20 个 frontier benchmark 写目标规格卡：题目格式、样例、运行环境、判分器在仓库里的位置、计分、划分。镜像里已有原材料，可由 agent 离线抽取再人工核对。</li>
+        <li>镜像与这些目标相关、代码和数据都开源的管线，供 builder 复用组件。</li>
+        <li>把 <code>mirrors</code> 边升级为带"怎么对齐"和出处的对象。</li>
+        <li>用镜像里的测试集生成指纹，提供防污染查重。</li>
+        <li>把 E1 改成构建任务评测，过了门槛再做写入闭环（propose / accept）。</li>
+      </ol>
+    </div>
+    <div>
+      <h2>需要决定</h2>
+      <ol>
+        <li>builder agent 主要造训练数据与环境，还是造新 benchmark：决定防污染和质量指标哪个优先。</li>
+        <li>超过 20 GB 的数据集要不要下（合计约 5 TB，RoboDojo 一个就占约 3.7 TB）。</li>
+        <li>gated 数据集需要用团队的 Hugging Face 账号接受条款，再在服务器上配置 token。</li>
+        <li>E1 用哪两个模型家族、多少预算；token 按总量还是扣除固定开销计。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    数据：<code>taxonomy.json</code>、<code>pipelines.json</code>、<code>assets.json</code>（2026-12-08 构建）；镜像状态取自服务器清单 <span id="pulled"></span>，代码仓库仍在补下。E1 数字见 <code>abk/DESIGN.md</code> 第 11.4 节。
+  </div>
+</footer>
+
+<script>
+{
+const D = {"domains": [{"name": "编程与软件工程", "items": [{"id": "frontier-swe", "name": "FrontierSWE", "status": "frontier", "cited": 7, "pipes": 1, "sub": "仓库级软件工程"}, {"id": "deepswe", "name": "DeepSWE", "status": "frontier", "cited": 6, "pipes": 2, "sub": "仓库级软件工程"}, {"id": "frontiercode", "name": "FrontierCode", "status": "frontier", "cited": 5, "pipes": 0, "sub": "仓库级软件工程"}, {"id": "swe-marathon", "name": "SWE-Marathon", "status": "frontier", "cited": 4, "pipes": 2, "sub": "仓库级软件工程"}, {"id": "cursorbench", "name": "CursorBench", "status": "frontier", "cited": 3, "pipes": 1, "sub": "仓库级软件工程"}, {"id": "swe-sweep", "name": "SWE-sweep", "status": "frontier", "cited": 2, "pipes": 1, "sub": "仓库级软件工程"}, {"id": "swe-bench-pro", "name": "SWE-bench Pro", "status": "frontier", "cited": 1, "pipes": 29, "sub": "仓库级软件工程"}, {"id": "specengineeringbench", "name": "SpecEngineeringBench", "status": "candidate", "cited": 0, "pipes": 0, "sub": "仓库级软件工程"}, {"id": "swe-cowork", "name": "SWE-CoWork", "status": "candidate", "cited": 0, "pipes": 0, "sub": "仓库级软件工程"}, {"id": "terminal-bench", "name": "Terminal-Bench", "status": "frontier", "cited": 8, "pipes": 18, "sub": "终端与命令行"}, {"id": "programbench", "name": "ProgramBench", "status": "frontier", "cited": 5, "pipes": 3, "sub": "从零构建与软件复刻"}, {"id": "nl2repo", "name": "NL2Repo-Bench", "status": "frontier", "cited": 4, "pipes": 7, "sub": "从零构建与软件复刻"}, {"id": "vibe-code-bench", "name": "Vibe Code Bench", "status": "frontier", "cited": 2, "pipes": 3, "sub": "从零构建与软件复刻"}, {"id": "code-arena-webdev", "name": "Code Arena (WebDev)", "status": "frontier", "cited": 3, "pipes": 7, "sub": "Web 前端与视觉设计"}, {"id": "designarena", "name": "DesignArena", "status": "frontier", "cited": 1, "pipes": 3, "sub": "Web 前端与视觉设计"}, {"id": "aa-3d", "name": "AA-3D", "status": "frontier", "cited": 1, "pipes": 0, "sub": "Web 前端与视觉设计"}, {"id": "codeforces", "name": "Codeforces Rating", "status": "frontier", "cited": 1, "pipes": 5, "sub": "算法与竞赛编程"}, {"id": "livecodebench", "name": "LiveCodeBench", "status": "active", "cited": 0, "pipes": 8, "sub": "算法与竞赛编程"}, {"id": "aider-polyglot", "name": "Aider Polyglot", "status": "active", "cited": 0, "pipes": 0, "sub": "函数级代码生成"}]}, {"name": "智能体与工具使用", "items": [{"id": "toolathlon", "name": "Toolathlon", "status": "frontier", "cited": 3, "pipes": 5, "sub": "工具调用与 MCP"}, {"id": "mcp-atlas", "name": "MCP-Atlas", "status": "frontier", "cited": 1, "pipes": 6, "sub": "工具调用与 MCP"}, {"id": "mcpmark", "name": "MCPMark", "status": "frontier", "cited": 1, "pipes": 3, "sub": "工具调用与 MCP"}, {"id": "tau-bench", "name": "τ-bench 系列", "status": "frontier", "cited": 1, "pipes": 35, "sub": "工具调用与 MCP"}, {"id": "skillsbench", "name": "SkillsBench", "status": "frontier", "cited": 1, "pipes": 6, "sub": "工具调用与 MCP"}, {"id": "bfcl", "name": "BFCL", "status": "active", "cited": 0, "pipes": 35, "sub": "工具调用与 MCP"}, {"id": "osworld", "name": "OSWorld", "status": "frontier", "cited": 5, "pipes": 31, "sub": "计算机与手机使用（GUI）"}, {"id": "androidworld", "name": "AndroidWorld", "status": "frontier", "cited": 1, "pipes": 14, "sub": "计算机与手机使用（GUI）"}, {"id": "mobileworld", "name": "MobileWorld", "status": "frontier", "cited": 1, "pipes": 6, "sub": "计算机与手机使用（GUI）"}, {"id": "webarena", "name": "WebArena", "status": "frontier", "cited": 1, "pipes": 13, "sub": "计算机与手机使用（GUI）"}, {"id": "wandr", "name": "WANDR", "status": "frontier", "cited": 2, "pipes": 0, "sub": "联网检索与深度研究"}, {"id": "deepsearchqa", "name": "DeepSearchQA", "status": "frontier", "cited": 2, "pipes": 3, "sub": "联网检索与深度研究"}, {"id": "browsecomp", "name": "BrowseComp", "status": "frontier", "cited": 1, "pipes": 22, "sub": "联网检索与深度研究"}, {"id": "widesearch", "name": "WideSearch", "status": "frontier", "cited": 1, "pipes": 7, "sub": "联网检索与深度研究"}, {"id": "researchrubrics", "name": "ResearchRubrics", "status": "frontier", "cited": 1, "pipes": 7, "sub": "联网检索与深度研究"}, {"id": "browsecomp-zh", "name": "BrowseComp-ZH", "status": "active", "cited": 0, "pipes": 12, "sub": "联网检索与深度研究"}, {"id": "agent-arena", "name": "Agent Arena", "status": "frontier", "cited": 3, "pipes": 3, "sub": "通用智能体偏好"}, {"id": "claw-eval", "name": "Claw-Eval", "status": "active", "cited": 0, "pipes": 0, "sub": "通用智能体偏好"}, {"id": "agencybench", "name": "AgencyBench", "status": "active", "cited": 0, "pipes": 0, "sub": "通用智能体偏好"}]}, {"name": "知识工作与专业领域", "items": [{"id": "agents-last-exam", "name": "Agents' Last Exam", "status": "frontier", "cited": 6, "pipes": 0, "sub": "综合知识工作"}, {"id": "gdpval", "name": "GDPval", "status": "frontier", "cited": 5, "pipes": 9, "sub": "综合知识工作"}, {"id": "aa-briefcase", "name": "AA-Briefcase", "status": "frontier", "cited": 4, "pipes": 4, "sub": "综合知识工作"}, {"id": "apex-agents", "name": "APEX-Agents", "status": "frontier", "cited": 3, "pipes": 4, "sub": "综合知识工作"}, {"id": "jobbench", "name": "JobBench", "status": "frontier", "cited": 2, "pipes": 4, "sub": "综合知识工作"}, {"id": "remote-labor-index", "name": "Remote Labor Index (RLI)", "status": "frontier", "cited": 1, "pipes": 0, "sub": "综合知识工作"}, {"id": "gdpx", "name": "GDPx", "status": "frontier", "cited": 1, "pipes": 0, "sub": "综合知识工作"}, {"id": "lifeval", "name": "LifeVal", "status": "frontier", "cited": 1, "pipes": 0, "sub": "综合知识工作"}, {"id": "frontiercowork", "name": "FrontierCowork", "status": "candidate", "cited": 0, "pipes": 0, "sub": "综合知识工作"}, {"id": "theagentcompany", "name": "TheAgentCompany", "status": "active", "cited": 0, "pipes": 0, "sub": "综合知识工作"}, {"id": "automationbench", "name": "AutomationBench", "status": "frontier", "cited": 7, "pipes": 8, "sub": "业务流程自动化"}, {"id": "officeqa-pro", "name": "OfficeQA Pro", "status": "frontier", "cited": 1, "pipes": 1, "sub": "办公文档与表格"}, {"id": "gdp-pdf", "name": "GDP.pdf", "status": "frontier", "cited": 1, "pipes": 0, "sub": "办公文档与表格"}, {"id": "spreadsheetbench", "name": "SpreadsheetBench", "status": "frontier", "cited": 1, "pipes": 2, "sub": "办公文档与表格"}, {"id": "aa-analystagent", "name": "AA-AnalystAgent", "status": "frontier", "cited": 1, "pipes": 2, "sub": "办公文档与表格"}, {"id": "evocowork", "name": "EvoCowork", "status": "candidate", "cited": 0, "pipes": 0, "sub": "办公文档与表格"}, {"id": "omegause-officeval", "name": "OmegaUse-OfficeVal", "status": "candidate", "cited": 0, "pipes": 0, "sub": "办公文档与表格"}, {"id": "dacomp", "name": "DAComp", "status": "candidate", "cited": 0, "pipes": 0, "sub": "数据分析与表格"}, {"id": "dabstep", "name": "DABstep", "status": "active", "cited": 0, "pipes": 0, "sub": "数据分析与表格"}, {"id": "tableagent-bench", "name": "TableAgent-Bench", "status": "active", "cited": 0, "pipes": 0, "sub": "数据分析与表格"}, {"id": "tsrbench", "name": "TSRBench", "status": "active", "cited": 0, "pipes": 0, "sub": "数据分析与表格"}, {"id": "finance-agent", "name": "Finance Agent", "status": "frontier", "cited": 3, "pipes": 2, "sub": "金融"}, {"id": "frontier-finance", "name": "Frontier Finance", "status": "frontier", "cited": 2, "pipes": 2, "sub": "金融"}, {"id": "tax-agent-bench", "name": "Tax Agent Bench", "status": "frontier", "cited": 2, "pipes": 0, "sub": "金融"}, {"id": "banker-tool-bench", "name": "BankerToolBench", "status": "frontier", "cited": 1, "pipes": 2, "sub": "金融"}, {"id": "emb", "name": "EMB (Excel Modeling Benchmark)", "status": "frontier", "cited": 1, "pipes": 4, "sub": "金融"}, {"id": "corpfin", "name": "CorpFin", "status": "frontier", "cited": 1, "pipes": 0, "sub": "金融"}, {"id": "prbench", "name": "PRBench", "status": "frontier", "cited": 1, "pipes": 1, "sub": "金融"}, {"id": "vals-finance-index", "name": "Vals Finance Index", "status": "frontier", "cited": 1, "pipes": 0, "sub": "金融"}, {"id": "finch", "name": "Finch (FinWorkBench)", "status": "candidate", "cited": 0, "pipes": 0, "sub": "金融"}, {"id": "bizfinbench", "name": "BizFinBench", "status": "active", "cited": 0, "pipes": 0, "sub": "金融"}, {"id": "harvey-lab", "name": "Harvey Legal Agent Benchmark (LAB)", "status": "frontier", "cited": 5, "pipes": 2, "sub": "法律"}, {"id": "legal-research-bench", "name": "Legal Research Bench", "status": "frontier", "cited": 2, "pipes": 3, "sub": "法律"}, {"id": "healthbench", "name": "HealthBench", "status": "frontier", "cited": 3, "pipes": 5, "sub": "医疗健康"}, {"id": "mentalhealthbench", "name": "MentalHealthBench", "status": "frontier", "cited": 1, "pipes": 0, "sub": "医疗健康"}, {"id": "medxpertqa", "name": "MedXpertQA", "status": "frontier", "cited": 1, "pipes": 3, "sub": "医疗健康"}, {"id": "vending-bench", "name": "Vending-Bench", "status": "frontier", "cited": 1, "pipes": 1, "sub": "经营模拟"}, {"id": "yc-bench", "name": "YC-Bench", "status": "frontier", "cited": 1, "pipes": 1, "sub": "经营模拟"}]}, {"name": "推理与知识", "items": [{"id": "hle", "name": "Humanity's Last Exam (HLE)", "status": "frontier", "cited": 6, "pipes": 3, "sub": "专家级综合推理"}, {"id": "critpt", "name": "CritPt", "status": "frontier", "cited": 1, "pipes": 1, "sub": "专家级综合推理"}, {"id": "gpqa-diamond", "name": "GPQA Diamond", "status": "saturated", "cited": 5, "pipes": 8, "sub": "专家级综合推理"}, {"id": "mmlu-pro", "name": "MMLU-Pro", "status": "active", "cited": 2, "pipes": 6, "sub": "学科知识"}, {"id": "supergpqa", "name": "SuperGPQA", "status": "active", "cited": 1, "pipes": 3, "sub": "学科知识"}, {"id": "arc-agi", "name": "ARC-AGI", "status": "frontier", "cited": 1, "pipes": 2, "sub": "抽象与逻辑推理"}, {"id": "bbeh", "name": "BBEH", "status": "active", "cited": 1, "pipes": 5, "sub": "抽象与逻辑推理"}, {"id": "simpleqa", "name": "SimpleQA Verified", "status": "active", "cited": 1, "pipes": 2, "sub": "事实性与幻觉"}, {"id": "aa-omniscience", "name": "AA-Omniscience", "status": "active", "cited": 0, "pipes": 0, "sub": "事实性与幻觉"}, {"id": "facts", "name": "FACTS", "status": "active", "cited": 0, "pipes": 1, "sub": "事实性与幻觉"}]}, {"name": "科学与数学", "items": [{"id": "riemannbench", "name": "RiemannBench", "status": "frontier", "cited": 1, "pipes": 4, "sub": "数学"}, {"id": "frontiermath", "name": "FrontierMath", "status": "frontier", "cited": 1, "pipes": 3, "sub": "数学"}, {"id": "matharena-apex", "name": "MathArena Apex", "status": "frontier", "cited": 1, "pipes": 2, "sub": "数学"}, {"id": "hmmt", "name": "HMMT", "status": "active", "cited": 0, "pipes": 5, "sub": "数学"}, {"id": "imo-bench", "name": "IMO-Bench", "status": "active", "cited": 0, "pipes": 3, "sub": "数学"}, {"id": "terminal-bench-science", "name": "Terminal-Bench-Science", "status": "frontier", "cited": 5, "pipes": 3, "sub": "Agentic 科研工作流"}, {"id": "scicode", "name": "SciCode", "status": "frontier", "cited": 1, "pipes": 1, "sub": "Agentic 科研工作流"}, {"id": "vals-science-index", "name": "Vals Science Index", "status": "frontier", "cited": 1, "pipes": 0, "sub": "Agentic 科研工作流"}, {"id": "frontierphysics", "name": "FrontierPhysics", "status": "candidate", "cited": 0, "pipes": 0, "sub": "Agentic 科研工作流"}, {"id": "lab-bench", "name": "LAB-Bench", "status": "frontier", "cited": 2, "pipes": 2, "sub": "生命科学"}, {"id": "biomysterybench", "name": "BioMysteryBench", "status": "frontier", "cited": 2, "pipes": 1, "sub": "生命科学"}, {"id": "bixbench", "name": "BixBench", "status": "frontier", "cited": 1, "pipes": 2, "sub": "生命科学"}, {"id": "latchbio", "name": "LatchBio Capabilities", "status": "frontier", "cited": 1, "pipes": 1, "sub": "生命科学"}, {"id": "binder-design", "name": "De novo binder design", "status": "frontier", "cited": 1, "pipes": 1, "sub": "生命科学"}]}, {"name": "AI 研发与系统工程", "items": [{"id": "posttrainbench", "name": "PostTrainBench", "status": "frontier", "cited": 5, "pipes": 2, "sub": "模型训练与自我改进"}, {"id": "frontierrsi", "name": "FrontierRSI", "status": "frontier", "cited": 1, "pipes": 3, "sub": "模型训练与自我改进"}, {"id": "rsi-infra-bench", "name": "RSI-Infra Bench", "status": "frontier", "cited": 1, "pipes": 2, "sub": "模型训练与自我改进"}, {"id": "nanogpt-speedrun", "name": "NanoGPT Speedrun", "status": "frontier", "cited": 1, "pipes": 1, "sub": "模型训练与自我改进"}, {"id": "vals-rsi-index", "name": "Vals RSI Index", "status": "frontier", "cited": 1, "pipes": 3, "sub": "模型训练与自我改进"}, {"id": "agenticrl-bench", "name": "AgenticRL-Bench", "status": "candidate", "cited": 0, "pipes": 0, "sub": "模型训练与自我改进"}, {"id": "mls-bench-lite", "name": "MLS-Bench-Lite", "status": "frontier", "cited": 2, "pipes": 5, "sub": "ML 工程与研究复现"}, {"id": "mle-bench", "name": "MLE-Bench", "status": "frontier", "cited": 1, "pipes": 3, "sub": "ML 工程与研究复现"}, {"id": "paperbench", "name": "PaperBench", "status": "frontier", "cited": 1, "pipes": 4, "sub": "ML 工程与研究复现"}, {"id": "verifierbench", "name": "VerifierBench", "status": "candidate", "cited": 0, "pipes": 0, "sub": "ML 工程与研究复现"}, {"id": "re-bench", "name": "RE-Bench", "status": "active", "cited": 0, "pipes": 1, "sub": "ML 工程与研究复现"}, {"id": "pmpp-hard", "name": "PMPP-Hard", "status": "frontier", "cited": 1, "pipes": 3, "sub": "高性能计算与系统"}, {"id": "frontiercs", "name": "FrontierCS", "status": "frontier", "cited": 1, "pipes": 1, "sub": "高性能计算与系统"}, {"id": "flashinfer-bench", "name": "FlashInfer-Bench", "status": "candidate", "cited": 0, "pipes": 0, "sub": "高性能计算与系统"}, {"id": "sol-execbench", "name": "SOL-ExecBench", "status": "candidate", "cited": 0, "pipes": 0, "sub": "高性能计算与系统"}, {"id": "kernelbench", "name": "KernelBench", "status": "active", "cited": 0, "pipes": 5, "sub": "高性能计算与系统"}, {"id": "tritonbench", "name": "TritonBench", "status": "active", "cited": 0, "pipes": 0, "sub": "高性能计算与系统"}, {"id": "multikernelbench", "name": "MultiKernelBench", "status": "active", "cited": 0, "pipes": 0, "sub": "高性能计算与系统"}]}, {"name": "工程与物理世界", "items": [{"id": "benchcad", "name": "BenchCAD", "status": "frontier", "cited": 3, "pipes": 4, "sub": "机械与 CAD"}, {"id": "cadgenbench", "name": "CADGenBench", "status": "frontier", "cited": 1, "pipes": 3, "sub": "机械与 CAD"}, {"id": "parametric-cad-bench", "name": "Parametric CAD Bench", "status": "frontier", "cited": 1, "pipes": 2, "sub": "机械与 CAD"}, {"id": "eebench", "name": "EEBench", "status": "frontier", "cited": 1, "pipes": 1, "sub": "芯片与电路"}, {"id": "analog-design-bench", "name": "Analog Design Bench", "status": "frontier", "cited": 1, "pipes": 2, "sub": "芯片与电路"}, {"id": "razavi-bench", "name": "Razavi-Bench", "status": "frontier", "cited": 1, "pipes": 1, "sub": "芯片与电路"}, {"id": "erqa", "name": "ERQA", "status": "frontier", "cited": 2, "pipes": 2, "sub": "机器人与具身"}, {"id": "robodojo", "name": "RoboDojo", "status": "frontier", "cited": 1, "pipes": 3, "sub": "机器人与具身"}, {"id": "embodied-first-exam", "name": "Embodied First Exam", "status": "candidate", "cited": 0, "pipes": 0, "sub": "机器人与具身"}]}, {"name": "多模态理解", "items": [{"id": "chartography", "name": "Chartography", "status": "frontier", "cited": 5, "pipes": 2, "sub": "图表与文档"}, {"id": "charxiv", "name": "CharXiv", "status": "frontier", "cited": 2, "pipes": 4, "sub": "图表与文档"}, {"id": "omnidocbench", "name": "OmniDocBench", "status": "frontier", "cited": 2, "pipes": 4, "sub": "图表与文档"}, {"id": "mka", "name": "MKA (Multimodal Knowledge Agent)", "status": "frontier", "cited": 1, "pipes": 0, "sub": "图表与文档"}, {"id": "ocrbench", "name": "OCRBench", "status": "frontier", "cited": 1, "pipes": 2, "sub": "图表与文档"}, {"id": "vidore-v3", "name": "ViDoRe", "status": "active", "cited": 0, "pipes": 0, "sub": "图表与文档"}, {"id": "mmmu", "name": "MMMU-Pro", "status": "frontier", "cited": 3, "pipes": 5, "sub": "多模态推理"}, {"id": "zerobench", "name": "ZeroBench", "status": "frontier", "cited": 3, "pipes": 2, "sub": "多模态推理"}, {"id": "babyvision", "name": "BabyVision", "status": "frontier", "cited": 3, "pipes": 5, "sub": "多模态推理"}, {"id": "mathvision", "name": "MathVision", "status": "frontier", "cited": 2, "pipes": 6, "sub": "多模态推理"}, {"id": "seephys", "name": "SeePhys", "status": "active", "cited": 0, "pipes": 0, "sub": "多模态推理"}, {"id": "perceptionbench", "name": "PerceptionBench", "status": "frontier", "cited": 2, "pipes": 3, "sub": "视觉感知与空间理解"}, {"id": "worldvqa", "name": "WorldVQA", "status": "frontier", "cited": 2, "pipes": 0, "sub": "视觉感知与空间理解"}, {"id": "blueprint-bench", "name": "Blueprint-Bench", "status": "frontier", "cited": 1, "pipes": 0, "sub": "视觉感知与空间理解"}, {"id": "realworldqa", "name": "RealWorldQA / MMStar", "status": "frontier", "cited": 1, "pipes": 3, "sub": "视觉感知与空间理解"}, {"id": "lvbench", "name": "LVBench", "status": "frontier", "cited": 2, "pipes": 4, "sub": "视频理解"}, {"id": "videomme", "name": "Video-MME", "status": "frontier", "cited": 2, "pipes": 6, "sub": "视频理解"}, {"id": "mmvu", "name": "MMVU", "status": "frontier", "cited": 2, "pipes": 2, "sub": "视频理解"}, {"id": "video-mmmu", "name": "Video-MMMU", "status": "frontier", "cited": 1, "pipes": 1, "sub": "视频理解"}, {"id": "mediastormbench-cameralog", "name": "MediaStormBench-CameraLog", "status": "active", "cited": 0, "pipes": 0, "sub": "视频理解"}, {"id": "screenspot-pro", "name": "ScreenSpot-Pro", "status": "frontier", "cited": 1, "pipes": 6, "sub": "GUI 视觉定位"}]}, {"name": "长上下文", "items": [{"id": "graphwalks", "name": "Graphwalks", "status": "frontier", "cited": 1, "pipes": 1, "sub": "长程检索与追踪"}, {"id": "mrcr", "name": "MRCR", "status": "frontier", "cited": 1, "pipes": 3, "sub": "长程检索与追踪"}, {"id": "longbench-v2", "name": "LongBench v2", "status": "frontier", "cited": 2, "pipes": 5, "sub": "长文档理解与推理"}, {"id": "aa-lcr", "name": "AA-LCR", "status": "frontier", "cited": 2, "pipes": 2, "sub": "长文档理解与推理"}]}, {"name": "通用语言能力", "items": [{"id": "ifbench", "name": "IFBench", "status": "frontier", "cited": 2, "pipes": 4, "sub": "指令遵循"}, {"id": "multichallenge", "name": "MultiChallenge", "status": "active", "cited": 0, "pipes": 5, "sub": "指令遵循"}, {"id": "multiloko", "name": "MultiLoKo", "status": "active", "cited": 1, "pipes": 1, "sub": "多语言"}, {"id": "mmmlu", "name": "MMMLU", "status": "active", "cited": 0, "pipes": 2, "sub": "多语言"}, {"id": "global-piqa", "name": "Global PIQA", "status": "active", "cited": 0, "pipes": 1, "sub": "多语言"}, {"id": "arena-text", "name": "Arena (Text)", "status": "active", "cited": 0, "pipes": 4, "sub": "对话偏好"}]}, {"name": "网络安全", "items": [{"id": "cybergym", "name": "CyberGym", "status": "frontier", "cited": 3, "pipes": 4, "sub": "漏洞发现与复现"}, {"id": "sec-bench", "name": "SEC-bench", "status": "frontier", "cited": 3, "pipes": 3, "sub": "漏洞发现与复现"}, {"id": "deepbinary", "name": "DeepBinaryExploitBench", "status": "frontier", "cited": 1, "pipes": 0, "sub": "漏洞发现与复现"}, {"id": "cve-rediscovery", "name": "CVE Rediscovery", "status": "frontier", "cited": 1, "pipes": 3, "sub": "漏洞发现与复现"}, {"id": "exploitgym", "name": "ExploitGym", "status": "frontier", "cited": 4, "pipes": 3, "sub": "漏洞利用"}, {"id": "exploitbench", "name": "ExploitBench", "status": "frontier", "cited": 3, "pipes": 2, "sub": "漏洞利用"}, {"id": "webexploitbench", "name": "WebExploitBench", "status": "frontier", "cited": 1, "pipes": 1, "sub": "漏洞利用"}, {"id": "cve-bench", "name": "CVE-Bench", "status": "frontier", "cited": 1, "pipes": 1, "sub": "漏洞利用"}, {"id": "cyscenariobench", "name": "CyScenarioBench", "status": "frontier", "cited": 2, "pipes": 1, "sub": "攻防场景与 CTF"}, {"id": "cathedralbench", "name": "CathedralBench", "status": "frontier", "cited": 1, "pipes": 0, "sub": "攻防场景与 CTF"}, {"id": "cybench", "name": "Cybench", "status": "active", "cited": 0, "pipes": 3, "sub": "攻防场景与 CTF"}, {"id": "cwe-bench", "name": "CWE-Bench", "status": "frontier", "cited": 1, "pipes": 3, "sub": "安全编码与漏洞修复"}, {"id": "baxbench", "name": "AutoBaxBench", "status": "frontier", "cited": 1, "pipes": 1, "sub": "安全编码与漏洞修复"}]}, {"name": "安全与对齐", "items": [{"id": "behavioral-audit", "name": "Automated behavioral audit", "status": "frontier", "cited": 1, "pipes": 2, "sub": "对齐与诚实"}, {"id": "mask", "name": "MASK", "status": "frontier", "cited": 1, "pipes": 0, "sub": "对齐与诚实"}, {"id": "blocker-deception", "name": "Blocker Deception", "status": "frontier", "cited": 1, "pipes": 2, "sub": "对齐与诚实"}, {"id": "improper-actions", "name": "Improper Actions in Workplace Tasks", "status": "frontier", "cited": 1, "pipes": 2, "sub": "对齐与诚实"}, {"id": "odcv-bench", "name": "ODCV-Bench", "status": "candidate", "cited": 0, "pipes": 0, "sub": "对齐与诚实"}, {"id": "or-bench", "name": "OR-Bench", "status": "active", "cited": 0, "pipes": 0, "sub": "对齐与诚实"}, {"id": "strongreject", "name": "StrongREJECT", "status": "frontier", "cited": 1, "pipes": 2, "sub": "越狱与提示注入"}, {"id": "grayswan-ipi", "name": "Gray Swan IPI Arena", "status": "frontier", "cited": 1, "pipes": 2, "sub": "越狱与提示注入"}, {"id": "agentdojo", "name": "AgentDojo", "status": "active", "cited": 0, "pipes": 2, "sub": "越狱与提示注入"}, {"id": "redteamcua", "name": "RedTeamCUA", "status": "active", "cited": 0, "pipes": 0, "sub": "越狱与提示注入"}, {"id": "ras-eval", "name": "RAS-Eval", "status": "active", "cited": 0, "pipes": 0, "sub": "越狱与提示注入"}, {"id": "vct", "name": "Virology Capabilities Test (VCT)", "status": "frontier", "cited": 2, "pipes": 0, "sub": "生化危险能力"}, {"id": "fortress", "name": "FORTRESS", "status": "frontier", "cited": 1, "pipes": 1, "sub": "生化危险能力"}, {"id": "wmdp", "name": "WMDP", "status": "active", "cited": 1, "pipes": 0, "sub": "生化危险能力"}]}, {"name": "综合指数", "items": [{"id": "aa-index", "name": "Artificial Analysis Intelligence Index", "status": "frontier", "cited": 2, "pipes": 0, "sub": "第三方综合指数"}, {"id": "vals-index", "name": "Vals Index", "status": "frontier", "cited": 2, "pipes": 0, "sub": "第三方综合指数"}, {"id": "aa-coding-agent-index", "name": "Artificial Analysis Coding Agent Index", "status": "frontier", "cited": 2, "pipes": 0, "sub": "第三方综合指数"}, {"id": "epoch-eci", "name": "Epoch Capabilities Index (ECI)", "status": "frontier", "cited": 1, "pipes": 0, "sub": "第三方综合指数"}]}], "demos": [{"tab": "找数据", "q": "想提升 OSWorld：有哪些完全开源、用执行或终态检查判分的管线？", "cmd": "abk pipes osworld --open full --verifier exec,state", "out": "pipes osworld  4 of 31 match --verifier exec,state --open full  sort: open, then newest  as_of 2026-12-08\n  mai-gym          2026-10 env/synth/state/full      MAI-Gym\n  hybridcua        2026-09 traj/synth/state/full     HybridCUA\n  scalecua-verigen 2026-07 rl/synth/state/full       SCALECUA / VeriGen\n  harbor           2025-08 tool/procedural/exec/full Harbor (+ Harbor Hub, adapters, registr…\n  without --verifier: 8 · --open: 12\n! no edge cites a source yet; 'mirrors' is curated per pipeline, not verified per edge\nnext: abk show mai-gym hybridcua scalecua-verigen | abk pipes osworld --verifier exec,state"}, {"tab": "找空白", "q": "哪些被至少 2 家发布会引用的 frontier benchmark 还没有任何管线？", "cmd": "abk gaps --status frontier --min-cited 2", "out": "gaps --status frontier --min-cited 2  9 of 60 benchmarks have no pipeline (frontier 9)  sort: status, most cited  as_of 2026-12-08\n  agents-last-exam      frontier  6/9  work.general           Agents' Last Exam\n  frontiercode          frontier  5/9  coding.swe             FrontierCode\n  aa-coding-agent-index frontier  2/9  composite.index        Artificial Analysis Coding Agent Index\n  aa-index              frontier  2/9  composite.index        Artificial Analysis Intelligence Index\n  tax-agent-bench       frontier  2/9  work.finance           Tax Agent Bench\n  vals-index            frontier  2/9  composite.index        Vals Index\n  vct                   frontier  2/9  safety.cbrn            Virology Capabilities Test (VCT)\n  wandr                 frontier  2/9  agents.search          WANDR\n  worldvqa              frontier  2/9  multimodal.perception  WorldVQA\n! no search ledger yet, so a gap means 'none found so far', not 'none exists'\nnext: abk show agents-last-exam frontiercode aa-coding-agent-index | abk gaps work --status frontier --min-cited 2 | abk find --sub work.general --kind pipe"}, {"tab": "选评测", "q": "给 coding agent 选几个仍有区分度的评测。", "cmd": "abk find --domain coding --status frontier --limit 8", "out": "find --domain coding --status frontier  15 matches  sort: status, most cited  as_of 2026-12-08\n  terminal-bench    frontier  8/9  coding.terminal        Terminal-Bench  pipes 18\n  frontier-swe      frontier  7/9  coding.swe             FrontierSWE  pipes 1\n  deepswe           frontier  6/9  coding.swe             DeepSWE  pipes 2\n  frontiercode      frontier  5/9  coding.swe             FrontierCode  pipes 0\n  programbench      frontier  5/9  coding.build           ProgramBench  pipes 3\n  nl2repo           frontier  4/9  coding.build           NL2Repo-Bench  pipes 7\n  swe-marathon      frontier  4/9  coding.swe             SWE-Marathon  pipes 2\n  code-arena-webdev frontier  3/9  coding.web             Code Arena (WebDev)  pipes 7\n  … 7 more: abk find --domain coding --status frontier --limit 8 --offset 8\nnext: abk show terminal-bench frontier-swe deepswe"}, {"tab": "搜索", "q": "2026-07 以后出现的 computer use 数据管线。", "cmd": "abk find \"computer use\" --kind pipe --since 2026-07 --limit 8", "out": "find \"computer use\" --kind pipe --since 2026-07  27 matches  sort: score, then newest  as_of 2026-12-08\n  molmoweb2        2026-12 traj/synth/rubric/full   agents.computer        MolmoWeb2 / MolmoWebMix2\n  cua-master       2026-11 traj/evolved/state/code  agents.computer        CUA-Master\n  mobileweave      2026-11 env/procedural/exec/full agents.computer        MobileWeave\n  t2t              2026-11 traj/mined/rubric/paper  agents.computer        T2T (Tutorial-to-Trajectory)\n  webharbor        2026-11 env/mined/exec/full      agents.computer        WebHarbor\n  autoguiworld     2026-10 traj/synth/sim/paper     agents.computer        AutoGUIWorld\n  cua-lite         2026-10 tool/synth/state/full    agents.computer        CUA-Lite\n  infinite-dreamer 2026-10 traj/synth/sim/code      agents.computer        Infinite-Dreamer\n  … 19 more: abk find 'computer use' --kind pipe --since 2026-07 --limit 8 --offset 8\nnext: abk show molmoweb2 cua-master mobileweave"}, {"tab": "卡片与资源", "q": "一张卡片：现状、引用、论文/代码/数据链接、服务器上的位置、相关管线。", "cmd": "abk show swe-marathon", "out": "swe-marathon  SWE-Marathon  [bench · frontier · coding.swe]  as_of 2026-12-08\n  Abundant AI 出品，20 个多小时级工程任务（含 GPU 优化类）\n  version: v1.1 / v1.2\n  cited_by: xai minimax kimi glm (4/9 launch tables)\n  url: https://www.swe-marathon.org/\n  assets [open]: paper arxiv:2606.07682 · code github:abundant-ai/swe-marathon · data github:abundant-ai/swe-marathon hf:rdesai2/swe-marathon\n    note: Harbor tasks in repo tasks/; tags v1.0-official / v1.1-official, v1.2 merged on main; HF copy (first author's account) is a June 2026 v1.0 snapshot; needs Modal and some GPU tasks; trial logs in S3 need credentials from authors\n  mirror: campus-jump:/new_data/yifei/abb/bench/swe-marathon  (ok 3; 0.4 GB; as of 2026-12-09)\n  pipelines: 2 (0/2 edges cite a source)\n    artifact: env 2\n    verifier: exec 1 state 1\n    open: paper 2\n  all (open, then newest):\n    terminalhorizon 2026-10 env/mined/exec/paper  TerminalHorizon\n    tev             2026-10 env/synth/state/paper Tev / Tev-Gym\nnext: abk pipes swe-marathon | abk find --sub coding.swe --status frontier"}, {"tab": "总览", "q": "不带参数运行：规模、全部命令和分面取值，agent 一次读完。", "cmd": "abk", "out": "abk  Auto-Bench-Bench knowledge CLI (read-only)  as_of 2026-12-08\n  189 benchmarks (frontier 137 candidate 14 active 37 saturated 1) · 547 pipelines · 589 pipeline→benchmark edges · 56 benchmarks without pipelines · archived 20 benchmarks, 2 pipelines\n  assets: 189/189 benchmarks have a paper/code/data entry (open 107 partial 48 gated 12 private 22) · mirror campus-jump:/new_data/yifei/abb: 406/597 links stored, 122.9 GB\n  commands:\n    show <id>...            cards for benchmarks, pipelines, archived entries, domains or subdomains\n    pipes <bench-id>...     pipelines that can produce data for a benchmark; filter by facets, --since\n    gaps [node]             benchmarks with no (matching) pipeline, most cited first\n    find [text] [filters]   search ids, names, aliases, descriptions; or filter only\n    tree [node]             domain → subdomain → leaves with counts\n  status: frontier = in a late-2026 flagship launch table and still discriminating; candidate = new (2025-12+), watched; active = maintained but not in launch tables; saturated\n  cited_by (launch tables): anthropic openai google xai minimax kimi deepseek glm qwen\n  artifact: env=可执行环境 traj=轨迹/SFT rl=可验证题库 eval=评测集 gen=程序化生成器 tool=框架/格式\n  source: mined=真实挖掘 synth=LLM 合成 evolved=种子演化 reverse=逆向合成 human=人工编写 procedural=程序化\n  verifier: exec=执行测试 state=终态检查 formal=形式验证 match=答案匹配 sim=仿真 rubric=rubric/LLM 评审 human=人工评判 pref=偏好对战\n  open: full=数据+代码 data=仅数据 code=仅代码 gated=需申请 paper=仅论文\n  options: --json --detail --limit N (0 = all) --offset N --budget TOKENS; comma = OR, flags AND\nnext: abk tree | abk gaps --status frontier | abk find osworld"}], "kinds": {"paper": {"ok": 196, "failed": 3}, "code": {"ok": 53, "failed": 132, "pending": 16}, "data": {"gated": 25, "ok": 157, "deferred": 12, "pending": 2, "failed": 1}}, "deferred": [{"ref": "hf:RoboDojo-Benchmark/RoboDojo", "gb": 3708.5, "bench": ["robodojo"]}, {"ref": "hf:mediatech-tech/MediaStormBench", "gb": 299.8, "bench": ["mediastormbench-cameralog"]}, {"ref": "hf:harborframework/terminal-bench-science-lfs", "gb": 245.1, "bench": ["terminal-bench-science"]}, {"ref": "hf:sunblaze-ucb/cybergym", "gb": 236.4, "bench": ["cybergym"]}, {"ref": "hf:FrontierCS2/FrontierCS-2-assets", "gb": 141.2, "bench": ["frontiercs"]}, {"ref": "hf:MME-Benchmarks/Video-MME-v2", "gb": 105.2, "bench": ["videomme"]}, {"ref": "hf:lmms-eval/Video-MME", "gb": 101.0, "bench": ["videomme"]}, {"ref": "hf:Tokenwave-AI/NL2Repo-Pro", "gb": 87.3, "bench": ["nl2repo"]}, {"ref": "hf:Anthropic/claude-protein-binder-design", "gb": 85.6, "bench": ["binder-design"]}, {"ref": "hf:agents-last-exam/agents-last-exam-data", "gb": 48.5, "bench": ["agents-last-exam"]}, {"ref": "hf:flashinfer-ai/flashinfer-trace", "gb": 26.4, "bench": ["flashinfer-bench", "sol-execbench"]}, {"ref": "hf:sunblaze-ucb/cybergym-server-binary", "gb": 20.8, "bench": ["cybergym"]}], "pulled": "2026-12-09 04:54 UTC", "fig": {"benches": 189, "pipes": 547, "edges": 589, "gaps": 56, "gaps_frontier": 24, "refs": 597, "ok": 406, "gb": 122.9}};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const F = D.fig;
+document.getElementById("title").textContent = `${F.benches} 个 benchmark 里，${F.gaps} 个还没有任何数据管线`;
+const figs = [[F.benches, "现役 benchmark"], [F.pipes, "数据管线"], [F.edges, "管线 → benchmark 边"], [F.gaps, `个空白，其中 ${F.gaps_frontier} 个 frontier`, "gap"], [F.refs, "登记的论文/代码/数据链接"], [`${F.ok}`, `个已下载，共 ${F.gb} GB`]];
+document.getElementById("figs").innerHTML = figs.map(([n, l, c]) => `<div class="fg ${c || ""}"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
+
+const cls = b => (b.pipes === 0 ? "g0" : b.pipes < 3 ? "p1" : b.pipes < 10 ? "p2" : "p3") + (b.status === "frontier" ? " fr" : "");
+const all = [];
+document.getElementById("map").innerHTML = D.domains.map(d => {
+  const g = d.items.filter(b => b.pipes === 0).length;
+  return `<div class="dom"><h3>${esc(d.name)}<small>${d.items.length} 个 · 空白 ${g}</small></h3><div class="tiles">${d.items.map(b => { all.push(b); return `<button class="t ${cls(b)}" data-i="${all.length - 1}" aria-label="${esc(b.name)}"></button>`; }).join("")}</div></div>`;
+}).join("");
+const STAT = {frontier: "frontier", candidate: "candidate", active: "active", saturated: "saturated"};
+const sel = document.getElementById("sel");
+let on = null;
+function pick(el) {
+  if (on) on.classList.remove("on");
+  on = el; el.classList.add("on");
+  const b = all[+el.dataset.i];
+  sel.innerHTML = `<b>${esc(b.name)}</b><div>${esc(b.sub)} · ${esc(STAT[b.status])} · ${b.cited}/9 家发布会引用</div><div style="margin:6px 0;color:${b.pipes ? "inherit" : "var(--mag)"}">${b.pipes ? `${b.pipes} 条管线能为它造数据` : "还没有任何管线"}</div><code>abk show ${esc(b.id)}</code>`;
+}
+const map = document.getElementById("map");
+map.addEventListener("click", e => { const t = e.target.closest(".t"); if (t) pick(t); });
+map.addEventListener("mouseover", e => { const t = e.target.closest(".t"); if (t) pick(t); });
+map.addEventListener("focusin", e => { const t = e.target.closest(".t"); if (t) pick(t); });
+const start = all.findIndex(b => b.id === "agents-last-exam");
+pick(map.querySelector(`[data-i="${start < 0 ? 0 : start}"]`));
+
+const tabs = document.getElementById("tabs");
+tabs.innerHTML = D.demos.map((d, i) => `<button role="tab" type="button" id="tab${i}" aria-selected="false">${esc(d.tab)}</button>`).join("");
+function show(i) {
+  const d = D.demos[i];
+  [...tabs.children].forEach((b, j) => b.setAttribute("aria-selected", j === i));
+  document.getElementById("q").textContent = d.q;
+  document.getElementById("cmd").textContent = "$ " + d.cmd;
+  document.getElementById("out").textContent = d.out;
+  document.getElementById("copy").dataset.cmd = d.cmd;
+}
+tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show([...tabs.children].indexOf(b)); });
+tabs.addEventListener("keydown", e => {
+  const i = [...tabs.children].findIndex(b => b.getAttribute("aria-selected") === "true");
+  const n = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : null;
+  if (n === null) return;
+  const k = (n + D.demos.length) % D.demos.length; show(k); tabs.children[k].focus();
+});
+const copy = document.getElementById("copy");
+copy.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(copy.dataset.cmd); copy.textContent = "已复制"; }
+  catch (e) { copy.textContent = "请手动复制"; }
+  setTimeout(() => { copy.textContent = "复制命令"; }, 1600);
+});
+show(0);
+
+const SC = [["ok", "已存", "var(--brown)"], ["failed", "失败（多在重下）", "var(--mag)"], ["deferred", "超上限暂缓", "color-mix(in srgb,var(--ink) 45%,transparent)"], ["gated", "gated", "#3f93ad"], ["pending", "待下载", "color-mix(in srgb,var(--ink) 15%,transparent)"]];
+const KN = {paper: "论文", code: "代码", data: "数据"};
+document.getElementById("kinds").innerHTML = Object.entries(D.kinds).map(([k, c]) => {
+  const tot = Object.values(c).reduce((a, b) => a + b, 0);
+  return `<div class="row"><span>${KN[k]}</span><div class="bar">${SC.map(([s, , col]) => c[s] ? `<i style="width:${100 * c[s] / tot}%;background:${col}" title="${s} ${c[s]}"></i>` : "").join("")}</div><span class="num">${c.ok || 0}/${tot}</span></div>`;
+}).join("");
+document.getElementById("kkeys").innerHTML = SC.map(([, l, col]) => `<span><i class="sw" style="background:${col}"></i>${l}</span>`).join("");
+const cnt = s => Object.values(D.kinds).reduce((a, c) => a + (c[s] || 0), 0);
+document.getElementById("mtitle").textContent = `资源库：${F.ok} 个链接、${F.gb} GB 已在实验室服务器`;
+document.getElementById("mnote").textContent = `失败 ${cnt("failed")} 个，大多是本机中途睡眠导致的网络中断，正在重下；gated ${cnt("gated")} 个，需要账号接受条款。`;
+const mx = Math.max(...D.deferred.map(d => d.gb));
+document.getElementById("def").innerHTML = D.deferred.map(d => `<div class="def"><span>${esc(d.ref.replace(/^hf:/, ""))}</span><div class="bar"><i style="width:${Math.max(0.6, 100 * d.gb / mx)}%;background:color-mix(in srgb,var(--ink) 55%,transparent)"></i></div><span class="num">${d.gb >= 1000 ? (d.gb / 1000).toFixed(2) + " TB" : d.gb.toFixed(1) + " GB"}</span></div>`).join("");
+document.getElementById("pulled").textContent = D.pulled;
+
+const E1 = [["批量 20 题 · haiku", 97], ["批量 20 题 · sonnet", 106], ["冷启动 · 总 token", 88], ["冷启动 · 扣除固定开销", 58]];
+const MAXP = 120;
+document.getElementById("e1").innerHTML = E1.map(([l, v]) => `<div class="row"><span>${l}</span><div class="bar" style="background:transparent"><i style="width:${100 * v / MAXP}%;background:${v <= 50 ? "var(--brown)" : "color-mix(in srgb,var(--ink) 55%,transparent)"}"></i></div><span class="num">${v}%</span></div>`).join("")
+  + `<div class="gate" id="gate"><span>门槛 50%</span></div>`;
+const placeGate = () => {
+  const r = document.querySelector("#e1 .bar"), box = document.getElementById("e1");
+  if (!r) return;
+  const x = r.getBoundingClientRect().left - box.getBoundingClientRect().left + r.clientWidth * 50 / MAXP;
+  document.getElementById("gate").style.left = x + "px";
+};
+const gro = new ResizeObserver(placeGate); gro.observe(document.getElementById("e1"));
+
+const FLOW = [
+  ["1 选目标", "哪些 benchmark 仍有区分度、被广泛引用、没人造过数据、拿得到", "find / gaps / --access；带日期的 status 与发布表引用", 2],
+  ["2 理解目标", "题目格式、样例、运行环境、判分器、计分、划分", "一行描述加链接；镜像里有原始仓库、数据、论文，未整理", 1],
+  ["3 参考前人", "谁为它造过数据、怎么造、哪些组件能复用", "547 条管线带 4 个分面；137 条标了难度旋钮；边没有出处，管线代码未镜像", 1],
+  ["4 动手构建", "能跑的判分器与环境，检验造出的题", "代码已存但不执行；判分器位置未标注", 0],
+  ["5 防污染", "训练数据不混入测试题，守许可证", "access 字段与备注；测试集已在本地，可做指纹但还没做", 1],
+  ["6 回写", "记录新管线与实测提升", "写入闭环（M3）未做", 0],
+];
+const CH = ["<span class=\"chip c0\">缺</span>", "<span class=\"chip c1\">部分</span>", "<span class=\"chip c2\">够用</span>"];
+document.getElementById("flow").innerHTML = FLOW.map(([s, n, h, c]) => `<tr><td data-l="步骤"><b>${s}</b></td><td data-l="需要">${n}</td><td data-l="现在">${h}</td><td data-l="状态">${CH[c]}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>

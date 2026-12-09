@@ -1,0 +1,6 @@
+$ abk find --subdomain coding.web --kind pipe --artifact env
+# exit 0
+find --kind pipe --sub coding.web --artifact env  2 matches  sort: newest  as_of 2026-12-08
+  interwebcoder 2026-10 env/reverse/exec/paper coding.web             InterWebCoder
+  webcoder      2026-10 env/synth/rubric/paper coding.web             WebCoder / Webdev-World
+next: abk show interwebcoder webcoder

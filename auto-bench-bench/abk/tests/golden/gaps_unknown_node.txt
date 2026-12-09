@@ -1,0 +1,5 @@
+$ abk gaps nowhere
+# exit 3
+# stderr
+error: no domain or subdomain 'nowhere'
+see: abk tree

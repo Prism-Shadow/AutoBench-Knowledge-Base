@@ -1,0 +1,26 @@
+$ abk show 'Humanity'"'"'s Last Exam (HLE)'
+# exit 0
+hle  Humanity's Last Exam (HLE)  [bench · frontier · reasoning.expert]  as_of 2026-12-08
+  各学科前沿专家出的闭卷难题，是 2026 年引用最广的推理基准
+  version: HLE-Full（2500 题）/ HLE-Diamond（2026-09，1000 题清洗子集）/ with tools / HLE-VL
+  cited_by: anthropic google kimi deepseek glm qwen (6/9 launch tables)
+  url: https://lastexam.ai
+  assets [partial]: paper arxiv:2501.14249 · code github:centerforaisafety/hle · data hf:cais/hle hf:cais/hle-diamond
+    note: HF sets are gated (auto-approve; HLE-Diamond card asks not to redistribute); CAIS keeps a private held-out set for overfitting checks. HLE-Diamond (1000 Qs, 2026-09) has no separate paper. HLE-Verified (arxiv:2602.13964, hf:skylenage-ai/HLE-Verified) is a third-party revision, not official
+  mirror: campus-jump:/new_data/yifei/abb/bench/hle  (pending 4; 0.0 MB; as of 2026-12-08)
+  pipelines: 3 (0/3 edges cite a source)
+    artifact: eval 2 tool 1
+    verifier: match 2 exec 1
+    open: data 2 full 1
+  all (open, then newest):
+    harbor           2025-08 tool/procedural/exec/full Harbor (+ Harbor Hub, adapters, registr…
+    hle-verified     2026-02 eval/human/match/data     HLE-Verified
+    hle-construction 2025-01 eval/human/match/data     Humanity's Last Exam (HLE)
+
+hle-construction  Humanity's Last Exam (HLE)  [pipe · eval/human/match/data · reasoning.expert]  2025-01  as_of 2026-12-08
+  专家众包出题，先经多个前沿 LLM 对抗筛选（模型答错才晋级），再经两轮专家审核与公开审查
+  CAIS, Scale AI · https://arxiv.org/html/2501.14249
+  mirrors: hle (frontier 6/9)  [0/1 edges cite a source]
+  ! caveat: HLE-Verified 审计仅 25.6% 题目无需修改即正确；FutureHouse 估计约 30% 化学/生物答案可能有误；Epoch AI 评原版为 Flawed
+! 'Humanity's Last Exam (HLE)' matches 2 entries by name: hle, hle-construction; showing all
+next: abk pipes hle | abk find --sub reasoning.expert --status frontier | abk pipes hle --artifact eval

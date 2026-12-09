@@ -1,0 +1,18 @@
+$ abk show gpqa-diamond
+# exit 0
+gpqa-diamond  GPQA Diamond  [bench · saturated · reasoning.expert]  as_of 2026-12-08
+  198 道研究生级物理/化学/生物选择题；头部模型 90%~97%，已饱和但仍常列
+  cited_by: openai kimi deepseek glm qwen (5/9 launch tables)
+  url: none recorded (only confirmed links are stored)
+  assets [gated]: paper arxiv:2311.12022 · code github:idavidrein/gpqa · data hf:Idavidrein/gpqa github:idavidrein/gpqa
+    note: Diamond = 198-question gpqa_diamond config; HF dataset gated (terms); repo ships dataset.zip password-protected (password in README) to deter crawling
+  mirror: campus-jump:/new_data/yifei/abb/bench/gpqa-diamond  (pending 3; 0.0 MB; as of 2026-12-08)
+  pipelines: 8 (0/8 edges cite a source)
+    artifact: rl 4 traj 3 eval 1
+    verifier: match 7 rubric 1
+    open: data 3 full 2 code 1 gated 1 paper 1
+  top 3 (open, then newest):
+    megascience          2025-07 traj/mined/match/full MegaScience / TextbookReasoning
+    openthoughts3        2025-06 traj/synth/match/full OpenThoughts3 (OpenThoughts 1–3 / OpenT…
+    webinstruct-verified 2025-05 rl/mined/match/data   WebInstruct-verified / General-Reasoner
+next: abk pipes gpqa-diamond --open full | abk find --sub reasoning.expert --status frontier

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM 数据管线树</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Same system as tree.html (viewer.template.html), so the two trees read as one catalogue.
+   The pink strip changes meaning: every cell is a benchmark of the other tree, coloured by whether
+   a pipeline here can reproduce it, so the strip doubles as the coverage map between the trees. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0f0d,#e8f3ee);--mute:light-dark(#5b6660,#93a89d);--rule:light-dark(#e3e8e5,#173126);--em:#00a86b;--em-ink:light-dark(#007a4e,#3ad49a);--pink:light-dark(#ffd6e0,#3a1d26);--pink-ink:light-dark(#8a1f3d,#ffb3c6);--card:light-dark(#f6faf8,#0a1f16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+a{color:var(--em-ink)}
+.box{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.lab{background:var(--em);color:#fff;padding:clamp(24px,4vw,48px) max(4vw,16px)}
+.lab h1{font-weight:800;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.lab p{margin:0 0 18px;max-width:34em;opacity:.95}
+.lab p a{color:#fff}
+.nums{display:flex;flex-wrap:wrap;gap:6px 28px}
+.nums b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1.1}
+.nums span{font-size:14px}
+.strip{background:var(--pink);padding:clamp(24px,4vw,48px) max(4vw,16px);display:flex;flex-direction:column;gap:10px}
+.strip h2{margin:0;font-size:17px;font-weight:600;color:var(--pink-ink)}
+.drow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;text-decoration:none;color:var(--ink);border-radius:6px;padding:2px 4px}
+.drow:hover,.drow:focus-visible{background:color-mix(in srgb,var(--bg) 55%,transparent);outline:none}
+.drow .n{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drow .c{font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.cells{display:flex;flex-wrap:wrap;gap:2px}
+.cells i{width:10px;height:14px;border-radius:2px;background:var(--ink);opacity:.85}
+.cells i.open{background:var(--em);opacity:1}
+.cells i.closed{opacity:.4}
+.cells i.gap{background:none;box-shadow:inset 0 0 0 1.5px var(--pink-ink);opacity:.8}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--pink-ink);margin-top:4px}
+.key i{display:inline-block;width:10px;height:12px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:-1px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule);padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar input,.bar select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:8px;padding:9px 12px;min-height:44px}
+.bar input{flex:1 1 16em}
+.bar input:focus-visible,.bar select:focus-visible,.bar button:focus-visible{outline:2px solid var(--em);outline-offset:1px}
+.bar button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:var(--bg);color:var(--ink);cursor:pointer}
+.bar button:hover{border-color:var(--em)}
+.bar .hits{font-size:14px;color:var(--mute);white-space:nowrap}
+main{padding:8px max(4vw,16px) 64px;max-width:1240px}
+.dom{padding-top:28px}
+.dom>h2{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0}
+.dom>h2 small{font-size:16px;font-weight:400;color:var(--mute);margin-left:10px;letter-spacing:0}
+.dom .desc{margin:6px 0 4px;max-width:70ch}
+.sub{margin:14px 0 0 6px;padding-left:18px;border-left:2px solid var(--rule)}
+.sub>h3{position:relative;font-size:18px;font-weight:600;margin:0 0 6px}
+.sub>h3::before{content:"";position:absolute;left:-20px;top:.75em;width:14px;border-top:2px solid var(--rule)}
+.sub>h3 small{font-weight:400;color:var(--mute);font-size:14px;margin-left:6px}
+.cov{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline;font-size:13px;color:var(--mute);margin:0 0 6px}
+.chip{font:inherit;font-size:12.5px;line-height:1.5;padding:0 7px;border-radius:5px;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);background:none;color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--em)}
+.chip i{font-style:normal;color:var(--mute);margin-left:5px;font-variant-numeric:tabular-nums}
+.chip.gap{border-style:dashed;border-color:var(--pink-ink);color:var(--pink-ink);cursor:default}
+.leaf{display:grid;grid-template-columns:minmax(10em,15em) minmax(0,1fr) auto;gap:4px 16px;padding:8px 0;border-top:1px solid var(--rule);align-items:baseline}
+.leaf .nm{font-weight:600}
+.leaf .nm a{color:var(--ink);text-decoration-color:color-mix(in srgb,var(--em) 60%,transparent);text-underline-offset:3px}
+.leaf .vs{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.leaf .ds{font-size:15px}
+.leaf .fx{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.leaf .kv{display:block;font-size:13.5px;margin-top:2px}
+.leaf .kv b{font-weight:600;color:var(--mute);margin-right:6px}
+.leaf .mir{display:flex;flex-wrap:wrap;gap:4px;align-items:baseline;margin-top:4px;font-size:13px;color:var(--mute)}
+.none{font-size:14px;color:var(--mute);padding:6px 0;border-top:1px solid var(--rule)}
+.tag{font-size:13px;padding:1px 8px;border-radius:99px;white-space:nowrap;border:1px solid currentColor}
+.tag.full{color:var(--em-ink)}
+.tag.data,.tag.code{color:var(--ink)}
+.tag.gated{color:var(--mute)}
+.tag.paper{color:var(--pink-ink)}
+.empty{padding:40px 0;color:var(--mute)}
+footer{border-top:1px solid var(--rule);padding:20px max(4vw,16px) 40px;font-size:14px;color:var(--mute)}
+footer p{margin:4px 0;max-width:80ch}
+@media(max-width:900px){.box{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bar{position:static}.drow{grid-template-columns:6.5em minmax(0,1fr) 3.2em}.leaf{grid-template-columns:minmax(0,1fr) auto}.leaf .ds{grid-column:1/-1;grid-row:2}.sub{margin-left:0;padding-left:12px}.sub>h3::before{left:-14px;width:10px}}
+</style>
+</head>
+<body>
+<section class="box">
+  <div class="lab">
+    <h1 id="title">LLM 数据管线树</h1>
+    <p>数据管线与数据集的分类树，骨架与 <a href="tree.html">benchmark 树</a>相同（domain → 子类），叶子换成管线；另加「跨域基础设施」放框架、环境格式和自动造基准系统。每条管线用「对应 benchmark」连到另一棵树的叶子，由此反算出哪些 benchmark 已有可复刻的管线、哪些还是缺口。可拖动缩放的版本见<a href="canvas.html#pipelines">画布</a>。</p>
+    <div class="nums" id="nums"></div>
+  </div>
+  <div class="strip">
+    <h2>每格一个 benchmark，按能否在本树找到对应管线着色</h2>
+    <div id="strip"></div>
+    <div class="key"><span><i style="background:var(--em)"></i>有公开管线</span><span><i style="opacity:.4"></i>只有仅论文的管线</span><span><i style="background:none;box-shadow:inset 0 0 0 1.5px var(--pink-ink)"></i>缺口</span></div>
+  </div>
+</section>
+<div class="bar">
+  <input id="q" type="search" placeholder="搜索管线、机构、说明或 benchmark…" aria-label="搜索">
+  <select id="open" aria-label="开放"></select>
+  <select id="source" aria-label="来源"></select>
+  <select id="verifier" aria-label="判分"></select>
+  <select id="artifact" aria-label="产物"></select>
+  <select id="view" aria-label="视图"><option value="">看管线</option><option value="gaps">只看缺口</option></select>
+  <button id="reset" type="button">重置</button>
+  <span class="hits" id="hits"></span>
+</div>
+<main id="tree"></main>
+<footer><p id="upd"></p><p id="facets"></p></footer>
+<script>
+{
+const T = /*__DATA__*/null;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const F = T.facets, KEYS = ["open", "source", "verifier", "artifact"];
+const doms = T.children;
+const all = doms.flatMap(d => d.children.flatMap(s => s.children));
+const byId = Object.fromEntries(all.map(p => [p.id, p]));
+const B = {};
+doms.forEach(d => d.children.forEach(s => (s.benchmarks || []).forEach(b => { B[b.id] = {...b, dom: d.id}; })));
+const benches = Object.values(B);
+const cov = b => !b.pipelines.length ? "gap" : b.pipelines.some(id => byId[id].open !== "paper") ? "open" : "closed";
+const nSub = doms.reduce((a, d) => a + d.children.length, 0);
+const nGap = benches.filter(b => cov(b) === "gap").length;
+
+$("nums").innerHTML = [[all.length, "条管线"], [nSub, "子类"], [benches.length - nGap, `个 benchmark 有对应管线（共 ${benches.length}）`], [nGap, "个缺口"]]
+  .map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+$("strip").innerHTML = doms.filter(d => d.children.some(s => s.benchmarks)).map(d => {
+  const bs = d.children.flatMap(s => s.benchmarks);
+  const hit = bs.filter(b => b.pipelines.length).length;
+  return `<a class="drow" href="#${esc(d.id)}"><span class="n">${esc(d.name)}</span><span class="cells">${bs.map(b => `<i class="${cov(b)}" title="${esc(b.name)}：${b.pipelines.length} 条管线"></i>`).join("")}</span><span class="c">${hit}/${bs.length}</span></a>`;
+}).join("") + (doms[0].children.some(s => !s.benchmarks) ? `<a class="drow" href="#${esc(doms[0].id)}"><span class="n">${esc(doms[0].name)}</span><span class="cells" style="font-size:13px;color:var(--pink-ink)">不对应单个 benchmark，${doms[0].children.reduce((a, s) => a + s.children.length, 0)} 条</span><span class="c"></span></a>` : "");
+KEYS.forEach(k => { $(k).innerHTML = `<option value="">全部${esc(F[k].label)}</option>` + Object.entries(F[k].values).map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join(""); });
+$("upd").textContent = `更新于 ${T.meta.updated}。由 pipelines.yaml 经 build.py 生成，benchmark 名单取自 taxonomy.yaml。条目依据 ${T.meta.report}。`;
+$("facets").textContent = "标签：" + KEYS.map(k => `${F[k].label}（${Object.values(F[k].values).join(" / ")}）`).join("；");
+
+const chip = b => b.pipelines.length
+  ? `<button class="chip" type="button" data-q="${esc(b.name)}" title="筛出对应 ${esc(b.name)} 的管线">${esc(b.name)}<i>${b.pipelines.length}</i></button>`
+  : `<span class="chip gap" title="没有对应管线">${esc(b.name)}</span>`;
+const kv = [["scale", "规模"], ["gate", "门禁"], ["knob", "难度"], ["evidence", "证据"], ["caveat", "注意"]];
+const leaf = p => {
+  const who = [p.org, p.date].filter(Boolean).join(" · ");
+  const fx = ["artifact", "source", "verifier"].map(k => `${F[k].label} ${F[k].values[p[k]]}`).join(" · ");
+  const mir = p.mirrors.map(m => `<a class="chip" href="tree.html#${esc(B[m].dom)}">${esc(B[m].name)}</a>`).join("");
+  return `<div class="leaf"><div class="nm"><a href="${esc(p.url)}">${esc(p.name)}</a><span class="vs">${esc(who)}</span></div>
+    <div class="ds">${esc(p.desc)}<span class="fx">${esc(fx)}</span>${kv.filter(([k]) => p[k]).map(([k, l]) => `<span class="kv"><b>${l}</b>${esc(p[k])}</span>`).join("")}${mir ? `<span class="mir">对应 benchmark ${mir}</span>` : ""}${p.mirrors_archived.length ? `<span class="kv"><b>原对标（已归档）</b>${esc(p.mirrors_archived.map(m => T.bench_archive[m] || m).join("、"))}</span>` : ""}</div>
+    <span class="tag ${esc(p.open)}">${esc(F.open.values[p.open])}</span></div>`;
+};
+
+const render = () => {
+  const q = $("q").value.trim().toLowerCase(), gapsOnly = $("view").value === "gaps";
+  const f = KEYS.filter(k => $(k).value).map(k => [k, $(k).value]);
+  const filtered = q || f.length;
+  const hit = (p, s) => f.every(([k, v]) => p[k] === v) &&
+    (!q || [p.name, p.org, p.desc, p.scale, p.gate, p.knob, p.evidence, p.caveat, s.name, s.name_en, ...p.mirrors.map(m => B[m].name)].join(" ").toLowerCase().includes(q));
+  let n = 0;
+  const html = doms.map(d => {
+    const subs = d.children.map(s => {
+      const head = `<h3>${esc(s.name)}<small>${esc(s.name_en)}</small></h3>`;
+      if (gapsOnly) {
+        const gaps = (s.benchmarks || []).filter(b => !b.pipelines.length && (!q || [b.name, s.name, s.name_en].join(" ").toLowerCase().includes(q)));
+        n += gaps.length;
+        return gaps.length ? `<div class="sub">${head}<div class="cov">${gaps.map(chip).join("")}</div></div>` : "";
+      }
+      const ps = s.children.filter(p => hit(p, s));
+      n += ps.length;
+      if (!ps.length && filtered) return "";
+      const line = s.benchmarks ? `<div class="cov">本子类 benchmark ${s.benchmarks.map(chip).join("")}</div>` : "";
+      return `<div class="sub">${head}${line}${ps.length ? ps.map(leaf).join("") : `<p class="none">暂无收录的管线。</p>`}</div>`;
+    }).join("");
+    if (!subs) return "";
+    return `<section class="dom" id="${esc(d.id)}"><h2>${esc(d.name)}<small>${esc(d.name_en)}</small></h2>
+      ${d.desc ? `<p class="desc">${esc(d.desc)}</p>` : ""}${subs}</section>`;
+  }).join("");
+  $("tree").innerHTML = html || `<p class="empty">没有匹配的条目，换个关键词或清空筛选。</p>`;
+  $("hits").textContent = gapsOnly ? `${n} 个缺口` : `${n} / ${all.length}`;
+};
+
+["q", "view", ...KEYS].forEach(id => $(id).addEventListener("input", render));
+$("reset").addEventListener("click", () => { ["q", "view", ...KEYS].forEach(id => { $(id).value = ""; }); render(); });
+$("tree").addEventListener("click", e => {
+  const c = e.target.closest("[data-q]");
+  if (!c) return;
+  $("q").value = c.dataset.q; $("view").value = ""; render();
+  $("tree").scrollIntoView();
+});
+render();
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+</script>
+</body>
+</html>

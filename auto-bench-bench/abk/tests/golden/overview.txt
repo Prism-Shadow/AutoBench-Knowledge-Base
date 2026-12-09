@@ -1,0 +1,19 @@
+$ abk 
+# exit 0
+abk  Auto-Bench-Bench knowledge CLI (read-only)  as_of 2026-12-08
+  189 benchmarks (frontier 137 candidate 14 active 37 saturated 1) · 547 pipelines · 589 pipeline→benchmark edges · 56 benchmarks without pipelines · archived 20 benchmarks, 2 pipelines
+  assets: 189/189 benchmarks have a paper/code/data entry (open 107 partial 48 gated 12 private 22) · mirror campus-jump:/new_data/yifei/abb: 8/597 links stored, 0.1 GB
+  commands:
+    show <id>...            cards for benchmarks, pipelines, archived entries, domains or subdomains
+    pipes <bench-id>...     pipelines that can produce data for a benchmark; filter by facets, --since
+    gaps [node]             benchmarks with no (matching) pipeline, most cited first
+    find [text] [filters]   search ids, names, aliases, descriptions; or filter only
+    tree [node]             domain → subdomain → leaves with counts
+  status: frontier = in a late-2026 flagship launch table and still discriminating; candidate = new (2025-12+), watched; active = maintained but not in launch tables; saturated
+  cited_by (launch tables): anthropic openai google xai minimax kimi deepseek glm qwen
+  artifact: env=可执行环境 traj=轨迹/SFT rl=可验证题库 eval=评测集 gen=程序化生成器 tool=框架/格式
+  source: mined=真实挖掘 synth=LLM 合成 evolved=种子演化 reverse=逆向合成 human=人工编写 procedural=程序化
+  verifier: exec=执行测试 state=终态检查 formal=形式验证 match=答案匹配 sim=仿真 rubric=rubric/LLM 评审 human=人工评判 pref=偏好对战
+  open: full=数据+代码 data=仅数据 code=仅代码 gated=需申请 paper=仅论文
+  options: --json --detail --limit N (0 = all) --offset N --budget TOKENS; comma = OR, flags AND
+next: abk tree | abk gaps --status frontier | abk find osworld

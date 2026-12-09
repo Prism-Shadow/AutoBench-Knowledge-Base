@@ -1,0 +1,5 @@
+$ abk pipes agents-last-exam
+# exit 0
+pipes agents-last-exam  0 pipelines (gap)  as_of 2026-12-08
+  no pipeline mirrors this benchmark yet (none found so far; no search ledger yet)
+next: abk find --sub work.general --kind pipe | abk gaps work

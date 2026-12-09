@@ -1,0 +1,12 @@
+$ abk pipes swe-bench-verified --limit 5
+# exit 0
+pipes swe-bench-verified  23 of 23 match  sort: open, then newest  as_of 2026-12-08
+  swe-rebench-v2     2026-02 env/mined/exec/full    SWE-rebench V2  → now: swe-bench-pro
+  sera               2026-01 traj/synth/match/full  SERA / Soft-Verified Generation (SVG)  → now: swe-bench-pro
+  swe-gen            2026    env/mined/exec/full    SWE-gen  → now: swe-bench-pro
+  swe-bench-live     2025-05 eval/mined/exec/full   SWE-bench-Live (RepoLaunch)  → now: swe-bench-pro
+  swe-smith          2025-04 env/synth/exec/full    SWE-smith  → now: swe-bench-pro
+  … 18 more: abk pipes swe-bench-verified --limit 5 --offset 5
+! swe-bench-verified is archived; successor swe-bench-pro; listing pipelines that mirrored it
+! no edge cites a source yet; 'mirrors' is curated per pipeline, not verified per edge
+next: abk pipes swe-bench-pro | abk show swe-rebench-v2 sera swe-gen | abk pipes swe-bench-verified --open full

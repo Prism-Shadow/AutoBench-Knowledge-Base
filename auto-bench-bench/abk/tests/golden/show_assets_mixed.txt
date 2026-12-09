@@ -1,0 +1,21 @@
+$ abk show videomme
+# exit 0
+videomme  Video-MME  [bench · frontier · multimodal.video]  as_of 2026-12-08
+  短中长视频综合理解
+  version: v1 / v2（w/ subtitles）
+  cited_by: kimi qwen (2/9 launch tables)
+  url: https://video-mme.github.io/home_page.html (from assets.yaml)
+  assets [open]: paper arxiv:2405.21075 arxiv:2604.05015 · code github:MME-Benchmarks/Video-MME github:MME-Benchmarks/Video-MME-v2 · data hf:lmms-eval/Video-MME hf:MME-Benchmarks/Video-MME-v2
+    note: Large video zips, v1 ~101 GB (900 videos + subtitles; HF repo renamed from lmms-lab/Video-MME) and v2 ~105 GB (800 videos in 40 zips); academic use only. v2 site https://video-mme-v2.netlify.app
+  mirror: campus-jump:/new_data/yifei/abb/bench/videomme  (ok 2 pending 2 deferred 1 failed 1; 14.5 MB; as of 2026-12-08)
+    deferred: hf:lmms-eval/Video-MME  101.0 GB > 20.0 GB cap
+    failed: hf:MME-Benchmarks/Video-MME-v2  403 Forbidden
+  pipelines: 6 (0/6 edges cite a source)
+    artifact: traj 6
+    verifier: match 6
+    open: full 3 paper 2 data 1
+  top 3 (open, then newest):
+    videochat3  2026-07 traj/synth/match/full VideoChat3
+    molmo2-data 2025-12 traj/human/match/full Molmo2 数据
+    plm-data    2025-04 traj/human/match/full PerceptionLM (PLM) 数据
+next: abk pipes videomme --open full | abk find --sub multimodal.video --status frontier
