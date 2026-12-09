@@ -7,7 +7,7 @@ swe-bench-verified  SWE-bench Verified  [archived bench · was saturated · from
   edges re-hung to: swe-bench-pro (same task format)
   assets [open]: paper arxiv:2310.06770 · code github:SWE-bench/SWE-bench · data hf:SWE-bench/SWE-bench_Verified hf:princeton-nlp/SWE-bench_Verified
     note: Verified (500 tasks) was introduced by OpenAI in a blog post (openai.com/index/introducing-swe-bench-verified), no separate paper; per-instance eval images built by the harness or pulled from Docker Hub (swebench namespace)
-  mirror: campus-jump:/new_data/yifei/abb/bench/swe-bench-verified  (ok 2 pending 2; 5.0 MB; as of 2026-12-08)
+  mirror: mirror-host:/data/atlas-mirror/bench/swe-bench-verified  (ok 2 pending 2; 5.0 MB; as of 2026-12-08)
   former pipelines: 23; they now mirror: swe-bench-pro 23 deepswe 1 nl2repo 1 programbench 1 tau-bench 1 terminal-bench 1
     swe-rebench-v2 2026-02 env/mined/exec/full   SWE-rebench V2  → now: swe-bench-pro
     sera           2026-01 traj/synth/match/full SERA / Soft-Verified Generation (SVG)  → now: swe-bench-pro

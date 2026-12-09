@@ -97,6 +97,25 @@ class Layout(unittest.TestCase):
         self.assertEqual(rows["github:a/b"], ("code", ["x"]))
         self.assertEqual(rows["hf:c/d"], ("data", ["x", "y"]))
 
+    def test_mirror_cfg_requires_explicit_target(self):
+        saved = {k: os.environ.pop(k, None) for k in ("ABK_MIRROR_HOST", "ABK_MIRROR_ROOT")}
+        try:
+            err = StringIO()
+            with redirect_stderr(err), self.assertRaises(SystemExit) as cm:
+                mirror.mirror_cfg({})
+            self.assertEqual(cm.exception.code, 1)
+            self.assertIn("ABK_MIRROR_HOST", err.getvalue())
+            self.assertEqual(mirror.mirror_cfg({"meta": {"mirror": {"host": "h", "root": "/r"}}}), ("h", "/r"))
+            os.environ["ABK_MIRROR_HOST"] = "env-host"
+            os.environ["ABK_MIRROR_ROOT"] = "/env-root"
+            self.assertEqual(mirror.mirror_cfg({}), ("env-host", "/env-root"))
+        finally:
+            for k, v in saved.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+
 
 class Lfs(unittest.TestCase):
     def test_pointer_stubs_and_their_sizes(self):

@@ -7,7 +7,7 @@ osworld  OSWorld  [bench · frontier · agents.computer]  as_of 2026-12-08
   url: https://os-world.github.io
   assets [gated]: paper arxiv:2404.07972 arxiv:2606.29537 · code github:xlang-ai/OSWorld github:xlang-ai/OSWorld-V2 · data github:xlang-ai/OSWorld hf:xlangai/osworld_v2_tasks hf:xlangai/osworld_v2_assets_gated
     note: v1 / OSWorld-Verified tasks in repo evaluation_examples (Verified is a 2025-07 blog report, no paper); 2.0/2.1 tasks and assets HF gated (auto), pin tag osworld-v2.1, mocked sites from Task-Web/OSWorld-web; VM images (Docker/AWS AMI) and file caches pulled at run time; v2 site osworld-v2.xlang.ai
-  mirror: campus-jump:/new_data/yifei/abb/bench/osworld  (ok 4 gated 2; 88.1 MB; as of 2026-12-08)
+  mirror: mirror-host:/data/atlas-mirror/bench/osworld  (ok 4 gated 2; 88.1 MB; as of 2026-12-08)
     gated: hf:xlangai/osworld_v2_tasks  gated (auto); needs a token with accepted terms
     gated: hf:xlangai/osworld_v2_assets_gated  gated (manual); needs a token with accepted terms
   pipelines: 31 (0/31 edges cite a source)
@@ -26,7 +26,7 @@ hle  Humanity's Last Exam (HLE)  [bench · frontier · reasoning.expert]  as_of 
   url: https://lastexam.ai
   assets [partial]: paper arxiv:2501.14249 · code github:centerforaisafety/hle · data hf:cais/hle hf:cais/hle-diamond
     note: HF sets are gated (auto-approve; HLE-Diamond card asks not to redistribute); CAIS keeps a private held-out set for overfitting checks. HLE-Diamond (1000 Qs, 2026-09) has no separate paper. HLE-Verified (arxiv:2602.13964, hf:skylenage-ai/HLE-Verified) is a third-party revision, not official
-  mirror: campus-jump:/new_data/yifei/abb/bench/hle  (pending 4; 0.0 MB; as of 2026-12-08)
+  mirror: mirror-host:/data/atlas-mirror/bench/hle  (pending 4; 0.0 MB; as of 2026-12-08)
   pipelines: 3 (0/3 edges cite a source)
     artifact: eval 2 tool 1
     verifier: match 2 exec 1

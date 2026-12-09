@@ -7,7 +7,7 @@ hle  Humanity's Last Exam (HLE)  [bench · frontier · reasoning.expert]  as_of 
   url: https://lastexam.ai
   assets [partial]: paper arxiv:2501.14249 · code github:centerforaisafety/hle · data hf:cais/hle hf:cais/hle-diamond
     note: HF sets are gated (auto-approve; HLE-Diamond card asks not to redistribute); CAIS keeps a private held-out set for overfitting checks. HLE-Diamond (1000 Qs, 2026-09) has no separate paper. HLE-Verified (arxiv:2602.13964, hf:skylenage-ai/HLE-Verified) is a third-party revision, not official
-  mirror: campus-jump:/new_data/yifei/abb/bench/hle  (pending 4; 0.0 MB; as of 2026-12-08)
+  mirror: mirror-host:/data/atlas-mirror/bench/hle  (pending 4; 0.0 MB; as of 2026-12-08)
   pipelines: 3 (0/3 edges cite a source)
     artifact: eval 2 tool 1
     verifier: match 2 exec 1

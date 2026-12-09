@@ -601,7 +601,7 @@ M1 验收（第 8 节）：
 
 ## 12. 资源库：把论文、代码、数据下载到实验室服务器（v0.4）
 
-v0.3 之前的 `abk` 只回答"有哪些 benchmark、哪些管线能为它造数据"。真正用起来还要拿到 benchmark 本身：论文、评测代码和题目数据。v0.4 加了一个资源库：每个 benchmark 的链接登记在 `assets.yaml`，`abk/mirror.py` 把它们下载到 `campus-jump:/new_data/yifei/abb`，`abk show` 的卡片上显示链接和镜像状态。CLI 仍然只是访问方式之一；资源库本身是目录加清单，不依赖 CLI 也能用。
+v0.3 之前的 `abk` 只回答"有哪些 benchmark、哪些管线能为它造数据"。真正用起来还要拿到 benchmark 本身：论文、评测代码和题目数据。v0.4 加了一个资源库：每个 benchmark 的链接登记在 `assets.yaml`，`abk/mirror.py` 把它们下载到镜像主机（通过 `ABK_MIRROR_HOST` 和 `ABK_MIRROR_ROOT` 配置，如 `mirror-host:/data/atlas-mirror`），`abk show` 的卡片上显示链接和镜像状态。CLI 仍然只是访问方式之一；资源库本身是目录加清单，不依赖 CLI 也能用。
 
 ### 12.1 登记表 `assets.yaml`
 
@@ -625,7 +625,7 @@ v0.3 之前的 `abk` 只回答"有哪些 benchmark、哪些管线能为它造数
 ### 12.2 镜像主机上的布局
 
 ```text
-/new_data/yifei/abb/
+<ABK_MIRROR_ROOT>/
   store/paper/arxiv/<id>.pdf              one copy per link, shared by all benchmarks that cite it
   store/code/github/<owner>/<repo>/       shallow git checkout (commit in the manifest)
   store/data/hf/<owner>/<name>/           snapshot at the revision in the manifest
@@ -641,7 +641,7 @@ v0.3 之前的 `abk` 只回答"有哪些 benchmark、哪些管线能为它造数
 
 ### 12.3 网络实测与分工（2026-12-08）
 
-| 来源 | campus-jump | 本机 |
+| 来源 | 镜像主机 | 本机 |
 |---|---|---|
 | arXiv PDF | 约 30 KB/s | 约 0.3 MB/s |
 | github.com（git clone） | TLS 被断开 | 36 MB 用 13.5 s |
@@ -649,7 +649,7 @@ v0.3 之前的 `abk` 只回答"有哪些 benchmark、哪些管线能为它造数
 | hf-mirror.com | 约 7.5 MB/s | — |
 | raw.githubusercontent.com、Google Drive | 不通 | 通 |
 | Zenodo、GCS、S3 | 通 | — |
-| 本机到 campus-jump | — | 约 7 MB/s |
+| 本机到镜像主机 | — | 约 7 MB/s |
 
 据此分工：论文和代码在本机下载，用 rsync 推到镜像主机，推完立即删掉本地副本（本机只剩 17 GB）；Hugging Face 数据在镜像主机上经 hf-mirror.com 下载，放在 tmux 里跑，本机断线不影响；`url:` 数据按主机分流，GitHub、Google Drive 和 web.archive.org 上的走本机（单个文件上限 5 GB），其余在镜像主机下载。
 
@@ -658,7 +658,7 @@ hf-mirror.com 按 IP 限流。一开始用 `snapshot_download` 逐个文件请�
 防护：
 
 - 单个数据集超过 20 GB、代码仓库超过 3 GB 时不下载，清单里记为 `deferred` 并写明大小，等你确认后用 `--max-gb` 放行。
-- `/new_data` 是共享盘（14.6 TB，下载前空闲 7.3 TB）。任何一次下载如果会让空闲空间低于 1 TB，同样记为 `deferred`。
+- 镜像目录所在分区是共享盘（14.6 TB，下载前空闲 7.3 TB）。任何一次下载如果会让空闲空间低于 1 TB，同样记为 `deferred`。
 - Hugging Face 上 gated 的数据需要账号接受条款，记为 `gated`，不代为申请。
 - 每次下载先写到 `.partial`，完成后再改名，中断不会留下半份数据。
 - 本机一批下载中连续失败 10 次就停下，不再把剩下的链接都记成失败。第一轮下载时本机中途睡眠，网络断开后有 41 篇论文、135 个仓库被记成了失败；长时间的下载建议用 `caffeinate -i` 运行。

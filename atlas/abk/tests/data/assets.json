@@ -2,8 +2,8 @@
  "meta": {
   "updated": "2026-12-08",
   "mirror": {
-   "host": "campus-jump",
-   "root": "/new_data/yifei/abb"
+   "host": "mirror-host",
+   "root": "/data/atlas-mirror"
   }
  },
  "missing": [],

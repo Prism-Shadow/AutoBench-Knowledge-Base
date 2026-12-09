@@ -308,8 +308,12 @@ def cmd_check(a):
 
 def mirror_cfg(reg=None):
     meta = (reg or {}).get("meta", {}).get("mirror", {})
-    return (os.environ.get("ABK_MIRROR_HOST") or meta.get("host") or "campus-jump",
-            os.environ.get("ABK_MIRROR_ROOT") or meta.get("root") or "/new_data/yifei/abb")
+    host = os.environ.get("ABK_MIRROR_HOST") or meta.get("host") or ""
+    root = os.environ.get("ABK_MIRROR_ROOT") or meta.get("root") or ""
+    if not host or not root:
+        die("mirror host/root not configured; set ABK_MIRROR_HOST and ABK_MIRROR_ROOT "
+            "(or meta.mirror.host / meta.mirror.root in assets.yaml)", 1)
+    return host, root
 
 
 def ssh(host, script, stdin=None, check=True):

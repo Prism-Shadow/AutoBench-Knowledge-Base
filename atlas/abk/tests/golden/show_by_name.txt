@@ -6,7 +6,7 @@ swe-bench-pro  SWE-bench Pro  [bench · frontier · coding.swe]  as_of 2026-12-0
   url: https://scale.com/leaderboard/swe_bench_pro_public (from assets.yaml)
   assets [partial]: paper arxiv:2509.16941 arxiv:2610.24206 · code github:scaleapi/SWE-bench_Pro-os · data hf:ScaleAI/SWE-bench_Pro github:scaleapi/SWE-bench_Pro-os
     note: Public split only: HF default config = V2 (642 tasks), config hard = HARD-51, config v1 = original 731; commercial/held-out sets private (labs.scale.com). V2 images ghcr.io/scaleapi/swe-bench_pro-v2, v1 images Docker Hub jefzda/sweap-images. SWE-Bench Pro Verified (2609.08149) is a third-party variant, not included
-  mirror: campus-jump:/new_data/yifei/abb/bench/swe-bench-pro  (pending 4; 0.0 MB; as of 2026-12-08)
+  mirror: mirror-host:/data/atlas-mirror/bench/swe-bench-pro  (pending 4; 0.0 MB; as of 2026-12-08)
   replaces (archived): swe-bench-verified, swe-bench-multilingual
   pipelines: 29 (0/29 edges cite a source)
     artifact: env 20 traj 5 eval 3 tool 1

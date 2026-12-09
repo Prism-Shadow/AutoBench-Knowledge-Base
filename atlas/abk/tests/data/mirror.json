@@ -1,6 +1,6 @@
 {
- "host": "campus-jump",
- "root": "/new_data/yifei/abb",
+ "host": "mirror-host",
+ "root": "/data/atlas-mirror",
  "pulled": "2026-12-08T18:00:00Z",
  "refs": {
   "arxiv:2404.07972": {

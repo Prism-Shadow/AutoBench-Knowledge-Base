@@ -19,9 +19,10 @@
 
 meta:
   updated: "2026-12-08"
-  mirror:
-    host: campus-jump
-    root: /new_data/yifei/abb
+  # Optional lab mirror target (recommended: set ABK_MIRROR_HOST and ABK_MIRROR_ROOT env vars instead):
+  # mirror:
+  #   host: <ssh-host>
+  #   root: /path/to/atlas-mirror
 
 assets:
 # ---------------- coding.swe ----------------
