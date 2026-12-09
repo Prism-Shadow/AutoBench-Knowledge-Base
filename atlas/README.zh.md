@@ -41,7 +41,6 @@ python3 atlas/abk/abk.py find --access open --status frontier
 | [`eval.md`](./eval.md) | benchmark 质量指标草案 |
 | [`kb_align/ALIGNMENT.md`](./kb_align/ALIGNMENT.md) | `builder-kb/`、`judge-kb/` 收录的工作与本图谱条目的对应关系 |
 | `reports/`、`research_notes/` | `pipelines.yaml` 背后的调研笔记 |
-| `showcase.html` | 阶段汇报页：`abk` 目前能展示什么、镜像状态、评测、下一步 |
 
 修改 YAML 后运行 `python3 build.py`（需要 PyYAML），其余文件都由它生成。
 

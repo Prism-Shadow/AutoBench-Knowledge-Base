@@ -41,7 +41,6 @@ Running `abk` with no command prints an overview with every command and facet va
 | [`eval.md`](./eval.md) | Draft metrics for benchmark quality (Chinese) |
 | [`kb_align/ALIGNMENT.md`](./kb_align/ALIGNMENT.md) | How the works in `builder-kb/` and `judge-kb/` map onto this atlas |
 | `reports/`, `research_notes/` | Survey notes behind `pipelines.yaml` (Chinese) |
-| `showcase.html` | One-page stage report: what `abk` shows today, mirror status, evaluation, next steps |
 
 Edit the YAML files, then run `python3 build.py` (needs PyYAML); the other files are generated.
 
